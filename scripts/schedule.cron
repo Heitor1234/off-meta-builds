@@ -1,3 +1,0 @@
-CRON_TZ=America/Sao_Paulo
-0 14 * * * cd /CAMINHO/off-meta-builds && npm run scan
-30 23 * * * cd /CAMINHO/off-meta-builds && npm run scan
