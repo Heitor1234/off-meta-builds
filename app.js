@@ -1,4 +1,4 @@
-import { weights } from "./weights.js";
+import { params, weights } from "./weights.js";
 import {describe,rank} from './engine.js'
 "use strict";
 /* OFF-Meta Builds — site público completo (SPA estática, sem build step).
@@ -221,13 +221,15 @@ function visualReadingHtml(build) {
   return `<div class="visual-reading"><h4>Leitura visual da fonte</h4>${rows.join("")}</div>`;
 }
 
-function rankingStats(build) {
+function rankingStats(build, { games, players, share, penalty }) {
   const scope = build.layer === "keystone" ? "página de runas" : "núcleo de itens";
   const globalSample = build.sourceLabel?.includes("ranqueadas globais");
   const worldwide = build.gamesByRegion?.world ?? (globalSample ? build.play : null);
   const brazil = build.gamesByRegion?.BR1;
   const matches = count => count == null ? "Sem dados" : num(count);
   const sample = build.play == null ? "" : `${num(build.play)} ${build.play === 1 ? "partida" : "partidas"} · `;
+  const concentration = share == null ? "concentração por jogador desconhecida" : `${pct(share, 0)} da amostra com o jogador mais frequente`;
+  const size = games == null ? "Volume desconhecido" : games < params.minimum ? "Amostra pequena" : "Volume inicial suficiente";
   return `<div class="rank-stats">
     <dl>
       <div><dt>Win rate</dt><dd>${pct(build.winRate)}</dd></div>
@@ -235,6 +237,7 @@ function rankingStats(build) {
       <div><dt>Partidas no Brasil</dt><dd>${matches(brazil)}</dd></div>
     </dl>
     <small>${sample}${scope}${globalSample ? "" : " · região da amostra não informada"}</small>
+    <p class="order-note">${size} · ${players == null ? "jogadores distintos desconhecidos" : num(players) + " jogadores distintos"} · ${concentration}${penalty ? " · Ajuste no ranking −" + pct(penalty) : ""}</p>
   </div>`;
 }
 
@@ -254,7 +257,7 @@ function buildHtml(build, opts = {}) {
   const spellAlt = (build.spellAlt || []).length
     ? `<p class="order-note">Feitiços alternativos: ${build.spellAlt.map((pair) => pair.map((id) => esc((INDEX.catalog.spells[String(id)] || {}).name || id)).join(" + ")).join(" · ")}</p>` : "";
   return `<article class="build${isOff ? " off" : ""}" id="build-${esc(build.id)}">
-    ${opts.place ? `<div class="place">${opts.place}º lugar${opts.objective ? " · " + pct(row.base) + " da pontuação máxima" : ""}</div>` : ""}
+    ${opts.place ? `<div class="place">${opts.place}º lugar${opts.objective ? " · " + pct(row.rankingScore) + " após ajuste da amostra" : ""}</div>` : ""}
     <div class="build-head">
       ${opts.showChampion ? `<a class="build-champ" href="#/campeao/${esc(build.championKey)}/${esc(build.position || "")}"><img src="${champIcon(build.championKey)}" alt="${esc(champName(build.championKey))}"><span>${esc(champName(build.championKey))}</span></a>` : ""}
       <span class="badge ${isOff ? "off" : "meta"}">${isOff ? "OFF-META" : "META"}</span>
@@ -265,7 +268,7 @@ function buildHtml(build, opts = {}) {
       <button class="fav-btn${fav ? " active" : ""}" data-fav="${esc(build.id)}" data-champion="${esc(build.championKey)}" data-source="${esc(opts.source || "champion")}" title="Favoritar">${fav ? "★" : "☆"}</button>
     </div>
     <p class="concept"><b>${esc(build.conceptLabel || "")}</b>${build.position ? ` · ${esc(ROUTE_LABEL[build.position] || build.position)}` : ""}${build.dateText ? ` · ${esc(build.dateText)}` : ""}</p>
-    ${opts.place ? rankingStats(build) : ""}
+    ${opts.place ? rankingStats(build, row.sample) : ""}
     <div class="strip">${(build.coreIds||[]).map(id=>itemHtml(id)).join("")}</div>
     <p>${esc(build.championKey==="Nautilus"&&build.position==="support"&&isOff?(build.layer==="keystone"?"A âncora prende um alvo e o Glacial desacelera quem tenta salvá-lo.":"Entre de âncora, proteja o aliado com o Medalhão e aguente a resposta com Espinhos e Rookern."):build.strengths?.[0]||build.proposal||"Mecânica em investigação")}</p>
     <p><b>Pico teórico</b> · ${esc(row.peak)}</p><p><b>Risco</b> · ${esc(build.weaknesses?.[0]||build.lowChanceReason||"Desconhecido")}</p>
@@ -274,7 +277,7 @@ function buildHtml(build, opts = {}) {
     <p>${esc(row.reason||row.region)} · Confiança ${esc(row.confidence)}</p>
     ${row.signals.L != null ? `<p>${pct(1-row.signals.L,0)} das partidas de ${esc(champName(build.championKey))} foram nesta rota (OP.GG).</p>` : ""}
     <p>Base ${pct(row.base)} · ${Object.entries(row.signals).map(([k,v])=>({R:"Raridade da build",B:"Diferença da META",L:"Raridade da rota para o campeão",C:"Raridade geral do campeão",E:"Efetividade",P:"Pico"})[k]+" "+(v==null?"desconhecida":pct(v))+" (+"+pct(row.contributions[k])+")").join(" · ")}</p>
-    <p>Wilson 95% · ${row.interval?.map(x=>pct(x)).join(" a ")||"desconhecido"} · Jogadores únicos e concentração desconhecidos</p>
+    <p>Wilson 95% · ${row.interval?.map(x=>pct(x)).join(" a ")||"desconhecido"} · ${row.sample.players == null ? "Jogadores únicos desconhecidos" : num(row.sample.players) + " jogadores distintos"}</p>
     <p>Iniciais · ${build.starters?.length?"ver itens":"desconhecidos"} · Habilidades · ${build.skillOrder?.join(" › ")||"desconhecidas"} · Alternativas · ${build.situationalIds?.length?"ver itens":"desconhecidas"} · Evitar · ${esc(build.avoidText||"desconhecido")}</p>
     <p>Fases e confrontos · ${esc(build.bestWhen||"Desconhecidos")} · Sequência por fase desconhecida</p>
     ${build.proposal ? `<p class="concept">${esc(build.proposal)}</p>` : ""}
@@ -708,7 +711,7 @@ async function discover(mode){
  results=lab?rows.filter(r=>!r.ready||r.confidence==='exploratória'):rank(rows,rows.flatMap(r=>profile[r.build_version_id]?[{...r,...profile[r.build_version_id]}]:[]),options)
  }
  if(!location.hash.includes(mode))return
- app.innerHTML=`<a class="back" href="#/">← Campeões</a><h1>${({ranking:'Top 10 OFF-META por pontuação base',notas:'Minhas notas',amei:'Parecidas com as que amei',descobrir:'Me surpreenda',laboratorio:'Laboratório'})[mode]}</h1>${objective ? `<p>Comparamos itens centrais, mecânica e runa principal com a META do mesmo campeão na mesma rota.</p><p class="stats-line">Diferença da META ${pct(weights.B,0)} · Raridade da build ${pct(weights.R)} · Rota incomum para o campeão ${pct(weights.L)} · Raridade geral do campeão ${pct(weights.C,0)} · Pico ${pct(weights.P,0)} · Efetividade ${pct(weights.E,0)}</p>` : ""}<div id="results"></div><button id="more">Ver mais</button>`
+ app.innerHTML=`<a class="back" href="#/">← Campeões</a><h1>${({ranking:'Top 10 OFF-META',notas:'Minhas notas',amei:'Parecidas com as que amei',descobrir:'Me surpreenda',laboratorio:'Laboratório'})[mode]}</h1>${objective ? `<p>Comparamos itens centrais, mecânica e runa principal com a META do mesmo campeão na mesma rota. Amostras pequenas ou concentradas perdem pontos.</p><p class="stats-line">Diferença da META ${pct(weights.B,0)} · Raridade da build ${pct(weights.R)} · Rota incomum para o campeão ${pct(weights.L)} · Raridade geral do campeão ${pct(weights.C,0)} · Pico ${pct(weights.P,0)} · Efetividade ${pct(weights.E,0)}</p>` : ""}<div id="results"></div><button id="more">Ver mais</button>`
  const list=document.querySelector('#results'),more=document.querySelector('#more')
  if(!results.length)list.textContent=options.loved?'Avalie uma build com 4 ou mais estrelas.':'Nenhuma nota ainda.'
  async function next(){
@@ -721,7 +724,7 @@ async function discover(mode){
  if(!key)return ''
  const page=await loadChampion(key)
  const b=[...page.combos.flatMap(c=>c.builds),...page.creatorBuilds].find(b=>b.id===id)
- return b?buildHtml(b,{showChampion:true,objective,place:lab?null:offset+i+1,row:row.signals?row:undefined}):''
+ return b?buildHtml(b,{showChampion:true,objective,place:lab?null:offset+i+1,row:row.sample?row:undefined}):''
  }))
  const group=document.createElement('div')
  group.innerHTML=cards.join('')

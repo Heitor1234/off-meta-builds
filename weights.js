@@ -5,6 +5,8 @@ export const params = {
   transfer: 0.7,
   diversity: 0.15,
   minimum: 100,
+  smallSamplePenalty: 0.12,
+  concentratedSamplePenalty: 0.18,
   players: 20,
   share: 0.2,
   window: 5,

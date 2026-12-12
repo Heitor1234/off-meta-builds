@@ -160,3 +160,17 @@ test("dá mais peso à rota incomum que à raridade geral do campeão", () => {
   assert(rareLane.base > rareChampion.base);
   assert.equal(score(meta, [meta]).signals.L, null);
 });
+
+test("prioriza amostra diversa sobre cinco partidas ou cem com um jogador", () => {
+  const build = combo.builds[3];
+  const small = describe({ ...build, play: 5 }, [meta], index);
+  const concentrated = describe(build, [meta], index, { games: 100, players: 1, share: 1 });
+  const diverse = describe(build, [meta], index, { games: 100, players: 20, share: 0.1 });
+  assert.equal(small.sample.players, undefined);
+  assert(small.sample.penalty > 0);
+  assert(concentrated.sample.penalty > small.sample.penalty);
+  assert.equal(diverse.sample.penalty, 0);
+  for (const objective of [true, false]) {
+    assert.equal(rank([small, concentrated, diverse], [], { objective })[0].sample.penalty, 0);
+  }
+});

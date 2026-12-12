@@ -67,6 +67,15 @@ export function ready(b, catalog) {
       .every((id) => catalog.items[id]),
   );
 }
+function sampleQuality(games, players, share) {
+  const size = games == null ? 1 : clamp(games / params.minimum);
+  const diversity = players == null ? 1 : clamp(players / params.players);
+  const balance = share > 0 ? Math.min(1, params.share / share) : 1;
+  const penalty = params.smallSamplePenalty * (1 - size) +
+    params.concentratedSamplePenalty * (1 - Math.min(diversity, balance));
+  return { games, players, share, penalty };
+}
+
 export function score(b, meta, e = {}) {
   const groups = [e.br, e.other, e.history].map(rarity);
   const R = groups.every((x) => x == null)
@@ -98,6 +107,7 @@ export function score(b, meta, e = {}) {
     contributions,
     base,
     interval,
+    sample: sampleQuality(e.games ?? b.play, e.players, e.share),
     groups,
     confidence:
       e.games >= params.minimum &&
@@ -198,18 +208,19 @@ function tie(seed, id) {
   return h >>> 0;
 }
 export function rank(rows, votes, options = {}) {
-  const candidates = rows.filter(row => row.ready && row.signals.B > 0);
+  const candidates = rows.filter(row => row.ready && row.signals.B > 0)
+    .map(row => ({ ...row, rankingScore: clamp(row.base - row.sample.penalty) }));
   if (options.objective) {
     const families = new Set();
     return candidates
-      .sort((a,b) => b.base - a.base || a.id.localeCompare(b.id, "en"))
+      .sort((a,b) => b.rankingScore - a.rankingScore || a.id.localeCompare(b.id, "en"))
       .filter(row => {
         if (families.has(row.family)) return false;
         families.add(row.family);
         return true;
       })
       .slice(0, options.limit ?? 10)
-      .map(row => ({...row, reason: "Pontuação base · " + row.region}));
+      .map(row => ({...row, reason: "Pontuação ajustada pela amostra · " + row.region}));
   }
   const predict = fit(votes),
     selected = [],
@@ -244,7 +255,7 @@ export function rank(rows, votes, options = {}) {
         : options.strange
           ? (row.signals.B ?? 0.5)
           : row.personal;
-      const utility = explore ? 1 - sim : priority - params.diversity * sim;
+      const utility = (explore ? 1 - sim : priority - params.diversity * sim) - row.sample.penalty;
       const random = tie(options.seed ?? "1", row.id);
       if (
         !best ||
