@@ -1,0 +1,129 @@
+:root{
+  --bg:#0b0e1a; --bg2:#12172b; --card:#171e38; --card2:#1d2547;
+  --text:#eef1ff; --muted:#9aa6cc; --border:#2a3464;
+  --meta:#22d3ee; --off:#f43f5e; --amber:#f59e0b; --green:#34d399;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#26306b 0%,transparent 60%),
+             radial-gradient(900px 500px at -10% 10%,#4c1030 0%,transparent 55%),
+             var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.topbar{
+  display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding:18px 20px 10px;max-width:1180px;margin:0 auto;
+}
+.logo{font-size:28px;font-weight:900;letter-spacing:.5px}
+.logo span{color:var(--off)}
+.tagline{color:var(--muted);margin:0;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:10px 20px 40px}
+.footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:13px}
+.loading{color:var(--muted);text-align:center;padding:60px 0}
+
+/* busca + criadores */
+.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.search-box{flex:1 1 260px;position:relative}
+.search-box input{
+  width:100%;padding:14px 16px;border-radius:999px;border:1px solid var(--border);
+  background:var(--bg2);color:var(--text);font-size:16px;outline:none;
+}
+.search-box input:focus{border-color:var(--meta);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.creator-btn{
+  padding:13px 18px;border-radius:999px;border:1px solid var(--border);
+  background:linear-gradient(135deg,#3b1152,#701a3a);font-weight:800;font-size:15px;
+}
+.creator-btn:hover{border-color:var(--off)}
+.stats-line{color:var(--muted);font-size:14px;margin:8px 2px 16px}
+.stats-line b{color:var(--text)}
+
+/* grade de campeões */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.champ-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 8px;text-align:center;transition:transform .12s,border-color .12s;
+}
+.champ-card:hover{transform:translateY(-3px);border-color:var(--meta)}
+.champ-card img{width:64px;height:64px;border-radius:12px;display:block;margin:0 auto 8px}
+.champ-card .name{font-weight:700;font-size:14px;line-height:1.2}
+.champ-card .routes{color:var(--muted);font-size:11px;margin-top:4px}
+.empty-msg{
+  text-align:center;color:var(--muted);font-size:17px;padding:48px 16px;
+  border:1px dashed var(--border);border-radius:var(--radius);background:var(--bg2);
+}
+
+/* página do campeão */
+.back{display:inline-block;color:var(--meta);font-weight:700;margin:10px 0}
+.champ-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.champ-head img{width:96px;height:96px;border-radius:18px;border:2px solid var(--border)}
+.champ-head h1{margin:0;font-size:34px}
+.champ-head .title{color:var(--muted);margin:4px 0 0;text-transform:capitalize}
+.route-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.route-tab{
+  padding:10px 16px;border-radius:999px;border:1px solid var(--border);
+  background:var(--bg2);font-weight:800;font-size:14px;color:var(--muted);
+}
+.route-tab.active{background:var(--meta);color:#04222b;border-color:var(--meta)}
+.route-tab .dot{color:var(--off)}
+.route-tab.active .dot{color:#7f1d2d}
+.section-title{font-size:20px;font-weight:900;letter-spacing:.6px;margin:26px 0 12px}
+.section-title.meta{color:var(--meta)}
+.section-title.off{color:var(--off)}
+.no-data{
+  color:var(--muted);border:1px dashed var(--border);border-radius:var(--radius);
+  padding:20px;background:var(--bg2);
+}
+
+/* card de build */
+.build{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;margin:0 0 16px;
+}
+.build.off{border:1px dashed var(--amber)}
+.build-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.build-head h3{margin:0;font-size:19px}
+.badge{font-size:11px;font-weight:900;letter-spacing:.8px;padding:4px 9px;border-radius:999px}
+.badge.meta{background:rgba(34,211,238,.16);color:var(--meta);border:1px solid var(--meta)}
+.badge.off{background:rgba(244,63,94,.14);color:#fda4af;border:1px solid var(--off)}
+.badge.low{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid var(--amber)}
+.concept{color:var(--muted);margin:10px 0 0;line-height:1.5}
+.warning{color:#fcd34d;font-weight:700;margin:10px 0 0}
+.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+@media(max-width:760px){.build-grid{grid-template-columns:1fr}}
+.block h4{margin:0 0 10px;font-size:13px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.items{display:flex;gap:8px;flex-wrap:wrap}
+.item{width:64px;text-align:center}
+.item img{width:48px;height:48px;border-radius:10px;border:1px solid var(--border);background:#000}
+.item .iname{font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:4px}
+.order{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.order .arrow{color:var(--muted);font-weight:900}
+.order-missing{color:#fcd34d;font-weight:700}
+.order-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.runes{display:flex;gap:14px;flex-wrap:wrap}
+.rune-col{min-width:150px}
+.rune-col .tree{font-size:12px;font-weight:900;letter-spacing:.8px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.rune{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.rune img{width:30px;height:30px;border-radius:50%;background:#000;border:1px solid var(--border)}
+.rune.keystone{font-weight:900;font-size:15px}
+.rune.keystone img{width:40px;height:40px;border-color:var(--amber)}
+.fragments{color:var(--muted);font-size:13px;margin-top:8px}
+.spells{display:flex;gap:8px}
+.stats{color:var(--muted);font-size:14px;line-height:1.7;margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.stats b{color:var(--text)}
+.source{color:var(--muted);font-size:12.5px;margin-top:8px}
+.skills{font-weight:900;letter-spacing:2px}
+
+/* criadores */
+.creator-hero{
+  background:linear-gradient(135deg,#2a0f45,#5c1230);border:1px solid var(--border);
+  border-radius:var(--radius);padding:26px;margin:14px 0 18px;
+}
+.creator-hero h1{margin:0 0 8px;font-size:30px}
+.creator-hero p{color:#e9d5ff;margin:0 0 14px;line-height:1.55}
+.creator-hero a.ext{color:#fff;font-weight:900;text-decoration:underline}
+</style>
