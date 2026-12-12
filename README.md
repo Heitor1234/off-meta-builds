@@ -17,4 +17,4 @@ Varreduras diárias às 14h e às 23h30 (America/Sao_Paulo): patch novo, estatí
 
 ## Hospedagem
 
-Projeto organizado neste repositório para publicação na Vercel.
+Site estático na raiz do repositório (`index.html`, `app.js`, `styles.css`, `data.json`), pronto para a Vercel sem build step. O `data.json` é gerado por `scripts/build_data.py` a partir dos dados locais (OP.GG patch 16.24 + Data Dragon 16.24.1 pt-BR).
