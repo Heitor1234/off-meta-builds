@@ -25,7 +25,7 @@ Grafiphi ausente na busca de skills instaladas. Planning orientou o núcleo comp
 
 ## Demonstração
 
-“Me dê três Nautilus suporte bem estranhos, com pico cedo” devolveu duas famílias elegíveis. Glacial vem primeiro pela troca de keystone, com B 0,25 e base 0,303305. Âncora do Time vem em segundo. “Dou 4,5 para o segundo” gravou 9 meios pontos no ID Nautilus:support:offmeta:statistical:3190-3075-2504@16.24.1. O Chrome leu 4,5, editou para 3 e removeu offline. O MCP confirmou a remoção após reconectar e a ordem original voltou. Também foram testados voto pelo teclado, revisão concorrente, retry, reinício, favorito legado e uma ficha parcial do Mylon.
+“Me dê três Nautilus suporte bem estranhos, com pico cedo” devolveu duas famílias elegíveis. Glacial vem primeiro pela troca de keystone, com B 0,25 e base 0,294925. Âncora do Time vem em segundo. “Dou 4,5 para o segundo” gravou 9 meios pontos no ID Nautilus:support:offmeta:statistical:3190-3075-2504@16.24.1. O Chrome leu 4,5, editou para 3 e removeu offline. O MCP confirmou a remoção após reconectar e a ordem original voltou. Também foram testados voto pelo teclado, revisão concorrente, retry, reinício, favorito legado e uma ficha parcial do Mylon.
 
 No [OP.GG](https://op.gg/lol/champions/nautilus/build/support), lol_get_champion_analysis retornou 3190/3109/2524 em 155 partidas e lol_list_lane_meta_champions retornou Nautilus em 3919 partidas. As populações podem diferir. [League of Graphs](https://www.leagueofgraphs.com/en/champions/items/nautilus/support) também mostra Medalhão, Juramento e Espinhos entre as variantes. Nenhum desses agregados foi somado.
 
@@ -35,13 +35,13 @@ Seed 1, perfil vazio, patch 16.24.1, limite 5. Fonte estatística OP.GG global c
 
 | ID legado | R | B | Rota | Campeão | E | P | Base |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| low-warwick-jungle-lobo-carrasco:jungle | 0.1225 | 0.49 | 0.05945 | 0.006243 | 0.025 | 0.03 | 0.733193 |
-| low-malphite-mid-muralha-no-meio:mid | 0.1225 | 0.392 | 0.13195 | 0.001792 | 0.025 | 0.03 | 0.703242 |
-| low-sion-top-trem-de-carga-de-noxus:top | 0.1225 | 0.4508 | 0.07395 | 0.002428 | 0.025 | 0.03 | 0.704678 |
-| low-varus-adc-flecha-de-cerco:adc | 0.1225 | 0.49 | 0.0319 | 0.006532 | 0.025 | 0.03 | 0.705932 |
-| Blitzcrank:support:offmeta:statistical:3190-3109-3110 | 0.1225 | 0.098 | 0 | 0.001676 | 0.025 | 0.03 | 0.277176 |
+| low-warwick-jungle-lobo-carrasco:jungle | 0.1225 | 0.45 | 0.05945 | 0.031215 | 0.025 | 0.03 | 0.718165 |
+| low-varus-adc-flecha-de-cerco:adc | 0.1225 | 0.45 | 0.0319 | 0.03266 | 0.025 | 0.03 | 0.69206 |
+| low-malphite-mid-muralha-no-meio:mid | 0.1225 | 0.36 | 0.13195 | 0.00896 | 0.025 | 0.03 | 0.67841 |
+| low-sion-top-trem-de-carga-de-noxus:top | 0.1225 | 0.414 | 0.07395 | 0.01214 | 0.025 | 0.03 | 0.67759 |
+| Blitzcrank:support:offmeta:statistical:3190-3109-3110 | 0.1225 | 0.09 | 0 | 0.00838 | 0.025 | 0.03 | 0.27588 |
 
-A rota vale 14,5% × (1 − role_rate) do OP.GG. A raridade geral vale 1% × fração de campeões com volume estimado superior. Estimamos o volume dividindo partidas na posição mais frequente pela fração observada nessa posição. As taxas vêm arredondadas. A ausência de dados recebe valor neutro. O arquivo route-rates.json só vale para o patch e a data da coleta. Para regenerar, salve o texto de lol_list_lane_meta_champions com position all, lang en_US e campos champion, play, pick_rate e role_rate para cada posição. Rode `python3 scripts/route-rates.py arquivo.txt`. A importação confere campeão, rota e tamanho de amostra.
+A rota vale 14,5% × (1 − role_rate) do OP.GG. A raridade geral vale 5% × fração de campeões com volume estimado superior. Estimamos o volume dividindo partidas na posição mais frequente pela fração observada nessa posição. As taxas vêm arredondadas. A ausência de dados recebe valor neutro. O arquivo route-rates.json só vale para o patch e a data da coleta. Para regenerar, salve o texto de lol_list_lane_meta_champions com position all, lang en_US e campos champion, play, pick_rate e role_rate para cada posição. Rode `python3 scripts/route-rates.py arquivo.txt`. A importação confere campeão, rota e tamanho de amostra.
 
 ## Limites da entrega
 

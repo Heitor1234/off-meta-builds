@@ -156,7 +156,7 @@ test("dá mais peso à rota incomum que à raridade geral do campeão", () => {
   const rareLane = score(meta, [meta], { routeShare: 0, championRarity: 0 });
   const rareChampion = score(meta, [meta], { routeShare: 1, championRarity: 1 });
   assert.equal(rareLane.contributions.L, 0.145);
-  assert.equal(rareChampion.contributions.C, 0.01);
+  assert.equal(rareChampion.contributions.C, 0.05);
   assert(rareLane.base > rareChampion.base);
   assert.equal(score(meta, [meta]).signals.L, null);
 });
