@@ -73,22 +73,20 @@ def main():
     rune_by_name = {r["name"]: r for r in rune_by_id.values()}
 
     def item_ref(item_id):
-        return {"id": item_id, "name": item_name.get(item_id, f"Item {item_id}"),
-                "icon": f"{DD}/item/{item_id}.png"}
+        # ícone derivado no front-end a partir do id (data.json compacto)
+        return {"id": item_id, "name": item_name.get(item_id, f"Item {item_id}")}
 
     def spell_ref(spell_id):
         v = spell_by_key.get(spell_id)
         if not v:
-            return {"id": spell_id, "name": f"Feitiço {spell_id}", "icon": ""}
-        return {"id": spell_id, "name": v["name"],
-                "icon": f"{DD}/spell/{v['image']['full']}"}
+            return {"id": spell_id, "name": f"Feitiço {spell_id}", "img": ""}
+        return {"id": spell_id, "name": v["name"], "img": v["image"]["full"]}
 
     def rune_ref(rune_id):
         r = rune_by_id.get(rune_id)
         if not r:
             return {"id": rune_id, "name": f"Runa {rune_id}", "icon": ""}
-        return {"id": rune_id, "name": r["name"],
-                "icon": f"https://ddragon.leagueoflegends.com/cdn/img/{r['icon']}"}
+        return {"id": rune_id, "name": r["name"], "icon": r["icon"]}
 
     def rune_page_from_ids(page):
         return {
@@ -147,7 +145,10 @@ def main():
         pos_stats = None
         for pos in d["summary"].get("positions", []):
             if pos["name"].lower() == route:
-                pos_stats = pos["stats"]
+                st = pos["stats"]
+                pos_stats = {"play": st.get("play"), "win_rate": st.get("win_rate"),
+                             "pick_rate": st.get("pick_rate"),
+                             "tier_data": {"tier": (st.get("tier_data") or {}).get("tier")}}
                 break
         skills = None
         if d.get("skill_masteries"):
@@ -228,7 +229,6 @@ def main():
             }
         out_champs.append({
             "key": key, "id": champ_id, "name": c["name"], "title": c["title"],
-            "icon": f"{DD}/champion/{c['image']['full']}",
             "tags": c.get("tags", []),
             "routes": routes,
         })

@@ -31,16 +31,19 @@ function winRate(play, win) {
   return pct(win / play);
 }
 
+const DD = "https://ddragon.leagueoflegends.com/cdn/16.24.1/img";
 function itemHtml(it) {
-  return `<div class="item"><img src="${esc(it.icon)}" alt="${esc(it.name)}" loading="lazy" title="${esc(it.name)}"><div class="iname">${esc(it.name)}</div></div>`;
+  const icon = it.img ? `${DD}/spell/${it.img}` : `${DD}/item/${it.id}.png`;
+  return `<div class="item"><img src="${esc(icon)}" alt="${esc(it.name)}" loading="lazy" title="${esc(it.name)}"><div class="iname">${esc(it.name)}</div></div>`;
 }
+function champIcon(c) { return `${DD}/champion/${c.key}.png`; }
 function itemsHtml(items) {
   return `<div class="items">${items.map(itemHtml).join("")}</div>`;
 }
 function runeCol(tree, runes, isPrimary) {
   const rows = runes.map((r, i) => `
     <div class="rune${isPrimary && i === 0 ? " keystone" : ""}">
-      ${r.icon ? `<img src="${esc(r.icon)}" alt="" loading="lazy">` : ""}
+      ${r.icon ? `<img src="https://ddragon.leagueoflegends.com/cdn/img/${esc(r.icon)}" alt="" loading="lazy">` : ""}
       <span>${esc(r.name)}</span>
     </div>`).join("");
   return `<div class="rune-col"><div class="tree">${esc(tree)}</div>${rows}</div>`;
@@ -139,7 +142,7 @@ function renderHome() {
       const labels = ROUTES.filter((r) => c.routes[r].meta).map((r) => c.routes[r].label);
       const offCount = ROUTES.reduce((n, r) => n + c.routes[r].off.length, 0);
       return `<a class="champ-card" href="#/campeao/${encodeURIComponent(c.key)}">
-        <img src="${esc(c.icon)}" alt="${esc(c.name)}" loading="lazy">
+        <img src="${esc(champIcon(c))}" alt="${esc(c.name)}" loading="lazy">
         <div class="name">${esc(c.name)}</div>
         <div class="routes">${labels.join(" · ") || "sem dados"}${offCount ? ` · ⚠ ${offCount} OFF-META` : ""}</div>
       </a>`;
@@ -167,7 +170,7 @@ function renderChampion(key, route) {
   app.innerHTML = `
     <a class="back" href="#/">← Todos os campeões</a>
     <div class="champ-head">
-      <img src="${esc(champ.icon)}" alt="${esc(champ.name)}">
+      <img src="${esc(champIcon(champ))}" alt="${esc(champ.name)}">
       <div><h1>${esc(champ.name)}</h1><p class="title">${esc(champ.title)}</p></div>
     </div>
     <nav class="route-tabs">${tabs}</nav>
