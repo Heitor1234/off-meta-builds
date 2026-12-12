@@ -119,3 +119,15 @@ test("importa duas vezes e restaura snapshot anterior", (t) => {
     "fixture",
   );
 });
+test("prioriza a mudança de build mesmo com menos vitórias e ignora a raridade da rota", () => {
+  const evidence = { games: 200, baseline: 0.5 };
+  const ordinary = describe(meta, [meta], index, { ...evidence, wins: 190, role: 1 });
+  const exotic = describe(combo.builds[3], [meta], index, { ...evidence, wins: 60, role: 0 });
+  assert(exotic.base > ordinary.base);
+  assert.equal(ordinary.contributions.E, 0.05);
+  assert.equal(ordinary.signals.B, 0);
+  const reordered = describe({ ...meta, coreIds: meta.coreIds.toReversed() }, [meta], index);
+  const missing = describe(meta, [{ ...meta, position: "top" }], index);
+  assert.equal(missing.signals.B, null);
+  assert.deepEqual(rank([ordinary, reordered, missing], [], { objective: true }), []);
+});

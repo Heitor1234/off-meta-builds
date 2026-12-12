@@ -27,20 +27,27 @@ export const family = (b) =>
 export const version = (b, patch) => b.id + "@" + patch;
 const distance = (a, b) =>
   1 - a.filter((x) => b.includes(x)).length / new Set([...a, ...b]).size;
-function unusual(b, m, role) {
-  const items =
-    core(b).length && core(m).length ? distance(core(b), core(m)) : 0.5;
-  const rune = key(b) && key(m) ? Number(key(b) !== key(m)) : 0.5;
-  const order =
-    items === 0 ? Number(String(b.coreIds) !== String(m.coreIds)) : 0;
-  return (
-    0.35 * items +
-    0.2 * rune +
-    0.2 * (role ?? 0.5) +
-    0.2 * Number(b.concept !== m.concept) +
-    0.05 * order
-  );
+function unusual(build, reference) {
+  const items = distance(core(build), core(reference));
+  const rune = Number(key(build) !== key(reference));
+  const mechanic = Number(build.concept !== reference.concept);
+  return 0.4 * items + 0.25 * rune + 0.35 * mechanic;
 }
+
+function comparable(build) {
+  return Boolean(core(build).length && key(build) && build.concept);
+}
+
+function buildDifference(build, meta) {
+  if (!comparable(build)) return null;
+  const references = meta.filter(reference =>
+    reference.championKey === build.championKey &&
+    reference.position === build.position && comparable(reference)
+  );
+  if (!references.length) return null;
+  return Math.min(...references.map(reference => unusual(build, reference)));
+}
+
 export function ready(b, catalog) {
   const r = b.runes;
   return Boolean(
@@ -64,9 +71,7 @@ export function score(b, meta, e = {}) {
   const R = groups.every((x) => x == null)
     ? null
     : groups.reduce((sum, x, i) => sum + (x ?? 0.5) * [0.65, 0.2, 0.15][i], 0);
-  const B = meta.length
-    ? Math.min(...meta.map((m) => unusual(b, m, e.role)))
-    : null;
+  const B = buildDifference(b, meta);
   const signals = {
     R,
     B,
@@ -185,9 +190,10 @@ function tie(seed, id) {
   return h >>> 0;
 }
 export function rank(rows, votes, options = {}) {
+  const candidates = rows.filter(row => row.ready && row.signals.B > 0);
   if (options.objective) {
     const families = new Set();
-    return rows.filter(row => row.ready)
+    return candidates
       .sort((a,b) => b.base - a.base || a.id.localeCompare(b.id, "en"))
       .filter(row => {
         if (families.has(row.family)) return false;
@@ -205,10 +211,9 @@ export function rank(rows, votes, options = {}) {
     votes.filter((v) => v.half_stars && v.half_stars <= 4).map((v) => v.family),
   );
   if (options.loved && !loved.length) return [];
-  const pool = rows
+  const pool = candidates
     .filter(
       (r) =>
-        r.ready &&
         !low.has(r.family) &&
         (!options.loved || !loved.some((v) => v.family === r.family)),
     )

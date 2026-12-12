@@ -25,7 +25,7 @@ Grafiphi ausente na busca de skills instaladas. Planning orientou o núcleo comp
 
 ## Demonstração
 
-“Me dê três Nautilus suporte bem estranhos, com pico cedo” devolveu duas famílias elegíveis. Glacial vem primeiro pela troca de keystone, com B 0,30 e base 0,44. Âncora do Time vem em segundo. “Dou 4,5 para o segundo” gravou 9 meios pontos no ID Nautilus:support:offmeta:statistical:3190-3075-2504@16.24.1. O Chrome leu 4,5, editou para 3 e removeu offline. O MCP confirmou a remoção após reconectar e a ordem original voltou. Também foram testados voto pelo teclado, revisão concorrente, retry, reinício, favorito legado e uma ficha parcial do Mylon.
+“Me dê três Nautilus suporte bem estranhos, com pico cedo” devolveu duas famílias elegíveis. Glacial vem primeiro pela troca de keystone, com B 0,25 e base 0,3625. Âncora do Time vem em segundo. “Dou 4,5 para o segundo” gravou 9 meios pontos no ID Nautilus:support:offmeta:statistical:3190-3075-2504@16.24.1. O Chrome leu 4,5, editou para 3 e removeu offline. O MCP confirmou a remoção após reconectar e a ordem original voltou. Também foram testados voto pelo teclado, revisão concorrente, retry, reinício, favorito legado e uma ficha parcial do Mylon.
 
 No [OP.GG](https://op.gg/lol/champions/nautilus/build/support), lol_get_champion_analysis retornou 3190/3109/2524 em 155 partidas e lol_list_lane_meta_champions retornou Nautilus em 3919 partidas. As populações podem diferir. [League of Graphs](https://www.leagueofgraphs.com/en/champions/items/nautilus/support) também mostra Medalhão, Juramento e Espinhos entre as variantes. Nenhum desses agregados foi somado.
 
@@ -35,15 +35,15 @@ Seed 1, perfil vazio, patch 16.24.1, limite 5. Fonte estatística OP.GG global c
 
 | ID legado | R | B | E | P | Base |
 |---|---:|---:|---:|---:|---:|
-| low-varus-adc-flecha-de-cerco:adc | .15 | .255 | .10 | .10 | .605 |
-| low-katarina-mid-adagas-de-on-hit:mid | .15 | .255 | .10 | .10 | .605 |
-| low-warwick-jungle-lobo-carrasco:jungle | .15 | .255 | .10 | .10 | .605 |
-| low-sion-top-trem-de-carga-de-noxus:top | .15 | .234 | .10 | .10 | .584 |
-| Blitzcrank:support:offmeta:statistical:3190-3109-3110 | .15 | .0825 | .10 | .10 | .4325 |
+| low-varus-adc-flecha-de-cerco:adc | .125 | .550 | .025 | .075 | .775 |
+| low-katarina-mid-adagas-de-on-hit:mid | .125 | .550 | .025 | .075 | .775 |
+| low-warwick-jungle-lobo-carrasco:jungle | .125 | .550 | .025 | .075 | .775 |
+| low-sion-top-trem-de-carga-de-noxus:top | .125 | .506 | .025 | .075 | .731 |
+| Blitzcrank:support:offmeta:statistical:3190-3109-3110 | .125 | .110 | .025 | .075 | .335 |
 
 ## Limites da entrega
 
-- O snapshot cobre um patch. Sem chave Riot, o adaptador de partidas foi exercitado com fixture na normalização. Faltam a série regional de quatro patches, classificação de especialistas e pro play, atribuição de família via timeline e controles de ouro antes da compra. Bootstrap e percentis existem como cálculos isolados. Os picos exibidos são hipóteses. B usa conceito e keystone como aproximações e neutraliza frequência de rota ausente.
+- O snapshot cobre um patch. Sem chave Riot, o adaptador de partidas foi exercitado com fixture na normalização. Faltam a série regional de quatro patches, classificação de especialistas e pro play, atribuição de família via timeline e controles de ouro antes da compra. Bootstrap e percentis existem como cálculos isolados. Os picos exibidos são hipóteses. B compara núcleo (40%), conceito (35%) e keystone (25%) com a META mais próxima do mesmo campeão e rota. O ranking exige diferença positiva e referência comparável. A frequência da rota e a ordem de compra têm peso zero.
 - A fila de evidências exige revisão manual. A varredura cobre Data Dragon, referência de suporte e o adaptador Riot. Atualização social, investigação multilíngue, cruzamento automático das demais fontes e promoção de candidatos continuam pendentes. A procedência por campo depende do detalhe da ficha legada.
 - O replay mede apenas eventos locais. Sem avaliações reais, faltam validação temporal, simulação de pesos, ajuste de transferência entre patches e comparação de modelos com amostras suficientes. A lista de notas mantém a revisão de remoção para detectar conflitos.
 - A Vercel está em modo estático com persistência local por navegador. O perfil compartilhado com MCP exige a origem local. Pareamento remoto, conexão ao Muse e interface visual no espaço não foram testados. O cliente da demo envia os argumentos estruturados das perguntas. A interpretação natural depende do cliente Muse.
