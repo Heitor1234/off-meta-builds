@@ -1,0 +1,121 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  readFileSync,
+  mkdtempSync,
+  rmSync,
+  cpSync,
+  writeFileSync,
+} from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  family,
+  ready,
+  wilson,
+  score,
+  rarity,
+  effectiveness,
+  rank,
+  describe,
+} from "./engine.js";
+import { participants, concentration, peak } from "./evidence.js";
+const read = (p) => JSON.parse(readFileSync("data/" + p + ".json"));
+const index = read("index");
+const combo = read("champions/Nautilus").combos.find(
+  (c) => c.position === "support",
+);
+const [meta] = combo.builds;
+test("distingue amostra pequena de 50/100 e reduz concentração", () => {
+  assert.deepEqual(
+    wilson(50, 100).map((v) => v.toFixed(3)),
+    ["0.404", "0.596"],
+  );
+  assert(wilson(9, 10)[1] - wilson(9, 10)[0] > 0.19);
+  assert.equal(effectiveness(50, 100, 0.5), 0.5);
+  assert(effectiveness(9, 10, 0.5) < 0.9);
+  const stats = concentration(
+    Array.from({ length: 100 }, () => ({ puuid: "fixture", win: true })),
+  );
+  assert.equal(stats.share, 1);
+  assert.equal(
+    score(meta, [meta], { ...stats, games: 100, wins: 100, baseline: 0.5 })
+      .confidence,
+    "exploratória",
+  );
+});
+test("preserva ausência no top e separa Brasil da Coreia", () => {
+  assert.equal(rarity({ total: 100 }), null);
+  const br = { coverage: true, hits: 1, total: 10000 };
+  const other = { coverage: true, hits: 2000, total: 10000 };
+  assert(rarity(br) > 0.9);
+  assert.equal(rarity(other), 0);
+  assert(score(meta, [meta], { br, other }).signals.R > 0.7);
+});
+test("mantém família por ordem e bloqueia item removido, vídeo parcial e rota desconhecida", () => {
+  const variant = { ...meta, coreIds: meta.coreIds.toReversed() };
+  assert.equal(family(meta), family(variant));
+  assert(
+    score(variant, [meta]).signals.B - score(meta, [meta]).signals.B <= 0.051,
+  );
+  for (const b of [
+    { ...meta, fullIds: [999999] },
+    read("creators").mylonBuilds[0],
+    { ...meta, position: null },
+  ])
+    assert.equal(ready(b, index.catalog), false);
+});
+test("deduplica fixture Match-V5 e exige janela comparável", () => {
+  const match = {
+    metadata: { matchId: "BR1_fixture" },
+    info: {
+      gameVersion: "16.24.1",
+      queueId: 420,
+      platformId: "BR1",
+      participants: [{ participantId: 1 }],
+    },
+  };
+  assert.equal(participants([match, match]).length, 1);
+  assert.equal(peak({}, []), null);
+});
+test("repete seed, separa notas baixas e restaura ranking", () => {
+  const rows = combo.builds.slice(3).map((b) => describe(b, [meta], index));
+  const initial = rank(rows, []);
+  assert.equal(initial.length, 2);
+  assert.equal(rank(rows, [{ ...initial[0], half_stars: 1 }]).length, 1);
+  assert.deepEqual(rank(rows, [{ ...initial[0], half_stars: null }]), initial);
+});
+test("reabre SQLite e reprocessa evento idempotente", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "off-db-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const script = `import {invoke} from './service.js';console.log(invoke('set_rating',{build_version_id:${JSON.stringify(meta.id)},event_id:'a',expected_revision:0,half_stars:9}).revision)`;
+  for (let run = 0; run < 2; run++)
+    assert.equal(
+      execFileSync(process.execPath, ["--input-type=module", "-e", script], {
+        env: { ...process.env, OFF_META_DIR: dir },
+      })
+        .toString()
+        .trim(),
+      "1",
+    );
+});
+test("importa duas vezes e restaura snapshot anterior", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "off-snapshot-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const file of ["scripts", "data", "data.json"])
+    cpSync(file, join(dir, file), { recursive: true });
+  const changed = structuredClone(index);
+  changed.meta.refreshStatus = "fixture";
+  for (const file of ["data/index.json", "data.json"])
+    writeFileSync(join(dir, file), JSON.stringify(changed));
+  const run = (...args) =>
+    execFileSync("python3", [join(dir, "scripts/snapshot.py"), ...args]);
+  run("--source", process.cwd());
+  run("--source", process.cwd());
+  run("--rollback");
+  assert.equal(
+    JSON.parse(readFileSync(join(dir, "data.json"))).meta.refreshStatus,
+    "fixture",
+  );
+});

@@ -164,3 +164,41 @@ main{max-width:1180px;margin:0 auto;padding:10px 20px 40px}
 .route-stats{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);padding:14px 16px;margin:0 0 6px}
 a.ext{color:var(--meta);font-weight:700;text-decoration:underline}
 .empty-msg .creator-btn{margin-top:14px;cursor:pointer;color:var(--text)}
+
+:root{--bg:#181328;--bg2:#241c38;--card:#2a2040;--border:#54436c;--meta:#72ead0;--off:#ffa0cb;--muted:#c9bddc;--amber:#ffdb73}
+body{background:var(--bg);font-family:"Trebuchet MS",system-ui,sans-serif}
+.topbar{align-items:center;padding-block:22px}
+.topbar nav,.filters,.strip,.stars{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.topbar nav{margin-left:auto;font-size:14px;font-weight:bold}
+.topbar a:hover,summary:hover{color:var(--off)}
+.logo,h1,h2,h3{font-family:Impact,"Arial Black",sans-serif;letter-spacing:-.025em}
+.logo{transform:rotate(-3deg);font-style:italic}
+.cover,.champ-head{background:linear-gradient(90deg,#231437 5%,#231437b0 40%,transparent),url(https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nautilus_0.jpg) center 34% /cover;border-radius:20px;padding:30px}
+.cover h1{font-size:clamp(40px,6vw,78px);line-height:.98;margin:0 0 20px;color:#ffda74}
+.cover a{font-weight:bold;color:white}
+.champ-head{background:var(--card)}
+.creator-btn,select,#more{background:#382650;color:white;font:inherit;font-weight:bold;border:1px solid var(--border);padding:12px;border-radius:10px}
+summary{color:var(--meta);cursor:pointer;padding:14px 0;font-weight:bold}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.compare section,.build,.build-grid>*{min-width:0;overflow-wrap:anywhere}
+.build.off{border:1px solid #9b5487}
+.build{background:var(--card);line-height:1.45}
+.build-head h3{flex-basis:80%;font-size:24px}
+.strip{margin-top:14px}
+.strip .item{width:74px}
+.strip img{width:46px;height:46px}
+[data-rating]{border-top:1px solid var(--border);padding-top:14px}
+.stars{gap:0}
+.stars button{background:none;border:0;color:#aa9aba;cursor:pointer;padding:0;height:46px}
+.stars [data-half]:not([data-half="0"]){width:22px;overflow:hidden;font:38px/46px Arial}
+.stars span{display:block;width:44px;text-align:center}
+.stars button:nth-child(even) span{transform:translateX(-22px)}
+.stars button.lit,.stars b{color:var(--amber)}
+.stars b,.stars button[data-half="0"]{margin-left:10px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.compare .build-grid{grid-template-columns:1fr}
+@media(max-width:850px){.compare{grid-template-columns:1fr}.topbar nav{margin:0}.cover{padding:20px}.champ-head{padding:14px}.build{padding:13px}.filters{gap:6px}.topbar,main{padding-inline:14px}}
+.feedback summary{font-size:13px;padding:5px 0;color:var(--muted)}
+.feedback label{display:inline-flex;gap:4px;padding:6px}
+.feedback select{padding:6px}
+#sync button{color:var(--amber);background:transparent;border:1px solid currentColor}

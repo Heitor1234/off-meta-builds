@@ -1,3 +1,4 @@
+import {describe,rank} from './engine.js'
 "use strict";
 /* OFF-Meta Builds — site público completo (SPA estática, sem build step).
    Dados gerados por scripts/build_data.py a partir da exportação integral da
@@ -10,7 +11,7 @@ const ROUTES = ["top", "jungle", "mid", "adc", "support"];
 const ROUTE_LABEL = { top: "TOP", jungle: "JUNGLE", mid: "MID", adc: "ADC", support: "SUPORTE" };
 const TROLL_MSG =
   "Não precisa trollar tanto assim também, dê uma olhada nas outras opções de campeões kkkkk";
-const DD = "https://ddragon.leagueoflegends.com/cdn/16.24.1/img";
+let DD;
 const DD_RUNE = "https://ddragon.leagueoflegends.com/cdn/img";
 const LAYER_LABEL = {
   meta: "Estatísticas OP.GG",
@@ -60,7 +61,7 @@ function num(n) {
   return n == null ? "—" : Number(n).toLocaleString("pt-BR");
 }
 async function fetchJson(path) {
-  const res = await fetch(path);
+  const res = await fetch(path,{signal:AbortSignal.timeout(15000)});
   if (!res.ok) throw new Error(`Falha ao carregar ${path} (${res.status})`);
   return res.json();
 }
@@ -77,7 +78,7 @@ function champIcon(key) { return `${DD}/champion/${key}.png`; }
 const FAV_KEY = "off-meta-builds:favoritos";
 function loadFavs() {
   try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; }
-  catch { return []; }
+  catch(error) { console.warn(error.message); return []; }
 }
 function saveFavs(favs) { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }
 function isFav(id) { return loadFavs().some((f) => f.id === id); }
@@ -222,7 +223,7 @@ function visualReadingHtml(build) {
 function buildHtml(build, opts = {}) {
   const isOff = build.category === "offmeta";
   const trio = build.requiredTrio || {};
-  const pending = trio.items !== "complete" || trio.runes !== "complete";
+  const row=opts.row??describe(build,champCache.get(build.championKey)?.combos.find(c=>c.position===build.position)?.builds.filter(b=>b.category==="meta")??[],INDEX); const pending=!row.ready;
   const fav = isFav(build.id);
   const stats = [];
   if (build.play != null)
@@ -236,7 +237,7 @@ function buildHtml(build, opts = {}) {
     ? `<p class="order-note">Feitiços alternativos: ${build.spellAlt.map((pair) => pair.map((id) => esc((INDEX.catalog.spells[String(id)] || {}).name || id)).join(" + ")).join(" · ")}</p>` : "";
   return `<article class="build${isOff ? " off" : ""}" id="build-${esc(build.id)}">
     <div class="build-head">
-      ${opts.showChampion ? `<a class="build-champ" href="#/campeao/${esc(build.championKey)}/${esc(build.position || "top")}"><img src="${champIcon(build.championKey)}" alt="${esc(champName(build.championKey))}"><span>${esc(champName(build.championKey))}</span></a>` : ""}
+      ${opts.showChampion ? `<a class="build-champ" href="#/campeao/${esc(build.championKey)}/${esc(build.position || "")}"><img src="${champIcon(build.championKey)}" alt="${esc(champName(build.championKey))}"><span>${esc(champName(build.championKey))}</span></a>` : ""}
       <span class="badge ${isOff ? "off" : "meta"}">${isOff ? "OFF-META" : "META"}</span>
       <span class="badge layer">${esc(LAYER_LABEL[build.layer] || build.layer)}</span>
       <span class="badge ${build.lowChance ? "low" : "eff"}">${esc(EFF_LABEL[build.effectiveness] || build.effectiveness)}</span>
@@ -245,6 +246,16 @@ function buildHtml(build, opts = {}) {
       <button class="fav-btn${fav ? " active" : ""}" data-fav="${esc(build.id)}" data-champion="${esc(build.championKey)}" data-source="${esc(opts.source || "champion")}" title="Favoritar">${fav ? "★" : "☆"}</button>
     </div>
     <p class="concept"><b>${esc(build.conceptLabel || "")}</b>${build.position ? ` · ${esc(ROUTE_LABEL[build.position] || build.position)}` : ""}${build.dateText ? ` · ${esc(build.dateText)}` : ""}</p>
+    <div class="strip">${(build.coreIds||[]).map(id=>itemHtml(id)).join("")}</div>
+    <p>${esc(build.championKey==="Nautilus"&&build.position==="support"&&isOff?(build.layer==="keystone"?"A âncora prende um alvo e o Glacial desacelera quem tenta salvá-lo.":"Entre de âncora, proteja o aliado com o Medalhão e aguente a resposta com Espinhos e Rookern."):build.strengths?.[0]||build.proposal||"Mecânica em investigação")}</p>
+    <p><b>Pico teórico</b> · ${esc(row.peak)}</p><p><b>Risco</b> · ${esc(build.weaknesses?.[0]||build.lowChanceReason||"Desconhecido")}</p>
+    <div data-champ="${esc(build.championKey)}" data-rating="${esc(row.build_version_id)}">${ratingHtml(row.build_version_id)}</div>
+    <details><summary>Como jogar e por que apareceu</summary>
+    <p>${esc(row.reason||row.region)} · Confiança ${esc(row.confidence)}</p>
+    <p>Base ${pct(row.base)} · ${Object.entries(row.signals).map(([k,v])=>({R:"Raridade",B:"Bizarrice",E:"Efetividade",P:"Pico"})[k]+" "+(v==null?"desconhecida":pct(v))+" (+"+pct(row.contributions[k])+")").join(" · ")}</p>
+    <p>Wilson 95% · ${row.interval?.map(x=>pct(x)).join(" a ")||"desconhecido"} · Jogadores únicos e concentração desconhecidos</p>
+    <p>Iniciais · ${build.starters?.length?"ver itens":"desconhecidos"} · Habilidades · ${build.skillOrder?.join(" › ")||"desconhecidas"} · Alternativas · ${build.situationalIds?.length?"ver itens":"desconhecidas"} · Evitar · ${esc(build.avoidText||"desconhecido")}</p>
+    <p>Fases e confrontos · ${esc(build.bestWhen||"Desconhecidos")} · Sequência por fase desconhecida</p>
     ${build.proposal ? `<p class="concept">${esc(build.proposal)}</p>` : ""}
     ${build.lowChance && build.lowChanceReason ? `<p class="warning">⚠ Chance baixa de efetividade — ${esc(build.lowChanceReason)}. Não é impossível: a gameplay do jogador define se funciona.</p>` : ""}
     ${build.evidence ? `<p class="concept"><b>Evidência:</b> ${esc(build.evidence)}</p>` : ""}
@@ -281,7 +292,7 @@ function buildHtml(build, opts = {}) {
     ${visualReadingHtml(build)}
     ${stats.length ? `<div class="stats">${stats.join("<br>")}</div>` : ""}
     <p class="source">Fonte: ${build.sourceUrl ? `<a class="ext" href="${esc(build.sourceUrl)}" target="_blank" rel="noopener">${esc(build.sourceLabel || build.sourceUrl)}</a>` : esc(build.sourceLabel || "—")} · Patch ${esc(INDEX.meta.patch)}</p>
-  </article>`;
+  </details></article>`;
 }
 
 function bindFavButtons(root = document) {
@@ -330,19 +341,21 @@ function auditHtml() {
 }
 
 function renderHome() {
+  window.scrollTo(0,0);
   const cov = INDEX.coverage;
   app.innerHTML = `
+    <section class="cover"><h1>Quem deixou<br>isso passar?</h1><a href="#/campeao/Nautilus/support">Testar Nautilus suporte ↗</a></section>
     <div class="search-row">
       <div class="search-box"><input id="search" type="search" placeholder="Buscar campeão…" autocomplete="off"></div>
       <a class="creator-btn" href="#/criador/vinylol">@vinylol1</a>
       <a class="creator-btn" href="#/criador/mylon">Mylon</a>
       <a class="creator-btn fav-link" href="#/favoritos">★ Favoritos (${loadFavs().length})</a>
     </div>
-    <p class="stats-line"><b>${num(cov.champions)} campeões</b> · <b>${num(cov.totalBuilds)} builds</b> ·
+    <details><summary>Patch ${esc(INDEX.meta.patch)} · ${num(cov.totalBuilds)} builds · Ver cobertura</summary><p class="stats-line"><b>${num(cov.champions)} campeões</b> · <b>${num(cov.totalBuilds)} builds</b> ·
       ${num(cov.combosWithBuilds)} combinações campeão+rota com builds (${num(cov.combosWithData)} com dados consolidados + ${num(cov.rareRouteCombos)} rotas raras) ·
       ${num(cov.metaBuilds)} builds META · ${num(cov.offStatisticalCombos)} rotas com OFF-META estatística ·
       ${num(cov.lowChanceBuilds)} com selo de baixa chance · ${num(cov.curatedBuilds)} de curadoria ·
-      patch ${esc(INDEX.meta.patch)} · coletado em ${esc(INDEX.meta.collectedAt)}</p>
+      patch ${esc(INDEX.meta.patch)} · coletado em ${esc(INDEX.meta.collectedAt)}</p></details>
     <div id="grid" class="grid"></div>
     <div id="grid-empty"></div>
     ${INDEX.featured ? `<h2 class="section-title off">Build em destaque</h2>${buildHtml(INDEX.featured, { showChampion: true })}` : ""}
@@ -350,6 +363,7 @@ function renderHome() {
   const grid = document.getElementById("grid");
   const empty = document.getElementById("grid-empty");
   const input = document.getElementById("search");
+  input.setAttribute("aria-label","Buscar campeão");
   function draw() {
     const q = norm(input.value);
     const list = INDEX.champions.filter((c) =>
@@ -424,15 +438,24 @@ async function renderChampion(key, routeParam) {
       return `<a class="route-tab${r === route ? " active" : ""}" href="#/campeao/${esc(key)}/${r}">${ROUTE_LABEL[r]}${n ? ` (${n})` : ` <span class="dot">sem dados</span>`}</a>`;
     }).join("")}</nav>
     ${routeStatsHtml(combo ? combo.route : null)}
-    <h2 class="section-title meta">BUILDS META — ${ROUTE_LABEL[route]} (${metaBuilds.length})</h2>
-    ${metaBuilds.length ? metaBuilds.map((b) => buildHtml(b)).join("") : `<p class="no-data">Sem build META nesta rota.</p>`}
-    <h2 class="section-title off">BUILDS OFF-META — ${ROUTE_LABEL[route]} (${offBuilds.length})</h2>
-    ${offBuilds.length ? offBuilds.map((b) => buildHtml(b)).join("") : `<p class="no-data">Sem build OFF-META viável detectada nesta rota por enquanto.</p>`}
-    ${data.creatorBuilds && data.creatorBuilds.length ? `
-      <h2 class="section-title off">BUILDS DE CRIADOR SEM ROTA CONFIRMADA (${data.creatorBuilds.length})</h2>
-      <p class="concept">Builds do criador catalogadas para ${esc(champ.name)} cuja rota não foi confirmada na fonte — exibidas separadas para não inventar rota.</p>
-      ${data.creatorBuilds.map((b) => buildHtml(b)).join("")}` : ""}`;
+    <div class="filters"><select aria-label="Estilo" id="style"><option value="">Todos os estilos</option>${[...new Set(offBuilds.map(b=>b.concept))].map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+    <select aria-label="Evidência" id="evidence"><option value="">Toda evidência</option><option value="ready">Itens e runas completos</option><option value="lab">Pendentes</option></select>
+    <select aria-label="Patch"><option>Patch ${esc(INDEX.meta.patch)}</option></select></div>
+    <div class="compare"><section><h2 class="section-title meta">META</h2>${metaBuilds.map(b=>buildHtml(b,{row:describe(b,metaBuilds,INDEX)})).join('')||'Sem referência'}</section>
+    <section><h2 class="section-title off">OFF-META</h2><div id="choices"></div></section></div>`;
+  const drawChoices=()=>{
+    const style=document.querySelector('#style').value
+    const evidence=document.querySelector('#evidence').value
+    const rows=offBuilds.map(b=>describe(b,metaBuilds,INDEX)).filter(r=>(!style||style===r.style)&&(!evidence||r.ready===(evidence==='ready')))
+    const chosen=rank(rows,Object.values(profile).filter(v=>v.x),{limit:rows.length})
+    const all=[...chosen,...rows.filter(r=>!chosen.some(c=>c.id===r.id))]
+    const choices=document.querySelector('#choices')
+    choices.innerHTML=all.map(row=>buildHtml(offBuilds.find(b=>b.id===row.id),{row})).join('')||'Sem opções neste filtro.'
+    bindFavButtons(choices)
+  }
+  document.querySelector('.filters').onchange=drawChoices
   bindFavButtons(app);
+  drawChoices()
   window.scrollTo(0, 0);
 }
 
@@ -519,7 +542,7 @@ async function renderFavorites() {
         const data = await loadChampion(fav.championKey);
         build = [...data.combos.flatMap((c) => c.builds), ...data.creatorBuilds]
           .find((b) => b.id === fav.id);
-      } catch { /* campeão removido da biblioteca */ }
+      } catch(error){console.warn(error.message)}
     }
     if (build) resolved.push({ build, source: fav.source });
   }
@@ -540,6 +563,7 @@ async function route() {
     else if (parts[0] === "campeao" && parts[1]) await renderChampion(parts[1], parts[2]);
     else if (parts[0] === "criador" && (parts[1] === "vinylol" || parts[1] === "mylon"))
       await renderCreator(parts[1]);
+    else if (["notas","amei","descobrir","laboratorio"].includes(parts[0])) await discover(parts[0]);
     else if (parts[0] === "favoritos") await renderFavorites();
     else renderHome();
   } catch (err) {
@@ -550,6 +574,7 @@ async function route() {
 (async function init() {
   try {
     INDEX = await fetchJson("data/index.json");
+    DD = `https://ddragon.leagueoflegends.com/cdn/${INDEX.meta.patch}/img`;
     const footer = document.getElementById("footer-meta");
     if (footer) {
       footer.textContent =
@@ -557,9 +582,128 @@ async function route() {
         `patch ${INDEX.meta.patch} · dados coletados em ${INDEX.meta.collectedAt}. ` +
         `Estatísticas OP.GG; curadoria e criadores @vinylol1 e Mylon com atribuição em cada build.`;
     }
+    await sync(); window.addEventListener("online", sync); window.addEventListener("focus",sync);
     window.addEventListener("hashchange", route);
     await route();
   } catch (err) {
     app.innerHTML = `<p class="empty-msg">Erro ao carregar a biblioteca: ${esc(err.message)}</p>`;
   }
 })();
+
+const local=document.querySelector('meta[name="profile-api"]')!==null
+let profile=JSON.parse(localStorage.getItem('off.profile')||'{}')
+const queue=JSON.parse(localStorage.getItem('off.queue')||'[]')
+let syncing=false
+function ratingHtml(id){
+ const value=profile[id]?.half_stars||0
+ const tags=profile[id]?.tags||[]
+ return `<div>Quanto você se divertiu jogando?</div><details class="feedback"><summary>Tags e resultado opcionais</summary>${["explosão","imortalidade","mobilidade","controle","surpresa","demorada","frustrante"].map(tag=>`<label><input type="checkbox" value="${tag}" ${tags.includes(tag)?"checked":""}>${tag}</label>`).join(" ")}<select aria-label="Resultado"><option value="">Resultado</option><option value="1" ${profile[id]?.victory===true?"selected":""}>Vitória</option><option value="0" ${profile[id]?.victory===false?"selected":""}>Derrota</option></select><p>Escolha as estrelas para salvar.</p></details><div class="stars">${Array.from({length:10},(_,i)=>`<button aria-label="${(i+1)/2} estrelas" aria-pressed="${i+1===value}" class="${i<value?'lit':''}" data-half="${i+1}"><span>★</span></button>`).join('')}<b>${value?value/2:'—'}</b>${value?'<button data-half="0">Remover</button>':''}</div>`
+}
+function refresh(){
+ localStorage.setItem('off.profile',JSON.stringify(profile))
+ localStorage.setItem('off.queue',JSON.stringify(queue))
+ document.querySelectorAll('[data-rating]').forEach(el=>{
+ if(!el.querySelector('.feedback[open]'))el.innerHTML=ratingHtml(el.dataset.rating)
+ })
+ document.querySelector('#sync').textContent=queue.length?queue.length+' pendente(s)':local?'Perfil local':'Neste navegador'
+}
+async function api(name,args){
+ const response=await fetch('/private/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(5000)})
+ if(!response.ok)throw Error(await response.text())
+ return response.json()
+}
+async function sync(){
+ if(syncing||!local){refresh();return}
+ syncing=true
+ try{
+ while(queue.length){
+ const {name,args}=queue[0]
+ await api(name,args)
+ queue.shift()
+ refresh()
+ }
+ const {ratings}=await api('list_ratings',{})
+ if(!queue.length)profile=Object.fromEntries(ratings.map(v=>[v.build_version_id,v]))
+ refresh()
+ }catch(error){
+ refresh()
+ const status=document.querySelector('#sync')
+ if(error.message.includes('Conflito')){
+ const resolve=document.createElement('button')
+ resolve.textContent='Conflito · usar nota do servidor'
+ resolve.onclick=()=>{const id=queue[0].args.build_version_id;for(let i=queue.length-1;i>=0;i--)if(queue[i].args.build_version_id===id)queue.splice(i,1);refresh();void sync()}
+ status.append(resolve)
+ }else status.textContent+=' · Sem conexão'
+ }finally{syncing=false}
+}
+app.addEventListener('click',event=>{
+ const button=event.target.closest('[data-half]')
+ if(!button)return
+ const id=button.closest('[data-rating]').dataset.rating
+ const champion=button.closest('[data-rating]').dataset.champ
+ const page=champCache.get(champion)
+ const combo=page?.combos.find(c=>c.builds.some(b=>b.id+"@"+INDEX.meta.patch===id))
+ const ratingBuild=combo?.builds.find(b=>b.id+"@"+INDEX.meta.patch===id)
+ const snapshot=ratingBuild?describe(ratingBuild,combo.builds.filter(b=>b.category==='meta'),INDEX):{}
+ const half_stars=Number(button.dataset.half)
+ const expected_revision=profile[id]?.revision??0
+ const args={build_version_id:id,expected_revision,event_id:crypto.randomUUID()}
+ if(half_stars){
+ const panel=button.closest('[data-rating]')
+ args.half_stars=half_stars
+ args.tags=Array.from(panel.querySelectorAll('input:checked'),input=>input.value)
+ const victory=panel.querySelector('select').value
+ if(victory)args.victory=victory==='1'
+ }
+ profile[id]={...profile[id],...snapshot,...args,champion,build_version_id:id,half_stars,revision:expected_revision+1}
+ button.closest("[data-rating]").querySelector(".feedback").open=false
+ queue.push({name:half_stars?'set_rating':'remove_rating',args})
+ refresh()
+ void sync()
+})
+async function discover(mode){
+ app.innerHTML='<p class="loading">Consultando a biblioteca…</p>'
+ const votes=Object.values(profile).filter(v=>v.half_stars)
+ const options={seed:'1',limit:10,loved:mode==='amei'}
+ const notes=mode==='notas'
+ const lab=mode==='laboratorio'
+ let results=[]
+ if(notes)results=votes.sort((a,b)=>b.half_stars-a.half_stars)
+ else if(options.loved&&!votes.some(v=>v.half_stars>=8))results=[]
+ else if(local&&!lab)results=(await api('recommend_builds',options)).results
+ else{
+ const rows=[]
+ for(let i=0;i<INDEX.champions.length;i+=6){
+ const pages=await Promise.all(INDEX.champions.slice(i,i+6).map(c=>loadChampion(c.key)))
+ for(const page of pages)for(const c of page.combos){
+ const meta=c.builds.filter(b=>b.category==='meta')
+ for(const b of c.builds)if(b.category==='offmeta')rows.push(describe(b,meta,INDEX))
+ }
+ }
+ results=lab?rows.filter(r=>!r.ready||r.confidence==='exploratória'):rank(rows,rows.flatMap(r=>profile[r.build_version_id]?[{...r,...profile[r.build_version_id]}]:[]),options)
+ }
+ if(!location.hash.includes(mode))return
+ app.innerHTML=`<a class="back" href="#/">← Campeões</a><h1>${({notas:'Minhas notas',amei:'Parecidas com as que amei',descobrir:'Me surpreenda',laboratorio:'Laboratório'})[mode]}</h1><div id="results"></div><button id="more">Ver mais</button>`
+ const list=document.querySelector('#results'),more=document.querySelector('#more')
+ if(!results.length)list.textContent=options.loved?'Avalie uma build com 4 ou mais estrelas.':'Nenhuma nota ainda.'
+ async function next(){
+ more.disabled=true
+ const batch=results.splice(0,6)
+ const cards=await Promise.all(batch.map(async row=>{
+ const id=row.id||row.build_version_id.slice(0,row.build_version_id.lastIndexOf('@'))
+ const key=row.champion||row.championKey
+ if(!key)return ''
+ const page=await loadChampion(key)
+ const b=[...page.combos.flatMap(c=>c.builds),...page.creatorBuilds].find(b=>b.id===id)
+ return b?buildHtml(b,{showChampion:true,row:row.signals?row:undefined}):''
+ }))
+ const group=document.createElement('div')
+ group.innerHTML=cards.join('')
+ list.append(group)
+ bindFavButtons(group)
+ more.hidden=!results.length
+ more.disabled=false
+ }
+ more.onclick=next
+ await next()
+}
