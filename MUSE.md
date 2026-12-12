@@ -18,7 +18,7 @@ Adicione a entrada de [muse.example.json](muse.example.json) ao bloco `mcp_serve
 
 1. Chame `get_coverage` para confirmar o acesso ao catálogo.
 2. Chame `recommend_builds` com `{"objective":true,"limit":10}`. Passe o `build_version_id` a `explain_score` para explicar a nota base e o ajuste da amostra.
-3. Para uma avaliação solicitada pelo usuário, consulte `list_ratings` e use a revisão atual em `set_rating` ou `remove_rating`. Reutilize o mesmo `event_id` ao repetir a operação.
-4. Use `request_refresh` para enfileirar pedidos de atualização. Rode `npm run scan` para coletar dados. Consulte o [README](README.md) para importação e rollback.
+3. Para uma avaliação solicitada pelo usuário, consulte `list_ratings` e use a revisão atual em `set_rating` (estrelas inteiras `stars` 0–5: 5 = off-meta e interessante, 0 = totalmente META/nada interessante) ou `remove_rating` (remover é diferente de nota 0). Reutilize o mesmo `event_id` ao repetir a operação.
+4. As varreduras oficiais (14h/23h30) rodam fora deste repo; não há coleta própria aqui. Consulte o [README](README.md) para importação e rollback e [docs/RATINGS.md](docs/RATINGS.md) para a sincronização das notas com o site.
 
 O conector usa MCP stdio e perfil pessoal local. A validação automatizada usa um cliente MCP de teste. A conexão ao vivo com o Muse Code está pendente.

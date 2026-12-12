@@ -28,7 +28,7 @@ try {
       env,
     }),
   );
-  assert.equal((await client.listTools()).tools.length, 12);
+  assert.equal((await client.listTools()).tools.length, 9);
   const partial = (await call("search_builds", { creator: "mylon", limit: 1 }))
     .results[0];
   assert.equal(partial.ready, false);
@@ -64,11 +64,11 @@ try {
     build_version_id,
     expected_revision: 0,
     event_id: "demo",
-    half_stars: 9,
+    stars: 5,
   };
   console.log(
-    "Dou 4,5 para o segundo",
-    await call("set_rating", event).then((v) => v.half_stars),
+    "Dou 5 para o segundo",
+    await call("set_rating", event).then((v) => v.stars),
   );
   assert.equal((await call("set_rating", event)).revision, 1);
   assert(
@@ -98,24 +98,24 @@ try {
     web.results.map((r) => r.id),
     results.map((r) => r.id),
   );
-  await page.locator(".cover a").click();
-  const panel = page.locator('[data-rating="' + build_version_id + '"]');
-  await panel.locator("b").filter({ hasText: "4.5" }).waitFor();
-  await panel.locator('[data-half="6"]').press("Enter");
-  await page.waitForFunction(() => localStorage.getItem("off.queue") === "[]");
+  await page.goto(url + "#/campeao/Nautilus/support");
+  const panel = page.locator('[data-rating="' + results[1].id + '"]');
+  await panel.locator("b").filter({ hasText: "5" }).first().waitFor();
+  await panel.locator('[data-stars="3"]').press("Enter");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("off.ratings.outbox.v2") || "[]").length === 0);
   const current = async () =>
     (await call("list_ratings")).ratings.find(
       (r) => r.build_version_id === build_version_id,
     );
-  assert.equal((await current()).half_stars, 6);
+  assert.equal((await current()).stars, 3);
   await page.context().setOffline(true);
-  await panel.locator('[data-half="0"]').click();
+  await panel.locator('[data-remove-rating]').click();
   await page.waitForFunction(() =>
     document.querySelector("#sync").textContent.includes("Sem conexão"),
   );
   await page.context().setOffline(false);
-  await page.waitForFunction(() => localStorage.getItem("off.queue") === "[]");
-  assert.equal((await current()).half_stars, null);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("off.ratings.outbox.v2") || "[]").length === 0);
+  assert.equal((await current()).stars, null);
   assert.deepEqual((await call("recommend_builds", filters)).results, results);
   await page.evaluate(
     (id) =>
@@ -148,19 +148,19 @@ try {
     };
     await page.evaluate(() => window.scrollTo(0, 0));
     await capture("busca");
-    await page.locator(".cover a").click();
+    await page.goto(url + "#/campeao/Nautilus/support");
     await page
       .locator("#choices .build")
       .first()
       .evaluate((el) => el.scrollIntoView());
     await capture("card");
-    await panel.locator('[data-half="9"]').press("Enter");
+    await panel.locator('[data-stars="5"]').press("Enter");
     await panel.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await capture("nota");
-    assert.equal((await current()).half_stars, 9);
-    await panel.locator('[data-half="0"]').click();
+    assert.equal((await current()).stars, 5);
+    await panel.locator('[data-remove-rating]').click();
     await page.waitForFunction(
-      () => localStorage.getItem("off.queue") === "[]",
+      () => JSON.parse(localStorage.getItem("off.ratings.outbox.v2") || "[]").length === 0,
     );
   }
   console.log(

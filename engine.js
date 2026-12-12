@@ -1,5 +1,7 @@
 import usage from "./route-rates.json" with { type: "json" };
 import { weights, params } from "./weights.js";
+import { keystoneIdOf, hasItems, isAvailable } from "./ratings-core.js";
+export { isAvailable };
 const clamp = (x) => Math.min(1, Math.max(0, x));
 
 export function wilson(v, n) {
@@ -21,7 +23,7 @@ export function effectiveness(v, n, b) {
   const q = (v + params.prior * b) / (n + params.prior);
   return clamp(0.5 + (q - b) / 0.2);
 }
-const key = (b) => b.runes?.primaryIds[0] ?? b.keystoneOnly?.keystoneId;
+const key = (b) => keystoneIdOf(b);
 const core = (b) => [...new Set(b.coreIds || [])].sort((a, b) => a - b);
 export const family = (b) =>
   [b.championKey, b.position, b.concept, core(b).join("-"), key(b)].join("/");
@@ -49,6 +51,18 @@ function buildDifference(build, meta) {
   return Math.min(...references.map(reference => unusual(build, reference)));
 }
 
+// Elegível para o Gabinete (regra do Heitor): itens + runa principal
+// presentes, incluindo curadoria/@vinylol1/Mylon. Estatística ausente não
+// exclui: o score fica parcial e rotulado, nunca inventado.
+export function eligible(b, catalog) {
+  if (!b.position || b.category !== "offmeta" || !isAvailable(b)) return false;
+  const items = [...(b.fullIds || []), ...core(b)].filter(Boolean);
+  if (catalog && items.some((id) => !catalog.items[id])) return false;
+  if (catalog && key(b) && !catalog.runes[key(b)]) return false;
+  return true;
+}
+// Completa no sentido estrito (página de runas inteira) — usado só como
+// informação de completude, não como gate do ranking.
 export function ready(b, catalog) {
   const r = b.runes;
   return Boolean(
@@ -68,11 +82,17 @@ export function ready(b, catalog) {
   );
 }
 function sampleQuality(games, players, share) {
-  const size = games == null ? 1 : clamp(games / params.minimum);
+  // Penalidade forte e logarítmica para amostras minúsculas: 1 partida
+  // perde ~0,21, 5 perdem ~0,15, 15 perdem ~0,10, 100+ não perdem.
+  // Sem amostra conhecida (criador/curadoria) não há penalidade de tamanho:
+  // o score é parcial/rotulado, não punido como se fosse amostra de 1.
+  const size = games == null ? 1 : clamp(Math.log10(games + 1) / 2);
   const diversity = players == null ? 1 : clamp(players / params.players);
   const balance = share > 0 ? Math.min(1, params.share / share) : 1;
   const penalty = params.smallSamplePenalty * (1 - size) +
-    params.concentratedSamplePenalty * (1 - Math.min(diversity, balance));
+    (players == null && share == null
+      ? 0
+      : params.concentratedSamplePenalty * (1 - Math.min(diversity, balance)));
   return { games, players, share, penalty };
 }
 
@@ -85,26 +105,56 @@ function distinctivePeak(peak) {
 
 export function score(b, meta, e = {}) {
   const groups = [e.br, e.other, e.history].map(rarity);
-  const R = groups.every((x) => x == null)
+  // R (raridade da build): grupos regionais quando existirem; senão, proxy
+  // honesto pelo tamanho da amostra observada (menos partidas = mais rara).
+  // Criador/curadoria sem amostra: R ausente, peso renormalizado.
+  let R = groups.every((x) => x == null)
     ? null
     : groups.reduce((sum, x, i) => sum + (x ?? 0.5) * [0.65, 0.2, 0.15][i], 0);
+  if (R == null && b.play != null) {
+    R = clamp(1 - Math.log10(b.play + 1) / 3);
+  }
   const B = buildDifference(b, meta);
+  // E (efetividade): win rate da build com encolhimento contra a baseline
+  // da rota (win rate ponderado das builds META do mesmo campeão+rota, ou
+  // baseline explícita). Sem estatística da build: E ausente.
+  let baseline = e.baseline ?? null;
+  if (baseline == null) {
+    const refs = (meta || []).filter((r) => r.play && r.winRate != null);
+    const totalPlay = refs.reduce((sum, r) => sum + r.play, 0);
+    if (totalPlay > 0) {
+      baseline = refs.reduce((sum, r) => sum + r.play * r.winRate, 0) / totalPlay;
+    }
+  }
+  const games = e.games ?? b.play ?? null;
+  const wins = e.wins ?? (b.play != null && b.winRate != null ? Math.round(b.play * b.winRate) : null);
   const signals = {
     R,
     B,
     L: e.routeShare == null ? null : 1 - e.routeShare,
     C: e.championRarity ?? null,
-    E: effectiveness(e.wins, e.games, e.baseline),
+    E: effectiveness(wins, games, baseline),
     P: distinctivePeak(e.peak),
   };
   const shrink = e.share ? Math.min(1, params.share / e.share) : 1;
+  // Sinais ausentes NÃO entram como neutro: os pesos conhecidos são
+  // renormalizados e o score é rotulado parcial (knownWeight < 1).
+  const known = Object.entries(weights).filter(([k]) => signals[k] != null);
+  const knownWeight = known.reduce((sum, [, w]) => sum + w, 0);
   const contributions = Object.fromEntries(
     Object.entries(weights).map(([k, w]) => [
       k,
-      w * (0.5 + shrink * ((signals[k] ?? 0.5) - 0.5)),
+      // Concentração só reduz desvios positivos; nunca recompensa.
+      signals[k] == null ? null : w * (signals[k] > 0.5 ? 0.5 + shrink * (signals[k] - 0.5) : signals[k]),
     ]),
   );
-  const base = Object.values(contributions).reduce((a, b) => a + b, 0);
+  // Renormaliza os pesos conhecidos, mas encolhe o resultado em direção ao
+  // neutro conforme a fração conhecida: score com 5% de sinais conhecidos
+  // não pode liderar como se fosse completo. Rotulado parcial na UI.
+  const renormalized = knownWeight > 0
+    ? known.reduce((sum, [k]) => sum + contributions[k], 0) / knownWeight
+    : 0.5;
+  const base = 0.5 + (renormalized - 0.5) * Math.sqrt(knownWeight);
   const interval =
     b.play && b.winRate != null
       ? wilson(Math.round(b.play * b.winRate), b.play)
@@ -113,11 +163,14 @@ export function score(b, meta, e = {}) {
     signals,
     contributions,
     base,
+    knownWeight,
+    partial: knownWeight < 0.999,
+    baseline,
     interval,
-    sample: sampleQuality(e.games ?? b.play, e.players, e.share),
+    sample: sampleQuality(games, e.players, e.share),
     groups,
     confidence:
-      e.games >= params.minimum &&
+      games >= params.minimum &&
       e.players >= params.players &&
       e.share <= params.share
         ? "triagem atendida"
@@ -152,7 +205,7 @@ export function describe(b, meta, index, e) {
   );
   x[b.championKey] = 0.05;
   for (const [k, v] of Object.entries(result.signals)) {
-    x[k] = (v ?? 0.5) * (k === "C" ? 0.05 : 1);
+    if (v != null) x[k] = v * (k === "C" ? 0.05 : 1);
   }
   return {
     ...result,
@@ -162,6 +215,10 @@ export function describe(b, meta, index, e) {
     family: family(b),
     build_version_id: version(b, index.meta.patch),
     ready: ready(b, index.catalog),
+    eligible: eligible(b, index.catalog),
+    available: isAvailable(b),
+    layer: b.layer,
+    category: b.category,
     name: b.name,
     id: b.id,
     position: b.position,
@@ -172,14 +229,16 @@ export function describe(b, meta, index, e) {
 }
 const dot = (a, b) =>
   Object.entries(a).reduce((s, [k, v]) => s + v * (b[k] ?? 0), 0);
+// Nota 0–5 (off-meta/interessante); null/ausente = sem nota ou tombstone.
+const voteStars = (v) => v.stars ?? (v.half_stars != null ? v.half_stars / 2 : null);
 export function fit(votes) {
-  const active = votes.filter((v) => v.half_stars);
+  const active = votes.filter((v) => voteStars(v) != null && v.x && Number.isFinite(v.base));
   const counts = new Map();
   for (const v of active) counts.set(v.family, (counts.get(v.family) || 0) + 1);
   const rows = active.map((v) => ({
     ...v,
     w: 1 / counts.get(v.family),
-    y: (v.half_stars - 1) / 9 - v.base,
+    y: voteStars(v) / 5 - v.base, // alvo normalizado 0..1
   }));
   const m = counts.size,
     coef = {};
@@ -193,13 +252,12 @@ export function fit(votes) {
         gradient[k] = (gradient[k] ?? 0) + error * v;
     }
     for (const [k, v] of Object.entries(gradient))
-      coef[k] = (coef[k] * 5 * m + v) / (params.ridge + 5 * m);
+      coef[k] = ((coef[k] ?? 0) * 5 * m + v) / (params.ridge + 5 * m);
   }
   return (row) => {
     const residual = intercept + dot(row.x, coef);
-    const personal = clamp(
-      row.base + ((params.transfer * m) / (m + 20)) * residual,
-    );
+    const raw = row.base + ((params.transfer * m) / (m + 20)) * residual;
+    const personal = Number.isFinite(raw) ? clamp(raw) : clamp(row.base ?? 0);
     const preferences = Object.keys(row.x)
       .filter((k) => coef[k] > 0)
       .sort((a, b) => coef[b] - coef[a])
@@ -215,15 +273,18 @@ function tie(seed, id) {
   return h >>> 0;
 }
 export function rank(rows, votes, options = {}) {
-  const candidates = rows.filter(row => row.ready && row.signals.B > 0)
+  const candidates = rows.filter(row => (row.eligible ?? row.ready) && (row.signals.B == null || row.signals.B > 0))
     .map(row => ({ ...row, rankingScore: clamp(row.base - row.sample.penalty) }));
   if (options.objective) {
     const families = new Set();
+    const perChampion = new Map();
     return candidates
       .sort((a,b) => b.rankingScore - a.rankingScore || a.id.localeCompare(b.id, "en"))
       .filter(row => {
         if (families.has(row.family)) return false;
+        if ((perChampion.get(row.champion) || 0) >= 2) return false;
         families.add(row.family);
+        perChampion.set(row.champion, (perChampion.get(row.champion) || 0) + 1);
         return true;
       })
       .slice(0, options.limit ?? 10)
@@ -232,23 +293,32 @@ export function rank(rows, votes, options = {}) {
   const predict = fit(votes),
     selected = [],
     seen = new Set(),
-    loved = votes.filter((v) => v.half_stars >= 8);
+    loved = votes.filter((v) => voteStars(v) >= 4);
+  // Aversão: famílias parecidas com notas 0–1 (totalmente META/nada
+  // interessante) saem das recomendações. Nota 2 não bane: é sinal fraco
+  // que a regressão já aprende sem excluir a família inteira.
   const low = new Set(
-    votes.filter((v) => v.half_stars && v.half_stars <= 4).map((v) => v.family),
+    votes.filter((v) => voteStars(v) != null && voteStars(v) <= 1).map((v) => v.family),
   );
   if (options.loved && !loved.length) return [];
+  const ratedIds = new Set(votes.filter((v) => voteStars(v) != null).map((v) => v.id).filter(Boolean));
+  const excludeRated = options.excludeRated ?? !options.strange;
   const pool = candidates
     .filter(
       (r) =>
         !low.has(r.family) &&
+        (!excludeRated || !ratedIds.has(r.id)) &&
         (!options.loved || !loved.some((v) => v.family === r.family)),
     )
     .map(predict);
   while (selected.length < (options.limit ?? 10)) {
     const explore = selected.length % 5 === 4;
     let best = null;
+    const perChampion = new Map();
+    for (const row of selected) perChampion.set(row.champion, (perChampion.get(row.champion) || 0) + 1);
     for (const row of pool) {
       if (seen.has(row.family)) continue;
+      if ((perChampion.get(row.champion) || 0) >= 2) continue;
       const sim = Math.max(
         0,
         ...selected.map((other) => similarity(row, other)),
@@ -277,10 +347,10 @@ export function rank(rows, votes, options = {}) {
       best.explore
         ? "Exploração diversa"
         : options.loved
-          ? "Afinidade com favoritas de 4+ estrelas"
+          ? "Afinidade com builds off-meta/interessantes de 4+ estrelas"
           : options.strange
             ? "Distância da META"
-            : "Diversão estimada",
+            : "Off-meta/interessante estimado",
       best.peak,
       best.region,
       ...best.preferences,

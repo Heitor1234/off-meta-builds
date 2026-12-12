@@ -4,6 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
 import { describe, rank } from "./engine.js";
+import { snapshotFromBuild, canonicalKey, TAG_ALLOWLIST } from "./ratings-core.js";
 const read = (file) =>
   JSON.parse(
     readFileSync(new URL("./data/" + file + ".json", import.meta.url)),
@@ -13,9 +14,7 @@ const root = process.env.OFF_META_DIR || join(homedir(), ".off-meta");
 mkdirSync(root, { recursive: true, mode: 0o700 });
 const db = new DatabaseSync(join(root, "profile.sqlite"));
 db.exec(`PRAGMA busy_timeout=5000;
-CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,build TEXT,revision INT,payload TEXT,snapshot TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE(build,revision));
-CREATE TABLE IF NOT EXISTS inbox(id TEXT PRIMARY KEY,kind TEXT,payload TEXT);
-CREATE TABLE IF NOT EXISTS impressions(payload TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP);`);
+CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,build TEXT,revision INT,payload TEXT,snapshot TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE(build,revision));`);
 const builds = new Map(),
   rows = [],
   refs = new Map();
@@ -64,26 +63,27 @@ export const schemas = {
   explain_score: target,
   list_ratings: {},
   get_coverage: {},
+  // Estrelas inteiras 0–5: quão off-meta e interessante (5 = muito;
+  // 0 = totalmente META/nada interessante). Remoção é ferramenta separada.
   set_rating: {
     ...action,
-    half_stars: z.number().int().min(1).max(10),
-    tags: z.array(id).max(10).optional(),
+    stars: z.number().int().min(0).max(5),
+    tags: z.array(z.enum(TAG_ALLOWLIST)).max(TAG_ALLOWLIST.length).optional(),
     victory: z.boolean().optional(),
+    outcome: z.enum(["vitoria", "derrota", "nao-joguei", "nao-informar"]).optional(),
+    snapshot: z.record(z.string(), z.unknown()).optional(),
+    fingerprint: id.optional(),
+    client_ts: id.optional(),
   },
-  remove_rating: action,
-  submit_candidate: {
-    event_id: id,
-    url: z.url().startsWith("https://"),
-    proposal: id,
+  remove_rating: {
+    ...action,
+    stars: z.null().optional(),
+    tags: z.array(z.enum(TAG_ALLOWLIST)).max(TAG_ALLOWLIST.length).optional(),
+    outcome: z.enum(["vitoria", "derrota", "nao-joguei", "nao-informar"]).optional(),
+    snapshot: z.record(z.string(), z.unknown()).optional(),
+    fingerprint: id.optional(),
+    client_ts: id.optional(),
   },
-  attach_evidence: {
-    event_id: id,
-    ...target,
-    url: z.url().startsWith("https://"),
-    excerpt: id,
-    patch: id.optional(),
-  },
-  request_refresh: { event_id: id, reason: id },
 };
 function lookup(key) {
   const entry = builds.get(key);
@@ -112,12 +112,33 @@ function vote(args, row) {
         .get(row.build_version_id).rev ?? 0;
     if (!prior && args.expected_revision !== revision)
       throw Error("Conflito de revisão. Releia as notas.");
+    const entry = lookup(row.build_version_id);
+    const built = snapshotFromBuild(entry.b, { patch: index.meta.patch });
+    const stars = args.stars ?? null;
     const snapshot = {
       ...row,
-      ...args,
+      build_id: entry.b.id,
+      canonical_key: canonicalKey(entry.b.id, entry.b.layer),
+      champion_key: entry.b.championKey,
+      position: entry.b.position ?? null,
+      category: entry.b.category,
+      layer: entry.b.layer,
+      build_name: entry.b.name,
       build_version_id: row.build_version_id,
+      event_id: args.event_id,
+      type: stars === null ? "remove" : "set",
+      stars,
+      half_stars: stars === null ? null : stars * 2,
+      tags: args.tags ?? [],
+      win: args.victory ?? null,
+      outcome: args.outcome ?? (args.victory === true ? "vitoria" : args.victory === false ? "derrota" : "nao-informar"),
+      origin: "local",
+      client_ts: args.client_ts ?? new Date().toISOString(),
+      created_at: new Date().toISOString(),
+      patch: index.meta.patch,
+      snapshot: args.snapshot ?? built.snapshot,
+      fingerprint: args.fingerprint ?? built.fingerprint,
       revision: revision + 1,
-      half_stars: args.half_stars ?? null,
     };
     if (!prior)
       db.prepare(
@@ -189,15 +210,7 @@ export function invoke(name, input) {
       ratings(),
       q,
     );
-    db.prepare("INSERT INTO impressions(payload) VALUES(?)").run(
-      JSON.stringify({ q, results }),
-    );
     return { results };
   }
-  db.prepare("INSERT OR IGNORE INTO inbox VALUES(?,?,?)").run(
-    q.event_id,
-    name,
-    JSON.stringify(q),
-  );
-  return { status: "aguardando validação" };
+  throw Error("Ferramenta desconhecida");
 }

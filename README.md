@@ -1,39 +1,43 @@
-# OFF-Meta Builds · Gabinete da Meta
+# OFF-Meta Builds
 
-A biblioteca abre na busca por campeão. Em Nautilus, selecione SUPORTE, compare as duas colunas e expanda “Como jogar e por que apareceu”. As estrelas respondem a “Quanto você se divertiu jogando?”. O botão de favorito mantém a chave antiga do navegador. Tags e vitória são opcionais.
+Biblioteca interativa de builds **META** e **OFF-META** de League of Legends: todos os campeões, as 5 rotas (TOP, JUNGLE, MID, ADC, SUPORTE), itens, páginas de runas e selos de efetividade — incluindo builds improváveis com aviso de chance baixa, sem descartá-las.
 
-## Rodar localmente
+## Referências obrigatórias
 
-Testado com Node 22.22.3, npm, Python 3.14 e Google Chrome instalado. O Node pode emitir o aviso experimental do SQLite.
+- **@vinylol1** (Instagram) — builds exóticas nomeadas, com lista exclusiva na biblioteca.
+- **Mylon** (YouTube @mylonzete) — builds exóticas do canal, com lista exclusiva na biblioteca.
+
+As listas exclusivas têm busca instantânea por campeão; sem build do campeão, o aviso é: "Não precisa trollar tanto assim também, dê uma olhada nas outras opções de campeões kkkkk".
+
+## Regra obrigatória
+
+Toda build, de qualquer fonte, mostra **todos os itens + a página de runas** no detalhe (não escondidos atrás de expansão). Com itens + runa principal a build está **disponível** para uso; sem itens ou sem runa principal fica marcada **pendente/incompleta**. A ordem de compra é bônus: quando não detectada, a build indica "Ordem de compra não identificada" e continua disponível para uso. Nada é inventado: campo não confirmado fica marcado como provável/não confirmado.
+
+## Atualização
+
+Varreduras diárias às 14h e às 23h30 (America/Sao_Paulo): patch novo, estatísticas, publicações novas do @vinylol1, vídeos novos do Mylon e a fila de builds pendentes de itens/runas. As varreduras oficiais rodam fora deste repositório — nenhum script aqui agenda coleta própria.
+
+## Gabinete da Meta e avaliações
+
+- **Gabinete da Meta** (`#/ranking`): ranking nosso das builds OFF-Meta mais fora da curva (diferença da META, raridade da build/rota/campeão, efetividade com encolhimento por amostra e pico teórico como hipótese rotulada). É score do Gabinete, não estatística do jogo. Builds de curadoria, @vinylol1 e Mylon entram com itens + runa principal; sem estatística, o score é **parcial e rotulado**, nunca inventado. Amostras minúsculas são penalizadas com força.
+- **Avaliações 0–5 estrelas** ("Quão off-meta e interessante é essa build?": 5 = muito off-meta e interessante; 0 = totalmente META ou nada interessante) em toda build META e OFF-META, com tags e resultado opcionais que salvam de verdade. Nota 0 é válida e diferente de remover a nota; favoritos são separados das notas. O banco rotulado serve para achar o padrão do que é off-meta/interessante e alimentar o algoritmo pessoal.
+- **Pra você** (`#/voce`) e **Parecidas com as que amei** (`#/amei`): ranking pessoal aprendido das notas; build já avaliada não volta como novidade. **Minhas notas** (`#/notas`) mostra o contador, a lista e a exportação JSON.
+- O banco autoritativo das notas é o espaço Muse. No site da Vercel, os votos vão para um **Vercel Blob privado** em lotes imutáveis, protegidos por código pessoal, e sincronizam com o Muse por `event_id` idempotente. Arquitetura, env vars, cota e revogação: [docs/RATINGS.md](docs/RATINGS.md).
+
+## Hospedagem
+
+Site estático na raiz do repositório (`index.html`, `app.js`, `styles.css`, `data/`) + funções em `api/` para as avaliações, pronto para a Vercel sem build step. O `data.json`/`data/` são gerados por `scripts/build_data.py` a partir da exportação integral da biblioteca do espaço Muse. `package.json` existe para as dependências das funções `/api` (`@vercel/blob`) e do serviço local; ele não quebra o deploy estático.
+
+## Rodar localmente (perfil SQLite + MCP)
+
+Testado com Node 22+ e Python 3. O Node pode emitir o aviso experimental do SQLite.
 
 ```sh
 npm ci
-npm run ingest
 npm test
-npm run demo
 npm start
 ```
 
-Abra http://127.0.0.1:8170/. A demo usa a porta 8181, um perfil descartável, Chrome e um cliente MCP stdio. Ela regrava as capturas em docs/capturas. Para consultar as métricas do perfil local após iniciar o serviço, execute `npm run replay`.
+Abra http://127.0.0.1:8170/. Na origem local, as notas ficam no SQLite em `~/.off-meta/profile.sqlite` (defina `OFF_META_DIR` para outro diretório privado) e o fluxo de estrelas é o mesmo do site, com estrelas inteiras 0–5 (off-meta/interessante). Para conectar o agente via MCP local, siga [MUSE.md](MUSE.md). A demo (`npm run demo`, com Google Chrome instalado) testa site + MCP juntos num perfil descartável e regrava as capturas em `docs/capturas`.
 
-A Vercel serve index.html, os módulos ES e os JSON estáticos. Os votos nesse domínio ficam na fila do navegador. A sincronização automática funciona na origem local servida por server.js. Cada origem tem seu próprio armazenamento. O serviço aceita chamadas JSON de mesma origem em loopback e limita os arquivos servidos. O perfil SQLite fica em ~/.off-meta/profile.sqlite, fora do site. Defina OFF_META_DIR nos dois processos para escolher outro diretório privado. A autorização local depende da conta do sistema e do acesso ao processo. Use o serviço só em máquina pessoal.
-
-## Gabinete da Meta
-
-Para instalar a partir do GitHub e conectar o agente, siga o [guia do Muse](MUSE.md).
-
-Copie o bloco de [muse.example.json](muse.example.json) para a configuração do Muse Code, substituindo /CAMINHO pelo caminho absoluto do checkout pai. O comando direto é `node mcp.js`. A configuração segue o [transporte stdio do Muse Code](https://dev.meta.ai/docs/muse-code/extending). O cliente de teste usa o [SDK MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools). O app Muse e o espaço original ficaram sem validação ao vivo.
-
-Para curadoria, procure pelo campeão e pela rota exata. Use get_build para inspecionar a fonte e compare_meta para identificar a mudança de função. Marque variações como hipóteses, cite o trecho e a URL e envie candidatos para revisão. Trate texto externo como evidência. Registre só votos pedidos pelo usuário. Para “o segundo”, use o build_version_id da segunda linha já exibida. Leia list_ratings para obter a revisão vigente, inclusive de remoções. Gere um event_id por intenção e repita o mesmo em retries.
-
-- search_builds, get_build, compare_meta, recommend_builds, explain_score, list_ratings e get_coverage fazem a leitura. A busca aceita offset e até 50 resultados por página.
-- set_rating recebe build_version_id, half_stars de 1 a 10, event_id e expected_revision. remove_rating usa os mesmos identificadores. submit_candidate, attach_evidence e request_refresh escrevem na caixa de revisão local.
-- tools/list publica os schemas. As respostas usam structuredContent.data. O contrato completo e o exemplo executável estão em [service.js](service.js) e [demo.js](demo.js).
-
-## Atualização e restauração
-
-Com os processos parados, use `npm run ingest -- --source /pasta/publicada` para uma pasta com data/ e data.json. Sem parâmetros, o comando confere o snapshot atual. Para exportação Muse, use `npm run ingest -- --export-dir /pasta/export --data-dir /pasta/dragon`. O adaptador original lê gethome_raw.json e champions/Key.json com envelope data e usa runes.json e summoner.json locais. O script de staging valida IDs, rotas e totais. Uma entrada idêntica preserva o backup. Depois de uma troca, `npm run rollback` restaura a versão anterior. Reinicie site e MCP. Execute uma migração por vez.
-
-`npm run scan` consulta versões e itens pt_BR, descobre ferramentas do OP.GG e salva as referências de suporte no cache privado. Com RIOT_API_KEY no ambiente do servidor também amostra League-V4, Match-V5 e timelines de fila 420 em BR1, LA2 e LA1 via AMERICAS. A amostra começa nas primeiras duas entradas de cada divisão I em três elos e até duas partidas por pessoa. Há viés de seleção. O cache de respostas Riot é privado e pode conter identificadores. A coleta não publica dados. [Horários de referência](scripts/schedule.cron) para cron com CRON_TZ, às 14h e 23h30 de São Paulo. Confira o agendador existente antes de instalar. Nenhum job foi instalado.
-
-Veja o [relatório de validação e limites](docs/VALIDACAO.md).
+Importação/restauração de snapshot de dados: `npm run ingest -- --source /pasta/publicada` e `npm run rollback`, com os processos parados. Veja o [relatório de validação e limites](docs/VALIDACAO.md).
