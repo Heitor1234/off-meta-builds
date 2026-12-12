@@ -236,6 +236,7 @@ function buildHtml(build, opts = {}) {
   const spellAlt = (build.spellAlt || []).length
     ? `<p class="order-note">Feitiços alternativos: ${build.spellAlt.map((pair) => pair.map((id) => esc((INDEX.catalog.spells[String(id)] || {}).name || id)).join(" + ")).join(" · ")}</p>` : "";
   return `<article class="build${isOff ? " off" : ""}" id="build-${esc(build.id)}">
+    ${opts.place ? `<div class="place">${opts.place}º lugar${opts.objective ? " · Base " + pct(row.base) : ""}</div>` : ""}
     <div class="build-head">
       ${opts.showChampion ? `<a class="build-champ" href="#/campeao/${esc(build.championKey)}/${esc(build.position || "")}"><img src="${champIcon(build.championKey)}" alt="${esc(champName(build.championKey))}"><span>${esc(champName(build.championKey))}</span></a>` : ""}
       <span class="badge ${isOff ? "off" : "meta"}">${isOff ? "OFF-META" : "META"}</span>
@@ -450,7 +451,7 @@ async function renderChampion(key, routeParam) {
     const chosen=rank(rows,Object.values(profile).filter(v=>v.x),{limit:rows.length})
     const all=[...chosen,...rows.filter(r=>!chosen.some(c=>c.id===r.id))]
     const choices=document.querySelector('#choices')
-    choices.innerHTML=all.map(row=>buildHtml(offBuilds.find(b=>b.id===row.id),{row})).join('')||'Sem opções neste filtro.'
+    choices.innerHTML=all.map((row,i)=>buildHtml(offBuilds.find(b=>b.id===row.id),{row,place:i<chosen.length?i+1:null})).join('')||'Sem opções neste filtro.'
     bindFavButtons(choices)
   }
   document.querySelector('.filters').onchange=drawChoices
@@ -563,7 +564,7 @@ async function route() {
     else if (parts[0] === "campeao" && parts[1]) await renderChampion(parts[1], parts[2]);
     else if (parts[0] === "criador" && (parts[1] === "vinylol" || parts[1] === "mylon"))
       await renderCreator(parts[1]);
-    else if (["notas","amei","descobrir","laboratorio"].includes(parts[0])) await discover(parts[0]);
+    else if (["ranking","notas","amei","descobrir","laboratorio"].includes(parts[0])) await discover(parts[0]);
     else if (parts[0] === "favoritos") await renderFavorites();
     else renderHome();
   } catch (err) {
@@ -575,6 +576,9 @@ async function route() {
   try {
     INDEX = await fetchJson("data/index.json");
     DD = `https://ddragon.leagueoflegends.com/cdn/${INDEX.meta.patch}/img`;
+    const updated = document.getElementById("updated");
+    updated.dateTime = INDEX.meta.collectedAt;
+    updated.textContent = INDEX.meta.collectedAt.split("-").reverse().join("/");
     const footer = document.getElementById("footer-meta");
     if (footer) {
       footer.textContent =
@@ -664,7 +668,8 @@ app.addEventListener('click',event=>{
 async function discover(mode){
  app.innerHTML='<p class="loading">Consultando a biblioteca…</p>'
  const votes=Object.values(profile).filter(v=>v.half_stars)
- const options={seed:'1',limit:10,loved:mode==='amei'}
+ const objective=mode==='ranking'
+ const options={seed:'1',limit:10,loved:mode==='amei',objective}
  const notes=mode==='notas'
  const lab=mode==='laboratorio'
  let results=[]
@@ -683,19 +688,20 @@ async function discover(mode){
  results=lab?rows.filter(r=>!r.ready||r.confidence==='exploratória'):rank(rows,rows.flatMap(r=>profile[r.build_version_id]?[{...r,...profile[r.build_version_id]}]:[]),options)
  }
  if(!location.hash.includes(mode))return
- app.innerHTML=`<a class="back" href="#/">← Campeões</a><h1>${({notas:'Minhas notas',amei:'Parecidas com as que amei',descobrir:'Me surpreenda',laboratorio:'Laboratório'})[mode]}</h1><div id="results"></div><button id="more">Ver mais</button>`
+ app.innerHTML=`<a class="back" href="#/">← Campeões</a><h1>${({ranking:'Top 10 OFF-META por pontuação base',notas:'Minhas notas',amei:'Parecidas com as que amei',descobrir:'Me surpreenda',laboratorio:'Laboratório'})[mode]}</h1><div id="results"></div><button id="more">Ver mais</button>`
  const list=document.querySelector('#results'),more=document.querySelector('#more')
  if(!results.length)list.textContent=options.loved?'Avalie uma build com 4 ou mais estrelas.':'Nenhuma nota ainda.'
  async function next(){
  more.disabled=true
+ const offset=list.querySelectorAll(".build").length
  const batch=results.splice(0,6)
- const cards=await Promise.all(batch.map(async row=>{
+ const cards=await Promise.all(batch.map(async (row,i)=>{
  const id=row.id||row.build_version_id.slice(0,row.build_version_id.lastIndexOf('@'))
  const key=row.champion||row.championKey
  if(!key)return ''
  const page=await loadChampion(key)
  const b=[...page.combos.flatMap(c=>c.builds),...page.creatorBuilds].find(b=>b.id===id)
- return b?buildHtml(b,{showChampion:true,row:row.signals?row:undefined}):''
+ return b?buildHtml(b,{showChampion:true,objective,place:lab?null:offset+i+1,row:row.signals?row:undefined}):''
  }))
  const group=document.createElement('div')
  group.innerHTML=cards.join('')

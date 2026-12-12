@@ -185,6 +185,18 @@ function tie(seed, id) {
   return h >>> 0;
 }
 export function rank(rows, votes, options = {}) {
+  if (options.objective) {
+    const families = new Set();
+    return rows.filter(row => row.ready)
+      .sort((a,b) => b.base - a.base || a.id.localeCompare(b.id, "en"))
+      .filter(row => {
+        if (families.has(row.family)) return false;
+        families.add(row.family);
+        return true;
+      })
+      .slice(0, options.limit ?? 10)
+      .map(row => ({...row, reason: "Pontuação base · " + row.region}));
+  }
   const predict = fit(votes),
     selected = [],
     seen = new Set(),

@@ -202,3 +202,6 @@ summary{color:var(--meta);cursor:pointer;padding:14px 0;font-weight:bold}
 .feedback label{display:inline-flex;gap:4px;padding:6px}
 .feedback select{padding:6px}
 #sync button{color:var(--amber);background:transparent;border:1px solid currentColor}
+.updated{flex-basis:100%;font-size:14px;color:var(--muted)}
+.updated time{color:var(--text);font-weight:bold}
+.place{color:var(--amber);font-weight:bold;margin-bottom:10px}
