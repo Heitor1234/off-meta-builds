@@ -25,7 +25,7 @@ Grafiphi ausente na busca de skills instaladas. Planning orientou o núcleo comp
 
 ## Demonstração
 
-“Me dê três Nautilus suporte bem estranhos, com pico cedo” devolveu duas famílias elegíveis. Glacial vem primeiro pela troca de keystone, com B 0,25 e base 0,3625. Âncora do Time vem em segundo. “Dou 4,5 para o segundo” gravou 9 meios pontos no ID Nautilus:support:offmeta:statistical:3190-3075-2504@16.24.1. O Chrome leu 4,5, editou para 3 e removeu offline. O MCP confirmou a remoção após reconectar e a ordem original voltou. Também foram testados voto pelo teclado, revisão concorrente, retry, reinício, favorito legado e uma ficha parcial do Mylon.
+“Me dê três Nautilus suporte bem estranhos, com pico cedo” devolveu duas famílias elegíveis. Glacial vem primeiro pela troca de keystone, com B 0,25 e base 0,324905. Âncora do Time vem em segundo. “Dou 4,5 para o segundo” gravou 9 meios pontos no ID Nautilus:support:offmeta:statistical:3190-3075-2504@16.24.1. O Chrome leu 4,5, editou para 3 e removeu offline. O MCP confirmou a remoção após reconectar e a ordem original voltou. Também foram testados voto pelo teclado, revisão concorrente, retry, reinício, favorito legado e uma ficha parcial do Mylon.
 
 No [OP.GG](https://op.gg/lol/champions/nautilus/build/support), lol_get_champion_analysis retornou 3190/3109/2524 em 155 partidas e lol_list_lane_meta_champions retornou Nautilus em 3919 partidas. As populações podem diferir. [League of Graphs](https://www.leagueofgraphs.com/en/champions/items/nautilus/support) também mostra Medalhão, Juramento e Espinhos entre as variantes. Nenhum desses agregados foi somado.
 
@@ -33,17 +33,19 @@ No [OP.GG](https://op.gg/lol/champions/nautilus/build/support), lol_get_champion
 
 Seed 1, perfil vazio, patch 16.24.1, limite 5. Fonte estatística OP.GG global conforme fichas importadas. Os quatro primeiros têm aviso de baixa viabilidade. O quinto ocupa a vaga de exploração. Cada contribuição já inclui seu peso. R, E e P desconhecidos recebem 0,5 internamente. A base não é probabilidade de vitória.
 
-| ID legado | R | B | E | P | Base |
-|---|---:|---:|---:|---:|---:|
-| low-varus-adc-flecha-de-cerco:adc | .125 | .550 | .025 | .075 | .775 |
-| low-katarina-mid-adagas-de-on-hit:mid | .125 | .550 | .025 | .075 | .775 |
-| low-warwick-jungle-lobo-carrasco:jungle | .125 | .550 | .025 | .075 | .775 |
-| low-sion-top-trem-de-carga-de-noxus:top | .125 | .506 | .025 | .075 | .731 |
-| Blitzcrank:support:offmeta:statistical:3190-3109-3110 | .125 | .110 | .025 | .075 | .335 |
+| ID legado | R | B | Rota | Campeão | E | P | Base |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| low-warwick-jungle-lobo-carrasco:jungle | .10 | .49 | .041 | .006243 | .025 | .075 | .737243 |
+| low-varus-adc-flecha-de-cerco:adc | .10 | .49 | .022 | .006532 | .025 | .075 | .718532 |
+| low-katarina-mid-adagas-de-on-hit:mid | .10 | .49 | .013 | .003584 | .025 | .075 | .706584 |
+| low-sion-top-trem-de-carga-de-noxus:top | .10 | .4508 | .051 | .002428 | .025 | .075 | .704228 |
+| Thresh:support:offmeta:statistical:3190-3110-3075 | .10 | .098 | 0 | .000462 | .025 | .075 | .298462 |
+
+A rota vale 10% × (1 − role_rate) do OP.GG. A raridade geral vale 1% × fração de campeões com volume estimado superior. Estimamos o volume dividindo partidas na posição mais frequente pela fração observada nessa posição. As taxas vêm arredondadas. A ausência de dados recebe valor neutro. O arquivo route-rates.json só vale para o patch e a data da coleta. Para regenerar, salve o texto de lol_list_lane_meta_champions com position all, lang en_US e campos champion, play, pick_rate e role_rate para cada posição. Rode `python3 scripts/route-rates.py arquivo.txt`. A importação confere campeão, rota e tamanho de amostra.
 
 ## Limites da entrega
 
-- O snapshot cobre um patch. Sem chave Riot, o adaptador de partidas foi exercitado com fixture na normalização. Faltam a série regional de quatro patches, classificação de especialistas e pro play, atribuição de família via timeline e controles de ouro antes da compra. Bootstrap e percentis existem como cálculos isolados. Os picos exibidos são hipóteses. B compara núcleo (40%), conceito (35%) e keystone (25%) com a META mais próxima do mesmo campeão e rota. O ranking exige diferença positiva e referência comparável. A frequência da rota e a ordem de compra têm peso zero.
+- O snapshot cobre um patch. Sem chave Riot, o adaptador de partidas foi exercitado com fixture na normalização. Faltam a série regional de quatro patches, classificação de especialistas e pro play, atribuição de família via timeline e controles de ouro antes da compra. Bootstrap e percentis existem como cálculos isolados. Os picos exibidos são hipóteses. B compara núcleo (40%), conceito (35%) e keystone (25%) com a META mais próxima do mesmo campeão e rota. O ranking exige diferença positiva e referência comparável. A ordem de compra tem peso zero.
 - A fila de evidências exige revisão manual. A varredura cobre Data Dragon, referência de suporte e o adaptador Riot. Atualização social, investigação multilíngue, cruzamento automático das demais fontes e promoção de candidatos continuam pendentes. A procedência por campo depende do detalhe da ficha legada.
 - O replay mede apenas eventos locais. Sem avaliações reais, faltam validação temporal, simulação de pesos, ajuste de transferência entre patches e comparação de modelos com amostras suficientes. A lista de notas mantém a revisão de remoção para detectar conflitos.
 - A Vercel está em modo estático com persistência local por navegador. O perfil compartilhado com MCP exige a origem local. Pareamento remoto, conexão ao Muse e interface visual no espaço não foram testados. O cliente da demo envia os argumentos estruturados das perguntas. A interpretação natural depende do cliente Muse.

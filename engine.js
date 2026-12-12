@@ -1,3 +1,4 @@
+import usage from "./route-rates.json" with { type: "json" };
 import { weights, params } from "./weights.js";
 const clamp = (x) => Math.min(1, Math.max(0, x));
 
@@ -75,6 +76,8 @@ export function score(b, meta, e = {}) {
   const signals = {
     R,
     B,
+    L: e.routeShare == null ? null : 1 - e.routeShare,
+    C: e.championRarity ?? null,
     E: effectiveness(e.wins, e.games, e.baseline),
     P: e.peak ?? null,
   };
@@ -106,7 +109,10 @@ export function score(b, meta, e = {}) {
   };
 }
 export function describe(b, meta, index, e) {
-  const result = score(b, meta, e);
+  const current = index.meta.patch === usage.patch && index.meta.collectedAt === usage.collectedAt;
+  const routeShare = current ? usage.rates[b.championKey + "/" + b.position] : null;
+  const championRarity = current ? usage.championRarity[b.championKey] : null;
+  const result = score(b, meta, { routeShare, championRarity, ...e });
   const early =
     b.layer === "keystone" ||
     (b.position === "support" && b.coreIds?.[0] === 3190);
@@ -120,7 +126,6 @@ export function describe(b, meta, index, e) {
   const features = [
     b.concept,
     b.position,
-    b.championKey,
     "r" + key(b),
     early ? "cedo" : "outro",
     ...core(b).map((id) => "i" + id),
@@ -128,7 +133,10 @@ export function describe(b, meta, index, e) {
   const x = Object.fromEntries(
     features.map((k) => [k, 1 / Math.sqrt(features.length)]),
   );
-  for (const [k, v] of Object.entries(result.signals)) x[k] = v ?? 0.5;
+  x[b.championKey] = 0.05;
+  for (const [k, v] of Object.entries(result.signals)) {
+    x[k] = (v ?? 0.5) * (k === "C" ? 0.05 : 1);
+  }
   return {
     ...result,
     x,

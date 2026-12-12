@@ -119,10 +119,10 @@ test("importa duas vezes e restaura snapshot anterior", (t) => {
     "fixture",
   );
 });
-test("prioriza a mudança de build mesmo com menos vitórias e ignora a raridade da rota", () => {
+test("prioriza a mudança de build mesmo com menos vitórias", () => {
   const evidence = { games: 200, baseline: 0.5 };
-  const ordinary = describe(meta, [meta], index, { ...evidence, wins: 190, role: 1 });
-  const exotic = describe(combo.builds[3], [meta], index, { ...evidence, wins: 60, role: 0 });
+  const ordinary = describe(meta, [meta], index, { ...evidence, wins: 190 });
+  const exotic = describe(combo.builds[3], [meta], index, { ...evidence, wins: 60 });
   assert(exotic.base > ordinary.base);
   assert.equal(ordinary.contributions.E, 0.05);
   assert.equal(ordinary.signals.B, 0);
@@ -151,3 +151,11 @@ for (const wins of [40, 45]) {
     }
   });
 }
+
+test("dá dez vezes mais peso à rota incomum que à raridade geral do campeão", () => {
+  const rareLane = score(meta, [meta], { routeShare: 0, championRarity: 0 });
+  const rareChampion = score(meta, [meta], { routeShare: 1, championRarity: 1 });
+  assert.equal(rareLane.contributions.L, 10 * rareChampion.contributions.C);
+  assert(rareLane.base > rareChampion.base);
+  assert.equal(score(meta, [meta]).signals.L, null);
+});

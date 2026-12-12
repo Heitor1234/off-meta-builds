@@ -254,7 +254,8 @@ function buildHtml(build, opts = {}) {
     <div data-champ="${esc(build.championKey)}" data-rating="${esc(row.build_version_id)}">${ratingHtml(row.build_version_id)}</div>
     <details><summary>Como jogar e por que apareceu</summary>
     <p>${esc(row.reason||row.region)} · Confiança ${esc(row.confidence)}</p>
-    <p>Base ${pct(row.base)} · ${Object.entries(row.signals).map(([k,v])=>({R:"Raridade da build",B:"Diferença da META",E:"Efetividade",P:"Pico"})[k]+" "+(v==null?"desconhecida":pct(v))+" (+"+pct(row.contributions[k])+")").join(" · ")}</p>
+    ${row.signals.L != null ? `<p>${pct(1-row.signals.L,0)} das partidas de ${esc(champName(build.championKey))} foram nesta rota (OP.GG).</p>` : ""}
+    <p>Base ${pct(row.base)} · ${Object.entries(row.signals).map(([k,v])=>({R:"Raridade da build",B:"Diferença da META",L:"Raridade da rota para o campeão",C:"Raridade geral do campeão",E:"Efetividade",P:"Pico"})[k]+" "+(v==null?"desconhecida":pct(v))+" (+"+pct(row.contributions[k])+")").join(" · ")}</p>
     <p>Wilson 95% · ${row.interval?.map(x=>pct(x)).join(" a ")||"desconhecido"} · Jogadores únicos e concentração desconhecidos</p>
     <p>Iniciais · ${build.starters?.length?"ver itens":"desconhecidos"} · Habilidades · ${build.skillOrder?.join(" › ")||"desconhecidas"} · Alternativas · ${build.situationalIds?.length?"ver itens":"desconhecidas"} · Evitar · ${esc(build.avoidText||"desconhecido")}</p>
     <p>Fases e confrontos · ${esc(build.bestWhen||"Desconhecidos")} · Sequência por fase desconhecida</p>
@@ -689,7 +690,7 @@ async function discover(mode){
  results=lab?rows.filter(r=>!r.ready||r.confidence==='exploratória'):rank(rows,rows.flatMap(r=>profile[r.build_version_id]?[{...r,...profile[r.build_version_id]}]:[]),options)
  }
  if(!location.hash.includes(mode))return
- app.innerHTML=`<a class="back" href="#/">← Campeões</a><h1>${({ranking:'Top 10 OFF-META por pontuação base',notas:'Minhas notas',amei:'Parecidas com as que amei',descobrir:'Me surpreenda',laboratorio:'Laboratório'})[mode]}</h1>${objective ? `<p>Comparamos itens centrais, mecânica e runa principal com a META do mesmo campeão na mesma rota.</p><p class="stats-line">Diferença da META ${pct(weights.B,0)} · Raridade da build ${pct(weights.R,0)} · Pico ${pct(weights.P,0)} · Efetividade ${pct(weights.E,0)}</p>` : ""}<div id="results"></div><button id="more">Ver mais</button>`
+ app.innerHTML=`<a class="back" href="#/">← Campeões</a><h1>${({ranking:'Top 10 OFF-META por pontuação base',notas:'Minhas notas',amei:'Parecidas com as que amei',descobrir:'Me surpreenda',laboratorio:'Laboratório'})[mode]}</h1>${objective ? `<p>Comparamos itens centrais, mecânica e runa principal com a META do mesmo campeão na mesma rota.</p><p class="stats-line">Diferença da META ${pct(weights.B,0)} · Raridade da build ${pct(weights.R,0)} · Rota incomum para o campeão ${pct(weights.L,0)} · Raridade geral do campeão ${pct(weights.C,0)} · Pico ${pct(weights.P,0)} · Efetividade ${pct(weights.E,0)}</p>` : ""}<div id="results"></div><button id="more">Ver mais</button>`
  const list=document.querySelector('#results'),more=document.querySelector('#more')
  if(!results.length)list.textContent=options.loved?'Avalie uma build com 4 ou mais estrelas.':'Nenhuma nota ainda.'
  async function next(){

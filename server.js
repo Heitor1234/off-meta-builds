@@ -4,7 +4,7 @@ import { invoke } from "./service.js";
 const port = Number(process.env.PORT || 8170);
 const host = "127.0.0.1:" + port;
 const files =
-  /^\/(index\.html|styles\.css|app\.js|engine\.js|weights\.js|data\.json|data\/(index|creators|champions\/[A-Za-z0-9]+)\.json)$/;
+  /^\/(index\.html|styles\.css|app\.js|engine\.js|weights\.js|route-rates\.json|data\.json|data\/(index|creators|champions\/[A-Za-z0-9]+)\.json)$/;
 createServer(async (req, res) => {
   const path = req.url === "/" ? "/index.html" : req.url;
   res.setHeader("Cache-Control", "no-store");
