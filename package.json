@@ -1,0 +1,23 @@
+{
+  "name": "off-meta-builds",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp.js",
+    "test": "node --test",
+    "ingest": "python3 scripts/snapshot.py",
+    "rollback": "python3 scripts/snapshot.py --rollback",
+    "demo": "node demo.js",
+    "scan": "node scripts/scan.js",
+    "replay": "node scripts/replay.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2"
+  }
+}

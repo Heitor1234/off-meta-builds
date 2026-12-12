@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OFF-Meta Builds — biblioteca de builds de League of Legends</title>
-<meta name="description" content="Biblioteca completa de builds META e OFF-META de todos os 173 campeões de League of Legends: itens, ordem de compra, páginas de runas, estatísticas do OP.GG, curadoria e builds dos criadores @vinylol1 e Mylon.">
+<meta name="description" content="Biblioteca completa de builds META e OFF-META de todos os campeões de League of Legends: itens, ordem de compra, páginas de runas, estatísticas do OP.GG, curadoria e builds dos criadores @vinylol1 e Mylon.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
   <a class="logo" href="#/">OFF-Meta <span>Builds</span></a>
-  <p class="tagline">Builds META e OFF-META de League of Legends</p>
+  <nav><a href="#/ranking">Ranking</a><a href="#/descobrir">Me surpreenda</a><a href="#/amei">Parecidas com as que amei</a><a href="#/laboratorio">Laboratório</a><a href="#/notas">Minhas notas</a></nav><small id="sync" role="status"></small>
+  <div class="updated">Última atualização dos dados · <time id="updated"></time></div>
 </header>
 <main id="app" aria-live="polite">
   <p class="loading">Carregando a biblioteca…</p>
@@ -19,6 +20,6 @@
   <p id="footer-meta"></p>
   <p>Projeto de fã, sem afiliação com a Riot Games. League of Legends e os ícones são marcas da Riot Games, Inc.</p>
 </footer>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

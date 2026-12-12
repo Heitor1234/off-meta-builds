@@ -1,0 +1,11 @@
+{
+  "mcp_servers": {
+    "gabinete-da-meta": {
+      "transport": "stdio",
+      "command": "node",
+      "args": ["/CAMINHO/off-meta-builds/mcp.js"],
+      "enabled": true,
+      "mode": "optional"
+    }
+  }
+}
