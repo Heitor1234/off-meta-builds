@@ -131,3 +131,23 @@ test("prioriza a mudança de build mesmo com menos vitórias e ignora a raridade
   assert.equal(missing.signals.B, null);
   assert.deepEqual(rank([ordinary, reordered, missing], [], { objective: true }), []);
 });
+
+for (const wins of [40, 45]) {
+  test(`mantém build com ${wins}% de vitórias à frente de uma de 60% quando mecânica e pico compensam`, () => {
+    const references = combo.builds.filter(build => build.category === "meta");
+    const context = { games: 100, baseline: 0.5 };
+    const candidate = describe(
+      { ...combo.builds[3], play: 100, winRate: wins / 100, lowChance: true },
+      references, index, { ...context, wins, peak: 0.9 },
+    );
+    const alternative = describe(
+      { ...combo.builds[4], play: 100, winRate: 0.6 },
+      references, index, { ...context, wins: 60, peak: 0.5 },
+    );
+    assert(candidate.signals.E < alternative.signals.E);
+    for (const objective of [true, false]) {
+      const ranked = rank([alternative, candidate], [], { objective });
+      assert.deepEqual(ranked.map(row => row.id), [candidate.id, alternative.id]);
+    }
+  });
+}
