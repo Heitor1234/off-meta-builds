@@ -76,6 +76,13 @@ function sampleQuality(games, players, share) {
   return { games, players, share, penalty };
 }
 
+function distinctivePeak(peak) {
+  if (!Number.isFinite(peak?.intensity) || !Number.isFinite(peak?.metaDifference)) {
+    return null;
+  }
+  return clamp(peak.intensity) * clamp(peak.metaDifference);
+}
+
 export function score(b, meta, e = {}) {
   const groups = [e.br, e.other, e.history].map(rarity);
   const R = groups.every((x) => x == null)
@@ -88,7 +95,7 @@ export function score(b, meta, e = {}) {
     L: e.routeShare == null ? null : 1 - e.routeShare,
     C: e.championRarity ?? null,
     E: effectiveness(e.wins, e.games, e.baseline),
-    P: e.peak ?? null,
+    P: distinctivePeak(e.peak),
   };
   const shrink = e.share ? Math.min(1, params.share / e.share) : 1;
   const contributions = Object.fromEntries(

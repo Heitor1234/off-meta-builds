@@ -138,11 +138,11 @@ for (const wins of [40, 45]) {
     const context = { games: 100, baseline: 0.5 };
     const candidate = describe(
       { ...combo.builds[3], play: 100, winRate: wins / 100, lowChance: true },
-      references, index, { ...context, wins, peak: 0.9 },
+      references, index, { ...context, wins, peak: { intensity: 0.9, metaDifference: 1 } },
     );
     const alternative = describe(
       { ...combo.builds[4], play: 100, winRate: 0.6 },
-      references, index, { ...context, wins: 60, peak: 0.5 },
+      references, index, { ...context, wins: 60, peak: { intensity: 0.5, metaDifference: 1 } },
     );
     assert(candidate.signals.E < alternative.signals.E);
     for (const objective of [true, false]) {
@@ -173,4 +173,12 @@ test("prioriza amostra diversa sobre cinco partidas ou cem com um jogador", () =
   for (const objective of [true, false]) {
     assert.equal(rank([small, concentrated, diverse], [], { objective })[0].sample.penalty, 0);
   }
+});
+
+test("premia apenas pico que combina intensidade e diferença da META", () => {
+  const signal = peak => score(meta, [meta], { peak }).signals.P;
+  assert.equal(signal({ intensity: 0.95 }), null);
+  assert.equal(signal({ intensity: 0.95, metaDifference: 0 }), 0);
+  assert.equal(signal({ intensity: 0.2, metaDifference: 1 }), 0.2);
+  assert.equal(signal({ intensity: 0.95, metaDifference: 1 }), 0.95);
 });

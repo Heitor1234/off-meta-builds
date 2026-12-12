@@ -1,4 +1,4 @@
-export const weights = { R: 0.245, B: 0.45, L: 0.145, C: 0.05, E: 0.05, P: 0.06 };
+export const weights = { R: 0.30, B: 0.395, L: 0.145, C: 0.05, E: 0.05, P: 0.06 };
 export const params = {
   ridge: 5,
   prior: 50,
