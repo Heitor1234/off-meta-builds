@@ -152,10 +152,11 @@ for (const wins of [40, 45]) {
   });
 }
 
-test("dá dez vezes mais peso à rota incomum que à raridade geral do campeão", () => {
+test("dá mais peso à rota incomum que à raridade geral do campeão", () => {
   const rareLane = score(meta, [meta], { routeShare: 0, championRarity: 0 });
   const rareChampion = score(meta, [meta], { routeShare: 1, championRarity: 1 });
-  assert.equal(rareLane.contributions.L, 10 * rareChampion.contributions.C);
+  assert.equal(rareLane.contributions.L, 0.145);
+  assert.equal(rareChampion.contributions.C, 0.01);
   assert(rareLane.base > rareChampion.base);
   assert.equal(score(meta, [meta]).signals.L, null);
 });
