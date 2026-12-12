@@ -205,3 +205,9 @@ summary{color:var(--meta);cursor:pointer;padding:14px 0;font-weight:bold}
 .updated{flex-basis:100%;font-size:14px;color:var(--muted)}
 .updated time{color:var(--text);font-weight:bold}
 .place{color:var(--amber);font-weight:bold;margin-bottom:10px}
+.rank-stats{padding:12px 14px;background:var(--bg2);border-radius:10px}
+.rank-stats dl{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:10px;margin:0 0 6px}
+.rank-stats dt,.rank-stats small{color:var(--muted);font-size:13px}
+.rank-stats dd{margin:3px 0 0;font-size:17px;font-weight:bold;font-variant-numeric:tabular-nums}
+.rank-stats dl div:first-child dd{color:var(--meta)}
+@media(max-width:480px){.rank-stats{padding:10px}.rank-stats dl{align-items:end;gap:6px}.rank-stats dd{font-size:15px}}

@@ -221,6 +221,23 @@ function visualReadingHtml(build) {
   return `<div class="visual-reading"><h4>Leitura visual da fonte</h4>${rows.join("")}</div>`;
 }
 
+function rankingStats(build) {
+  const scope = build.layer === "keystone" ? "página de runas" : "núcleo de itens";
+  const globalSample = build.sourceLabel?.includes("ranqueadas globais");
+  const worldwide = build.gamesByRegion?.world ?? (globalSample ? build.play : null);
+  const brazil = build.gamesByRegion?.BR1;
+  const matches = count => count == null ? "Sem dados" : num(count);
+  const sample = build.play == null ? "" : `${num(build.play)} ${build.play === 1 ? "partida" : "partidas"} · `;
+  return `<div class="rank-stats">
+    <dl>
+      <div><dt>Win rate</dt><dd>${pct(build.winRate)}</dd></div>
+      <div><dt>Partidas no mundo</dt><dd>${matches(worldwide)}</dd></div>
+      <div><dt>Partidas no Brasil</dt><dd>${matches(brazil)}</dd></div>
+    </dl>
+    <small>${sample}${scope}${globalSample ? "" : " · região da amostra não informada"}</small>
+  </div>`;
+}
+
 function buildHtml(build, opts = {}) {
   const isOff = build.category === "offmeta";
   const trio = build.requiredTrio || {};
@@ -248,6 +265,7 @@ function buildHtml(build, opts = {}) {
       <button class="fav-btn${fav ? " active" : ""}" data-fav="${esc(build.id)}" data-champion="${esc(build.championKey)}" data-source="${esc(opts.source || "champion")}" title="Favoritar">${fav ? "★" : "☆"}</button>
     </div>
     <p class="concept"><b>${esc(build.conceptLabel || "")}</b>${build.position ? ` · ${esc(ROUTE_LABEL[build.position] || build.position)}` : ""}${build.dateText ? ` · ${esc(build.dateText)}` : ""}</p>
+    ${opts.place ? rankingStats(build) : ""}
     <div class="strip">${(build.coreIds||[]).map(id=>itemHtml(id)).join("")}</div>
     <p>${esc(build.championKey==="Nautilus"&&build.position==="support"&&isOff?(build.layer==="keystone"?"A âncora prende um alvo e o Glacial desacelera quem tenta salvá-lo.":"Entre de âncora, proteja o aliado com o Medalhão e aguente a resposta com Espinhos e Rookern."):build.strengths?.[0]||build.proposal||"Mecânica em investigação")}</p>
     <p><b>Pico teórico</b> · ${esc(row.peak)}</p><p><b>Risco</b> · ${esc(build.weaknesses?.[0]||build.lowChanceReason||"Desconhecido")}</p>
