@@ -89,7 +89,7 @@ test("repete seed, separa notas baixas e restaura ranking", () => {
 test("reabre SQLite e reprocessa evento idempotente", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "off-db-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const script = `import {invoke} from './service.js';console.log(invoke('set_rating',{build_version_id:${JSON.stringify(meta.id)},event_id:'a',expected_revision:0,stars:5}).revision)`;
+  const script = `import {invoke} from './service.js';console.log(invoke('set_interest',{build_version_id:${JSON.stringify(meta.id)},event_id:'a',expected_revision:0,stars:5}).revision)`;
   for (let run = 0; run < 2; run++)
     assert.equal(
       execFileSync(process.execPath, ["--input-type=module", "-e", script], {

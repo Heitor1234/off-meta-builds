@@ -1,4 +1,4 @@
-# Avaliações 0–5 estrelas — arquitetura e sincronização
+# Avaliações (interesse + diversão) — arquitetura e sincronização
 
 O **Muse é o banco autoritativo** das notas. O site na Vercel é uma origem
 de eventos: grava lotes imutáveis num **Vercel Blob privado** e a Sol funde
@@ -12,6 +12,12 @@ voto) e de remover a nota (`stars: null`, tombstone). Cada evento guarda
 para achar o padrão que se repete no algoritmo pessoal: alvo
 normalizado `stars/5`, afinidade com notas 4–5 e aversão a famílias
 parecidas com notas 0–1 (nota 2 não bane a família).
+
+Segunda nota separada: **diversão pós-jogo** (`kind: "fun"`,
+`half_stars` inteiro 1–10 = 0,5–5,0 em meios pontos, `stars =
+half_stars/2`), com tags/resultado/vitória opcionais e revisão/tombstone
+independentes do interesse. Evento antigo sem `kind` é interesse.
+Semântica completa, modelos e validação: [ALGORITMO.md](ALGORITMO.md).
 
 ## Armazenamento (Blob privado, lotes append-only)
 
@@ -41,13 +47,15 @@ parecidas com notas 0–1 (nota 2 não bane a família).
 | `POST /api/auth` `{code}` | código pessoal | Cookie de sessão `HttpOnly` assinado (180 dias, uma vez por aparelho) |
 | `POST /api/auth` `{action:"logout"}` | — | Limpa o cookie |
 | `GET /api/auth` | cookie | `{authenticated, locked}` |
-| `GET /api/ratings` | sessão | `{ratings: {build_id: voto atual}, count, cursor}` |
+| `GET /api/ratings` | sessão | `{ratings: {build_id: interesse atual}, fun: {build_id: diversão atual}, count, counts: {interest, fun}, cursor}` |
 | `POST /api/ratings` `{batch_id, events}` | sessão | Grava um lote; retorna `accepted`/`duplicates`/`rejected` |
 | `GET /api/ratings/export?since=<cursor>` | Bearer token de sync | Eventos dos lotes depois do cursor + `next_cursor` |
 | `POST /api/ratings/import` `{batch_id?, events}` | Bearer token de sync | Grava lote vindo do Muse (`origin` preservada) |
 
 Validação no servidor (`ratings-core.js`, compartilhado com o front):
-`stars` inteiro 0–5 ou `null` (remoção; 0 é nota válida), tags só da allowlist, `win`
+`kind` `interest` (padrão) com `stars` inteiro 0–5 ou `null` (remoção;
+0 é nota válida), ou `kind` `fun` com `half_stars` inteiro 1–10 ou
+`null` e `stars` consistente (`half_stars/2`), tags só da allowlist, `win`
 booleano/`null` consistente com `outcome`, `event_id` UUID, `build_id`
 bem-formado, `client_ts` são, snapshot obrigatório no `set` (com itens,
 runas, feitiços, fonte/criador, categoria, patch e fingerprint do
@@ -77,8 +85,9 @@ instâncias frias.
 2. **Muse → site:** a Sol chama `POST /api/ratings/import` com os eventos
    novos do Muse (lote novo, `origin: "muse"`). Reenviar o mesmo lote é
    idempotente; `event_id` repetido entre lotes é deduplicado na leitura.
-3. Conflito na mesma build resolve igual nos dois lados: maior
-   `client_ts`, desempate por `event_id`. Remoção viaja como tombstone.
+3. Conflito na mesma build e no mesmo `kind` resolve igual nos dois
+   lados: maior `client_ts`, desempate por `event_id`. Remoção viaja
+   como tombstone do próprio kind, sem apagar a outra nota.
 
 ## Revogação
 

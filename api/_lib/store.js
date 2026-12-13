@@ -48,28 +48,34 @@ export function deriveBatchId(events) {
 const isAlreadyExists = (error) =>
   /already exists|allowOverwrite|overwrite/i.test(error?.message || "");
 
-// Deriva o voto atual por build a partir dos eventos (dedupe por event_id,
-// last-writer-wins por client_ts com desempate por event_id, remoção =
-// tombstone que não ressuscita com evento antigo).
-export function deriveCurrent(events) {
+// Deriva o voto atual por build E por tipo de nota (interesse × diversão
+// pós-jogo são séries independentes: tombstone de um não apaga o outro).
+// Dedupe por event_id, last-writer-wins por client_ts com desempate por
+// event_id, remoção = tombstone que não ressuscita com evento antigo.
+// Evento antigo sem kind conta como interesse.
+export function deriveCurrentByKind(events) {
   const seen = new Set();
-  const byBuild = new Map();
+  const byKey = new Map();
   for (const event of events) {
     if (seen.has(event.event_id)) continue;
     seen.add(event.event_id);
-    const listForBuild = byBuild.get(event.build_id) || [];
-    listForBuild.push(event);
-    byBuild.set(event.build_id, listForBuild);
+    const kind = event.kind === "fun" ? "fun" : "interest";
+    const key = kind + ":" + event.build_id;
+    const listForKey = byKey.get(key) || [];
+    listForKey.push(event);
+    byKey.set(key, listForKey);
   }
-  const current = {};
-  for (const [buildId, buildEvents] of byBuild) {
-    const winner = [...buildEvents].sort((a, b) =>
+  const current = { interest: {}, fun: {} };
+  for (const [key, keyEvents] of byKey) {
+    const kind = key.slice(0, key.indexOf(":"));
+    const buildId = key.slice(key.indexOf(":") + 1);
+    const winner = [...keyEvents].sort((a, b) =>
       a.client_ts === b.client_ts
         ? a.event_id.localeCompare(b.event_id)
         : a.client_ts.localeCompare(b.client_ts),
     ).at(-1);
     if (winner.stars == null) continue; // tombstone (0 é nota válida)
-    current[buildId] = {
+    current[kind][buildId] = {
       build_id: buildId,
       event_id: winner.event_id,
       canonical_key: winner.canonical_key,
@@ -78,6 +84,7 @@ export function deriveCurrent(events) {
       category: winner.category,
       layer: winner.layer,
       build_name: winner.build_name,
+      kind,
       stars: winner.stars,
       half_stars: winner.half_stars,
       tags: winner.tags,
@@ -86,13 +93,18 @@ export function deriveCurrent(events) {
       origin: winner.origin,
       client_ts: winner.client_ts,
       updated_at: winner.client_ts,
-      revision: buildEvents.length,
+      revision: keyEvents.length,
       snapshot: winner.snapshot,
       fingerprint: winner.fingerprint,
       patch: winner.patch,
     };
   }
   return current;
+}
+
+// Compatibilidade: o mapa histórico de votos atuais é o de interesse.
+export function deriveCurrent(events) {
+  return deriveCurrentByKind(events).interest;
 }
 
 export function createStore(blob = { put, list, get }, env = getEnv()) {
@@ -175,7 +187,7 @@ export function createStore(blob = { put, list, get }, env = getEnv()) {
     }
   }
 
-  return { listBatchPathnames, readBatches, writeBatch, deriveCurrent, _cache: cache };
+  return { listBatchPathnames, readBatches, writeBatch, deriveCurrent, deriveCurrentByKind, _cache: cache };
 }
 
 let sharedStore = null;

@@ -229,3 +229,8 @@ summary{color:var(--meta);cursor:pointer;padding:14px 0;font-weight:bold}
 .rank-stats dd{margin:3px 0 0;font-size:17px;font-weight:bold;font-variant-numeric:tabular-nums}
 .rank-stats dl div:first-child dd{color:var(--meta)}
 @media(max-width:480px){.rank-stats{padding:10px}.rank-stats dl{align-items:end;gap:6px}.rank-stats dd{font-size:15px}}
+.fun-q{margin-top:10px}
+.stars.fun-stars button{width:26px;font-size:22px}
+.stars.fun-stars button.lit{color:#7ee2b8}
+.badge.rated.fun{background:#123a2a;color:#7ee2b8;border-color:#7ee2b8}
+.model-selector select{padding:6px}

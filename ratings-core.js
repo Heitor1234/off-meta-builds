@@ -5,6 +5,10 @@
 // (5 = muito off-meta e interessante; 0 = totalmente META ou nada
 // interessante). 0 é nota válida; null é só remoção (tombstone), e sem
 // nota é a ausência de voto. half_stars = stars*2 (0–10) é derivado.
+// Segunda nota separada (branch feat/afinidade-heitor): diversão pós-jogo,
+// kind "fun", half_stars inteiro 1–10 (0,5–5,0 em meios pontos), com
+// tags/resultado/vitória opcionais e revisão/tombstone independentes do
+// interesse. Evento antigo sem kind = interesse (valores preservados).
 
 export const TAG_ALLOWLIST = [
   "divertida", "forte", "meme", "facil", "dificil", "quero-testar",
@@ -14,6 +18,7 @@ export const TAG_ALLOWLIST = [
 export const POSITIONS = ["top", "jungle", "mid", "adc", "support"];
 export const LAYERS = ["meta", "meta-variant", "statistical", "keystone", "curadoria", "vinylol", "mylon"];
 export const ORIGINS = ["vercel", "muse", "import", "local"];
+export const RATING_KINDS = ["interest", "fun"];
 export const OUTCOMES = ["vitoria", "derrota", "nao-joguei", "nao-informar"];
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -139,14 +144,33 @@ export function validateEvent(input, { now = Date.now(), defaultOrigin = "vercel
   const e = input;
   if (typeof e.event_id !== "string" || !UUID_RE.test(e.event_id)) fail("event_id deve ser UUID");
   if (typeof e.build_id !== "string" || !BUILD_ID_RE.test(e.build_id)) fail("build_id malformado");
-  const stars = e.stars ?? null;
-  if (stars !== null && (!Number.isInteger(stars) || stars < 0 || stars > 5)) {
-    fail("stars deve ser inteiro de 0 a 5 ou null (remoção)");
-  }
-  if (e.half_stars != null &&
-      (!Number.isInteger(e.half_stars) || e.half_stars < 0 || e.half_stars > 10 ||
-       stars === null || e.half_stars !== stars * 2)) {
-    fail("half_stars deve ser inteiro de 0 a 10 igual a stars*2");
+  const kind = e.kind ?? "interest"; // evento antigo sem kind = interesse
+  if (!RATING_KINDS.includes(kind)) fail("kind deve ser interest ou fun");
+  let stars = e.stars ?? null;
+  let halfStars = e.half_stars ?? null;
+  if (kind === "interest") {
+    if (stars !== null && (!Number.isInteger(stars) || stars < 0 || stars > 5)) {
+      fail("interesse: stars deve ser inteiro de 0 a 5 ou null (remoção)");
+    }
+    if (halfStars !== null &&
+        (!Number.isInteger(halfStars) || halfStars < 0 || halfStars > 10 ||
+         stars === null || halfStars !== stars * 2)) {
+      fail("interesse: half_stars deve ser inteiro de 0 a 10 igual a stars*2");
+    }
+    halfStars = stars === null ? null : stars * 2;
+  } else {
+    // Diversão pós-jogo: half_stars 1–10 é o valor canônico; stars, se
+    // vier, tem de ser exatamente half_stars/2. Remoção = ambos null.
+    if (halfStars !== null &&
+        (!Number.isInteger(halfStars) || halfStars < 1 || halfStars > 10)) {
+      fail("diversão: half_stars deve ser inteiro de 1 a 10 (0,5–5,0) ou null (remoção)");
+    }
+    if (stars !== null &&
+        (typeof stars !== "number" || !Number.isFinite(stars) ||
+         halfStars === null || stars !== halfStars / 2)) {
+      fail("diversão: stars deve ser half_stars/2 (0,5–5,0 em meios pontos)");
+    }
+    stars = halfStars === null ? null : halfStars / 2;
   }
   const type = stars === null ? "remove" : "set";
   if (e.type != null && e.type !== type) fail("type inconsistente com stars");
@@ -204,9 +228,10 @@ export function validateEvent(input, { now = Date.now(), defaultOrigin = "vercel
     category,
     layer,
     build_name: buildName,
+    kind,
     type,
     stars,
-    half_stars: stars === null ? null : stars * 2,
+    half_stars: halfStars,
     tags: cleanTags(e.tags),
     win,
     outcome,

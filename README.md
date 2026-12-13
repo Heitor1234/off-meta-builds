@@ -19,7 +19,7 @@ Cada build de cada campeão tem **nome diferente**: apelido único na biblioteca
 
 ## Dados e algoritmo
 
-A fotografia documentada do banco de notas (dataset para a equação/feed de recomendação) vive na branch `dados/notas-algoritmo-2026-12-12`, pasta `dados-notas/`, aberta no PR #2 sem merge para documentar e tratar os dados.
+A fotografia documentada do banco de notas (dataset para a equação/feed de recomendação) vive na branch `dados/notas-algoritmo-2026-12-12`, pasta `dados-notas/`, aberta no PR #2 sem merge para documentar e tratar os dados. As duas notas (interesse × diversão pós-jogo), os modelos experimentais opt-in, a validação temporal e o piloto cego estão documentados em [docs/ALGORITMO.md](docs/ALGORITMO.md).
 
 ## Atualização
 
@@ -28,8 +28,8 @@ Varreduras diárias às 14h e às 23h30 (America/Sao_Paulo): patch novo, estatí
 ## Gabinete da Meta e avaliações
 
 - **Gabinete da Meta** (`#/ranking`): ranking nosso das builds OFF-Meta mais fora da curva (diferença da META, raridade da build/rota/campeão, efetividade com encolhimento por amostra e pico teórico como hipótese rotulada). É score do Gabinete, não estatística do jogo. Builds de curadoria, @vinylol1 e Mylon entram com itens + runa principal; sem estatística, o score é **parcial e rotulado**, nunca inventado. Amostras minúsculas são penalizadas com força.
-- **Avaliações 0–5 estrelas** ("Quão off-meta e interessante é essa build?": 5 = muito off-meta e interessante; 0 = totalmente META ou nada interessante) em toda build META e OFF-META, com tags e resultado opcionais que salvam de verdade. Nota 0 é válida e diferente de remover a nota; favoritos são separados das notas. O banco rotulado serve para achar o padrão do que é off-meta/interessante e alimentar o algoritmo pessoal.
-- **Pra você** (`#/voce`) e **Parecidas com as que amei** (`#/amei`): ranking pessoal aprendido das notas; build já avaliada não volta como novidade. **Minhas notas** (`#/notas`) mostra o contador, a lista e a exportação JSON.
+- **Duas notas separadas** em toda build META e OFF-META: **interesse OFF-META** 0–5 inteiro antes de jogar ("Quão off-meta e interessante é essa build?": 5 = muito; 0 = totalmente META/nada interessante; 0 é válido e diferente de remover) e **diversão pós-jogo** 0,5–5 em meios pontos depois de jogar (`kind: "fun"`, `half_stars` 1–10), com tags/resultado/vitória opcionais que salvam de verdade. Revisão e remoção são independentes por nota; favoritos são separados. Detalhes em [docs/ALGORITMO.md](docs/ALGORITMO.md).
+- **Pra você** (`#/voce`) e **Parecidas com as que amei** (`#/amei`): ranking pessoal padrão aprendido do interesse; build já avaliada não volta como novidade. Modelos experimentais opt-in (Afinidade mecânica, Feed, Feed sem popularidade) ficam no seletor de Pra você/Me surpreenda, rotulados e sem promover nada automaticamente. **Minhas notas** (`#/notas`) mostra as duas notas com contadores separados, a lista e a exportação JSON.
 - O banco autoritativo das notas é o espaço Muse. No site da Vercel, os votos vão para um **Vercel Blob privado** em lotes imutáveis, protegidos por código pessoal, e sincronizam com o Muse por `event_id` idempotente. Arquitetura, env vars, cota e revogação: [docs/RATINGS.md](docs/RATINGS.md).
 
 ## Hospedagem
@@ -46,6 +46,6 @@ npm test
 npm start
 ```
 
-Abra http://127.0.0.1:8170/. Na origem local, as notas ficam no SQLite em `~/.off-meta/profile.sqlite` (defina `OFF_META_DIR` para outro diretório privado) e o fluxo de estrelas é o mesmo do site, com estrelas inteiras 0–5 (off-meta/interessante). Para conectar o agente via MCP local, siga [MUSE.md](MUSE.md). A demo (`npm run demo`, com Google Chrome instalado) testa site + MCP juntos num perfil descartável e regrava as capturas em `docs/capturas`.
+Abra http://127.0.0.1:8170/. Na origem local, as notas ficam no SQLite em `~/.off-meta/profile.sqlite` (defina `OFF_META_DIR` para outro diretório privado) e o fluxo é o mesmo do site: interesse inteiro 0–5 e diversão pós-jogo 0,5–5 em meios pontos, no mesmo perfil SQLite do MCP local. Para conectar o agente via MCP local, siga [MUSE.md](MUSE.md). A demo (`npm run demo`, com Google Chrome instalado) testa site + MCP juntos num perfil descartável e regrava as capturas em `docs/capturas`.
 
 Importação/restauração de snapshot de dados: `npm run ingest -- --source /pasta/publicada` e `npm run rollback`, com os processos parados. Veja o [relatório de validação e limites](docs/VALIDACAO.md).

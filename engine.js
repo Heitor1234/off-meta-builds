@@ -225,6 +225,12 @@ export function describe(b, meta, index, e) {
     champion: b.championKey,
     style: b.concept,
     wr: b.winRate,
+    // Campos dos modelos experimentais (experiment.js): núcleo, keystone,
+    // fonte/camada e pick rate observado (proxy frágil — ver docs).
+    items: core(b),
+    rune: key(b),
+    source: b.layer,
+    pick: b.pickRate ?? null,
   };
 }
 const dot = (a, b) =>

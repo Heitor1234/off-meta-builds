@@ -22,8 +22,19 @@ export async function GET(request) {
   const { store, response } = requireSession(request);
   if (response) return response;
   const { batches, cursor } = await store.readBatches();
-  const ratings = store.deriveCurrent(batches.flatMap((b) => b.events));
-  return json({ ratings, count: Object.keys(ratings).length, cursor });
+  const byKind = store.deriveCurrentByKind(batches.flatMap((b) => b.events));
+  // ratings/count seguem sendo o interesse (compatível); fun é a série
+  // separada de diversão pós-jogo, com contador próprio.
+  return json({
+    ratings: byKind.interest,
+    fun: byKind.fun,
+    count: Object.keys(byKind.interest).length,
+    counts: {
+      interest: Object.keys(byKind.interest).length,
+      fun: Object.keys(byKind.fun).length,
+    },
+    cursor,
+  });
 }
 
 export async function POST(request) {

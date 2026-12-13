@@ -8,7 +8,8 @@ import { describe, rank, eligible, fit } from "./engine.js";
 import {
   validateEvent, validateBatch, snapshotFromBuild, canonicalKey,
 } from "./ratings-core.js";
-import { createStore, deriveCurrent, deriveBatchId } from "./api/_lib/store.js";
+import { createStore, deriveCurrent, deriveCurrentByKind, deriveBatchId } from "./api/_lib/store.js";
+import { experiment } from "./experiment.js";
 import {
   sha256Hex, verifySecret, makeSessionCookie, verifySession,
   authRateLimited, recordAuthFailure, clearAuthFailures,
@@ -279,34 +280,157 @@ test("API sem Blob configurado responde 503 locked", async () => {
   }
 });
 
-test("serviço local: nota 0 válida, -1/6 rejeitados, remoção é tombstone", () => {
+test("serviço local: interesse 0 válido, diversão separada, tombstones independentes", () => {
   const dir = mkdtempSync(join(tmpdir(), "off-meta-ratings-"));
   const buildVersionId = offRows[0].build_version_id;
   const script = `
     import { invoke } from "./service.js";
     const id = ${JSON.stringify(buildVersionId)};
-    const zero = invoke("set_rating", { build_version_id: id, event_id: "evt-zero", expected_revision: 0, stars: 0 });
-    console.log(JSON.stringify({ stars: zero.stars, half: zero.half_stars, type: zero.type, revision: zero.revision }));
+    const zero = invoke("set_interest", { build_version_id: id, event_id: "evt-zero", expected_revision: 0, stars: 0 });
+    console.log(JSON.stringify({ kind: zero.kind, stars: zero.stars, half: zero.half_stars, type: zero.type, revision: zero.revision }));
     for (const bad of [-1, 6]) {
       try {
-        invoke("set_rating", { build_version_id: id, event_id: "evt-bad-" + bad, expected_revision: 1, stars: bad });
+        invoke("set_interest", { build_version_id: id, event_id: "evt-bad-" + bad, expected_revision: 1, stars: bad });
         console.log("ACEITOU " + bad);
       } catch { console.log("rejeitou " + bad); }
     }
-    const listed = invoke("list_ratings", {}).ratings;
-    console.log("listadas " + listed.length + " nota " + listed[0].stars);
-    const removed = invoke("remove_rating", { build_version_id: id, event_id: "evt-remove", expected_revision: 1 });
-    console.log(JSON.stringify({ stars: removed.stars, type: removed.type }));
+    const fun = invoke("set_rating", { build_version_id: id, event_id: "evt-fun", expected_revision: 0, half_stars: 9, tags: ["divertida"], victory: true });
+    console.log(JSON.stringify({ kind: fun.kind, stars: fun.stars, half: fun.half_stars, revision: fun.revision }));
+    for (const bad of [0, 11, 4.5]) {
+      try {
+        invoke("set_rating", { build_version_id: id, event_id: "evt-fun-bad-" + bad, expected_revision: 1, half_stars: bad });
+        console.log("ACEITOU FUN " + bad);
+      } catch { console.log("rejeitou fun " + bad); }
+    }
+    console.log("interesses " + invoke("list_interests", {}).ratings.length);
+    console.log("diversoes " + invoke("list_ratings", {}).ratings.length);
+    const removedFun = invoke("remove_rating", { build_version_id: id, event_id: "evt-fun-remove", expected_revision: 1 });
+    console.log(JSON.stringify({ kind: removedFun.kind, stars: removedFun.stars, type: removedFun.type }));
+    const interestAfter = invoke("list_interests", {}).ratings;
+    console.log("interesse apos remover diversao " + interestAfter.length + " nota " + interestAfter[0].stars);
+    const removed = invoke("remove_interest", { build_version_id: id, event_id: "evt-remove", expected_revision: 1 });
+    console.log(JSON.stringify({ kind: removed.kind, stars: removed.stars, type: removed.type }));
+    for (const model of ["current", "mechanical", "feed", "feedNoPick"]) {
+      const out = invoke("recommend_builds", { model, limit: 5 });
+      console.log("modelo " + model + " " + out.results.length + " " + out.results.every((r) => Number.isFinite(r.value ?? r.personal ?? r.rankingScore)));
+    }
   `;
   const out = execFileSync(process.execPath, ["--input-type=module", "-e", script], {
     cwd: new URL(".", import.meta.url).pathname,
     env: { ...process.env, OFF_META_DIR: dir },
     encoding: "utf8",
   });
-  assert.match(out, /"stars":0,"half":0,"type":"set"/);
+  assert.match(out, /"kind":"interest","stars":0,"half":0,"type":"set"/);
   assert.match(out, /rejeitou -1/);
   assert.match(out, /rejeitou 6/);
   assert(!out.includes("ACEITOU"));
-  assert.match(out, /listadas 1 nota 0/);
-  assert.match(out, /"stars":null,"type":"remove"/);
+  assert.match(out, /"kind":"fun","stars":4.5,"half":9,"revision":1/);
+  assert.match(out, /rejeitou fun 0/);
+  assert.match(out, /rejeitou fun 11/);
+  assert.match(out, /interesses 1/);
+  assert.match(out, /diversoes 1/);
+  assert.match(out, /"kind":"fun","stars":null,"type":"remove"/);
+  assert.match(out, /interesse apos remover diversao 1 nota 0/);
+  assert.match(out, /"kind":"interest","stars":null,"type":"remove"/);
+  for (const model of ["current", "mechanical", "feed", "feedNoPick"]) {
+    assert.match(out, new RegExp(`modelo ${model} [1-9] true`));
+  }
+});
+
+test("kind fun: validação estrita, independência e round-trip idempotente", async () => {
+  const interest = validateEvent(event({ event_id: uuid(201), stars: 5 }));
+  assert.equal(interest.kind, "interest"); // antigo sem kind = interesse
+  const fun = validateEvent(event({
+    event_id: uuid(202), kind: "fun", stars: undefined, half_stars: 9,
+    client_ts: "2026-12-12T22:00:00.000Z",
+  }));
+  assert.equal(fun.kind, "fun");
+  assert.equal(fun.stars, 4.5);
+  assert.equal(fun.half_stars, 9);
+  const funFromStars = validateEvent(event({
+    event_id: uuid(203), kind: "fun", stars: 0.5, half_stars: 1,
+  }));
+  assert.equal(funFromStars.half_stars, 1);
+  for (const bad of [
+    { kind: "fun", stars: undefined, half_stars: 0 },
+    { kind: "fun", stars: undefined, half_stars: 11 },
+    { kind: "fun", stars: undefined, half_stars: 4.5 },
+    { kind: "fun", stars: 5, half_stars: 9 },
+    { kind: "fun", stars: 0, half_stars: undefined },
+    { kind: "interest", stars: 4.5 },
+    { kind: "outro", stars: 5 },
+  ]) {
+    assert.throws(() => validateEvent(event(bad)), undefined, JSON.stringify(bad));
+  }
+  // Tombstone de diversão não apaga interesse e vice-versa.
+  const funRemove = validateEvent(event({
+    event_id: uuid(204), kind: "fun", stars: null, half_stars: null,
+    type: "remove", client_ts: "2026-12-12T23:00:00.000Z",
+  }));
+  let byKind = deriveCurrentByKind([interest, fun, funRemove]);
+  assert.equal(byKind.interest[interest.build_id].stars, 5);
+  assert.equal(byKind.fun[interest.build_id], undefined);
+  const interestRemove = validateEvent(event({
+    event_id: uuid(205), stars: null, type: "remove",
+    client_ts: "2026-12-12T23:30:00.000Z",
+  }));
+  byKind = deriveCurrentByKind([interest, fun, interestRemove]);
+  assert.equal(byKind.interest[interest.build_id], undefined);
+  assert.equal(byKind.fun[interest.build_id].half_stars, 9);
+  assert.equal(deriveCurrent([interest, fun])[interest.build_id].stars, 5);
+
+  // Export/import: lote com os dois kinds, retry idempotente, dedupe.
+  const blob = mockBlob();
+  const store = createStore(blob, {});
+  const batch = validateBatch({ events: [interest, fun] });
+  assert.equal(batch.valid.length, 2);
+  assert.equal(batch.rejected.length, 0);
+  const first = await store.writeBatch(batch.valid, uuid(300));
+  const retry = await store.writeBatch(batch.valid, uuid(300));
+  assert.equal(first.duplicate, false);
+  assert.equal(retry.duplicate, true);
+  const { batches } = await store.readBatches();
+  const exported = batches.flatMap((b) => b.events);
+  const reimported = validateBatch({ events: exported });
+  assert.equal(reimported.valid.length, 2);
+  assert.deepEqual(
+    reimported.valid.map((e) => [e.kind, e.stars, e.half_stars]).sort(),
+    [["fun", 4.5, 9], ["interest", 5, 10]],
+  );
+  const again = await store.writeBatch(reimported.valid, uuid(300));
+  assert.equal(again.duplicate, true);
+  assert.equal(blob.files.size, 1);
+});
+
+test("modelos experimentais: sem NaN, distintos, incompletas rotuladas", () => {
+  const poolRows = index.champions.slice(0, 16).flatMap(({ key }) => {
+    const page = read("champions/" + key);
+    return page.combos.flatMap((combo) => {
+      const metaRows = combo.builds.filter((b) => b.category === "meta");
+      return combo.builds
+        .filter((b) => b.category === "offmeta")
+        .map((b) => describe(b, metaRows, index));
+    });
+  });
+  assert(poolRows.length > 60);
+  const history = poolRows.slice(0, 12).map((r, i) => ({ ...r, interest: [5, 4, 1, 5, 3, 4, 5, 2, 4, 5, 3, 4][i] }));
+  const tops = {};
+  for (const model of ["mechanical", "feed", "feedNoPick"]) {
+    const results = experiment(poolRows, history, { model, limit: 10 });
+    assert(results.length > 0, model);
+    assert(results.every((r) => Number.isFinite(r.value)), model);
+    assert(results.every((r) => r.experimental && r.model === model), model);
+    assert(results.every((r) => typeof r.reason === "string" && r.reason.includes("experimental")), model);
+    assert(!results.some((r) => history.some((h) => h.family === r.family)), model);
+    tops[model] = results.map((r) => r.id).join(",");
+  }
+  // Feed com pick e sem pick não podem ser o mesmo ranking por construção
+  // quando há pick rates variados; mecânica difere do feed.
+  assert.notEqual(tops.mechanical, tops.feed);
+  // Sem histórico também não quebra nem gera NaN.
+  for (const model of ["mechanical", "feed", "feedNoPick"]) {
+    const results = experiment(poolRows, [], { model, limit: 5 });
+    assert(results.every((r) => Number.isFinite(r.value)), model);
+  }
+  assert.throws(() => experiment(poolRows, history, { model: "current" }));
 });

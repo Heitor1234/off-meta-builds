@@ -1,5 +1,6 @@
 import { params, weights } from "./weights.js";
 import { describe, rank } from "./engine.js";
+import { experiment, MODEL_LABEL } from "./experiment.js";
 import {
   snapshotFromBuild, canonicalKey, isAvailable, keystoneIdOf, hasItems,
 } from "./ratings-core.js";
@@ -256,7 +257,8 @@ function buildHtml(build, opts = {}) {
   const row=opts.row??describe(build,champCache.get(build.championKey)?.combos.find(c=>c.position===build.position)?.builds.filter(b=>b.category==="meta")??[],INDEX);
   const available=isAvailable(build);
   const missingLabel=!hasItems(build)&&keystoneIdOf(build)==null?"PENDENTE · SEM ITENS E SEM RUNA PRINCIPAL":!hasItems(build)?"PENDENTE · SEM ITENS":"PENDENTE · SEM RUNA PRINCIPAL";
-  const myStars=profile[build.id]?.stars ?? null; // 0 é nota válida
+  const myStars=profile[build.id]?.stars ?? null; // interesse; 0 é nota válida
+  const myFun=funProfile[build.id]?.half_stars ?? null; // diversão pós-jogo 1–10
   const fav = isFav(build.id);
   const stats = [];
   if (build.play != null)
@@ -269,14 +271,15 @@ function buildHtml(build, opts = {}) {
   const spellAlt = (build.spellAlt || []).length
     ? `<p class="order-note">Feitiços alternativos: ${build.spellAlt.map((pair) => pair.map((id) => esc((INDEX.catalog.spells[String(id)] || {}).name || id)).join(" + ")).join(" · ")}</p>` : "";
   return `<article class="build${isOff ? " off" : ""}" id="build-${esc(build.id)}">
-    ${opts.place ? `<div class="place">${opts.place}º lugar${opts.objective ? " · score " + pct(row.rankingScore,0) + (row.partial ? " (parcial)" : "") + " após ajuste da amostra" : ""}${myStars != null ? ` · <span class="rated-mark">você avaliou ${myStars}★</span>` : ""}</div>` : ""}
+    ${opts.place ? `<div class="place">${opts.place}º lugar${opts.objective ? " · score " + pct(row.rankingScore,0) + (row.partial ? " (parcial)" : "") + " após ajuste da amostra" : ""}${myStars != null ? ` · <span class="rated-mark">interesse ${myStars}★</span>` : ""}${opts.reason ? ` · ${esc(opts.reason)}` : ""}</div>` : ""}
     <div class="build-head">
       ${opts.showChampion ? `<a class="build-champ" href="#/campeao/${esc(build.championKey)}/${esc(build.position || "")}"><img src="${champIcon(build.championKey)}" alt="${esc(champName(build.championKey))}"><span>${esc(champName(build.championKey))}</span></a>` : ""}
       <span class="badge ${isOff ? "off" : "meta"}">${isOff ? "OFF-META" : "META"}</span>
       <span class="badge layer">${esc(LAYER_LABEL[build.layer] || build.layer)}</span>
       <span class="badge ${build.lowChance ? "low" : "eff"}">${esc(EFF_LABEL[build.effectiveness] || build.effectiveness)}</span>
       ${available ? `<span class="badge ready">DISPONÍVEL · ITENS + RUNA PRINCIPAL</span>` : `<span class="badge pending">${missingLabel}</span>`}
-      ${myStars != null ? `<span class="badge rated">Sua nota: ${myStars}★</span>` : ""}
+      ${myStars != null ? `<span class="badge rated">Interesse: ${myStars}★</span>` : ""}
+      ${myFun != null ? `<span class="badge rated fun">Diversão: ${String(myFun/2).replace(".",",")}★</span>` : ""}
       <h3>${esc(build.name)}</h3>
       <button class="fav-btn${fav ? " active" : ""}" data-fav="${esc(build.id)}" data-champion="${esc(build.championKey)}" data-source="${esc(opts.source || "champion")}" title="Favoritar">${fav ? "★" : "☆"}</button>
     </div>
@@ -384,7 +387,7 @@ function renderHome() {
     <section class="cover"><h1>Quem deixou<br>isso passar?</h1>
       <p class="cover-sub">Biblioteca OFF-Meta: builds fora da curva de todos os campeões, com itens, runas e selos de efetividade.</p>
       <p class="cover-links"><a href="#/ranking">Gabinete da Meta ↗</a> <a href="#/voce">Pra você ↗</a>
-      <a href="#/notas"><span data-rated-count>${ratedCount()} builds avaliadas por você</span> ↗</a></p></section>
+      <a href="#/notas"><span data-rated-count>${ratedCount()} interesses · ${funCount()} diversões pós-jogo</span> ↗</a></p></section>
     <div class="search-row">
       <div class="search-box"><input id="search" type="search" placeholder="Buscar campeão…" autocomplete="off"></div>
       <a class="creator-btn" href="#/criador/vinylol">@vinylol1</a>
@@ -636,7 +639,10 @@ async function route() {
   }
 })();
 
-/* ---------- avaliações 0–5 estrelas (off-meta/interessante) ----------
+/* ---------- avaliações: interesse 0–5 + diversão pós-jogo ----------
+   Interesse OFF-META (antes de jogar): inteiro 0–5, é a nota histórica.
+   Diversão pós-jogo (depois de jogar): nota separada 0,5–5 em meios
+   pontos (half_stars 1–10), kind "fun", revisão/tombstone próprios.
    Muse é o banco autoritativo; no site, os votos vão para o Blob privado
    do servidor (/api) protegidos por código pessoal, com outbox offline
    em localStorage: event_id UUID fixo por intenção, flush em lote com
@@ -644,12 +650,15 @@ async function route() {
    local (server.js) o fluxo SQLite existente continua. */
 const local = document.querySelector('meta[name="profile-api"]') !== null;
 const PROFILE_KEY = "off.ratings.profile.v2";
+const FUN_PROFILE_KEY = "off.ratings.fun-profile.v1";
 const OUTBOX_KEY = "off.ratings.outbox.v2";
 const META_KEY = "off.ratings.meta.v2";
-let profile = {};   // build_id -> {stars, tags, win, outcome, ...}
+let profile = {};   // interesse: build_id -> {stars, tags, win, outcome, ...}
+let funProfile = {}; // diversão pós-jogo: build_id -> {half_stars, stars, ...}
 let outbox = [];    // eventos pendentes de envio
 let ratingsMeta = { cursor: null, authenticated: null, locked: false, localRevisions: {}, pendingBatch: null };
 try { profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { profile = {}; }
+try { funProfile = JSON.parse(localStorage.getItem(FUN_PROFILE_KEY) || "{}"); } catch { funProfile = {}; }
 try { outbox = JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]"); } catch { outbox = []; }
 try { ratingsMeta = { ...ratingsMeta, ...JSON.parse(localStorage.getItem(META_KEY) || "{}") }; } catch { /* mantém padrão */ }
 let syncing = false;
@@ -658,8 +667,12 @@ let syncError = "";
 function ratedCount() {
   return Object.values(profile).filter((v) => v.stars != null).length; // 0 conta
 }
+function funCount() {
+  return Object.values(funProfile).filter((v) => v.half_stars != null).length;
+}
 function persistRatings() {
   localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+  localStorage.setItem(FUN_PROFILE_KEY, JSON.stringify(funProfile));
   localStorage.setItem(OUTBOX_KEY, JSON.stringify(outbox));
   localStorage.setItem(META_KEY, JSON.stringify(ratingsMeta));
 }
@@ -677,7 +690,7 @@ function refreshRatingsUi() {
     if (!el.querySelector(".feedback[open]")) el.innerHTML = ratingHtml(el.dataset.rating);
   });
   document.querySelectorAll("[data-rated-count]").forEach((el) => {
-    el.textContent = `${ratedCount()} builds avaliadas por você`;
+    el.textContent = `${ratedCount()} interesses · ${funCount()} diversões pós-jogo`;
   });
   const status = document.querySelector("#sync");
   if (status) status.textContent = syncStatusText();
@@ -685,27 +698,39 @@ function refreshRatingsUi() {
 const UI_TAGS = ["divertida", "forte", "meme", "explosão", "imortalidade", "mobilidade", "controle", "surpresa", "demorada", "frustrante", "quero-testar", "ja-joguei"];
 function ratingHtml(id) {
   const current = profile[id] || {};
-  const value = current.stars ?? null; // null = sem nota; 0 = nota válida
+  const value = current.stars ?? null; // interesse; null = sem nota, 0 válido
   const hasRating = value !== null;
-  const tags = current.tags || [];
-  const pending = outbox.some((e) => e.build_id === id);
-  return `<div class="rating-q">Quão off-meta e interessante é essa build?${pending ? ' <span class="pending-mark">· pendente de sincronização</span>' : ""}</div>
-  <div class="stars" role="group" aria-label="Quão off-meta e interessante é essa build? Avalie de 0 a 5 estrelas">
-    <button type="button" aria-label="Avaliar com 0 de 5 estrelas: totalmente META ou nada interessante" aria-pressed="${value === 0}" class="zero-rating${value === 0 ? " lit" : ""}" data-stars="0">0</button>
-    ${Array.from({ length: 5 }, (_, i) => `<button type="button" aria-label="Avaliar com ${i + 1} de 5 estrelas" aria-pressed="${i + 1 === value}" class="${value !== null && i < value ? "lit" : ""}" data-stars="${i + 1}">★</button>`).join("")}
+  const fun = funProfile[id] || {};
+  const funHalf = fun.half_stars ?? null; // diversão 1–10 (0,5–5,0)
+  const tags = fun.tags || current.tags || [];
+  const outcomeSource = fun.half_stars != null ? fun : current;
+  const pending = outbox.some((e) => e.build_id === id && (e.kind ?? "interest") === "interest");
+  const pendingFun = outbox.some((e) => e.build_id === id && e.kind === "fun");
+  const funLabel = funHalf === null ? "—" : String(funHalf / 2).replace(".", ",");
+  return `<div class="rating-q">Interesse OFF-META — quão off-meta e interessante é essa build?${pending ? ' <span class="pending-mark">· pendente de sincronização</span>' : ""}</div>
+  <div class="stars interest-stars" role="group" aria-label="Interesse OFF-META de 0 a 5 estrelas">
+    <button type="button" aria-label="Interesse 0 de 5: totalmente META ou nada interessante" aria-pressed="${value === 0}" class="zero-rating${value === 0 ? " lit" : ""}" data-stars="0">0</button>
+    ${Array.from({ length: 5 }, (_, i) => `<button type="button" aria-label="Interesse ${i + 1} de 5 estrelas" aria-pressed="${i + 1 === value}" class="${value !== null && i < value ? "lit" : ""}" data-stars="${i + 1}">★</button>`).join("")}
     <b>${value ?? "—"}</b>
-    ${hasRating ? '<button type="button" class="remove-rating" data-remove-rating="1">Remover nota</button>' : ""}
+    ${hasRating ? '<button type="button" class="remove-rating" data-remove-rating="1">Remover interesse</button>' : ""}
   </div>
   <div class="rating-anchors"><span>0 = totalmente META / nada interessante</span><span>5 = muito off-meta e interessante</span></div>
-  <details class="feedback"><summary>Tags e resultado opcionais</summary>
+  <div class="rating-q fun-q">Diversão pós-jogo — depois de jogar, quanto você se divertiu?${pendingFun ? ' <span class="pending-mark">· pendente de sincronização</span>' : ""}</div>
+  <div class="stars fun-stars" role="group" aria-label="Diversão pós-jogo de 0,5 a 5 estrelas em meios pontos">
+    ${Array.from({ length: 10 }, (_, i) => i + 1).map((half) => `<button type="button" aria-label="Diversão ${String(half / 2).replace(".", ",")} de 5 estrelas" aria-pressed="${half === funHalf}" class="half-star${funHalf !== null && half <= funHalf ? " lit" : ""}" data-fun-half="${half}">★</button>`).join("")}
+    <b>${funLabel}</b>
+    ${funHalf !== null ? '<button type="button" class="remove-rating" data-remove-fun="1">Remover diversão</button>' : ""}
+  </div>
+  <div class="rating-anchors"><span>0,5 = nada divertida</span><span>5 = diversão máxima · meios pontos</span></div>
+  <details class="feedback"><summary>Tags e resultado opcionais (vão com a diversão)</summary>
     ${UI_TAGS.map((tag) => `<label><input type="checkbox" value="${esc(tag)}" ${tags.includes(tag) ? "checked" : ""}>${esc(tag)}</label>`).join(" ")}
     <select aria-label="Resultado">
-      <option value="" ${current.win == null && current.outcome !== "nao-joguei" ? "selected" : ""}>Resultado</option>
-      <option value="1" ${current.win === true ? "selected" : ""}>Vitória</option>
-      <option value="0" ${current.win === false ? "selected" : ""}>Derrota</option>
-      <option value="nao-joguei" ${current.outcome === "nao-joguei" ? "selected" : ""}>Não joguei ainda</option>
+      <option value="" ${outcomeSource.win == null && outcomeSource.outcome !== "nao-joguei" ? "selected" : ""}>Resultado</option>
+      <option value="1" ${outcomeSource.win === true ? "selected" : ""}>Vitória</option>
+      <option value="0" ${outcomeSource.win === false ? "selected" : ""}>Derrota</option>
+      <option value="nao-joguei" ${outcomeSource.outcome === "nao-joguei" ? "selected" : ""}>Não joguei ainda</option>
     </select>
-    <p>${hasRating ? "Tags e resultado salvam na hora." : "Escolha de 0 a 5 para salvar; tags e resultado vão junto."}</p>
+    <p>${funHalf !== null ? "Tags e resultado salvam na hora, junto da diversão." : "Escolha a diversão de 0,5 a 5 para salvar; tags e resultado vão junto."}</p>
   </details>`;
 }
 
@@ -722,13 +747,15 @@ function buildForRating(id) {
   return null;
 }
 
-function makeRatingEvent(build, { stars, tags, win, outcome }) {
+function makeRatingEvent(build, { kind = "interest", stars, halfStars, tags, win, outcome }) {
   const champ = champByKey(build.championKey);
   const { snapshot, fingerprint } = snapshotFromBuild(build, {
     patch: INDEX.meta.patch,
     championName: champ?.name ?? null,
     championTags: champ?.tags ?? null,
   });
+  const isFun = kind === "fun";
+  const half = isFun ? (halfStars ?? null) : stars === null ? null : stars * 2;
   return {
     event_id: crypto.randomUUID(),
     build_id: build.id,
@@ -738,9 +765,10 @@ function makeRatingEvent(build, { stars, tags, win, outcome }) {
     category: build.category,
     layer: build.layer,
     build_name: build.name,
-    type: stars === null ? "remove" : "set",
-    stars,
-    half_stars: stars === null ? null : stars * 2,
+    kind,
+    type: half === null ? "remove" : "set",
+    stars: half === null ? null : isFun ? half / 2 : stars,
+    half_stars: half,
     tags,
     win,
     outcome,
@@ -753,9 +781,11 @@ function makeRatingEvent(build, { stars, tags, win, outcome }) {
 }
 
 function applyRatingLocally(event) {
+  const target = event.kind === "fun" ? funProfile : profile;
   if (event.stars !== null) {
-    profile[event.build_id] = {
-      build_id: event.build_id, stars: event.stars, half_stars: event.half_stars,
+    target[event.build_id] = {
+      build_id: event.build_id, kind: event.kind, stars: event.stars,
+      half_stars: event.half_stars,
       tags: event.tags, win: event.win, outcome: event.outcome,
       champion_key: event.champion_key, position: event.position,
       layer: event.layer, category: event.category, build_name: event.build_name,
@@ -763,7 +793,7 @@ function applyRatingLocally(event) {
       client_ts: event.client_ts, origin: event.origin,
     };
   } else {
-    delete profile[event.build_id];
+    delete target[event.build_id]; // tombstone só do próprio kind
   }
   outbox.push(event);
   refreshRatingsUi();
@@ -798,32 +828,47 @@ async function localApi(name, args) {
 async function syncLocal() {
   while (outbox.length) {
     const event = outbox[0];
+    const kind = event.kind === "fun" ? "fun" : "interest";
     const buildVersionId = `${event.build_id}@${event.patch || INDEX.meta.patch}`;
-    const expected = ratingsMeta.localRevisions[event.build_id] ?? 0;
+    const revisionKey = kind + ":" + event.build_id;
+    const expected = ratingsMeta.localRevisions[revisionKey] ?? 0;
     const args = {
       build_version_id: buildVersionId,
       event_id: event.event_id,
       expected_revision: expected,
-      stars: event.stars,
       tags: event.tags,
       outcome: event.outcome,
       snapshot: event.snapshot,
       fingerprint: event.fingerprint,
       client_ts: event.client_ts,
     };
+    if (kind === "fun") args.half_stars = event.half_stars;
+    else args.stars = event.stars;
     if (event.win != null) args.victory = event.win;
-    const result = await localApi(event.stars !== null ? "set_rating" : "remove_rating", args);
-    ratingsMeta.localRevisions[event.build_id] = result.revision;
+    const tool = kind === "fun"
+      ? event.half_stars !== null ? "set_rating" : "remove_rating"
+      : event.stars !== null ? "set_interest" : "remove_interest";
+    const result = await localApi(tool, args);
+    ratingsMeta.localRevisions[revisionKey] = result.revision;
     outbox.shift();
     persistRatings();
   }
-  const { ratings } = await localApi("list_ratings", {});
+  const [{ ratings: interests }, { ratings: funs }] = await Promise.all([
+    localApi("list_interests", {}),
+    localApi("list_ratings", {}),
+  ]);
   if (!outbox.length) {
     profile = {};
-    for (const r of ratings) {
+    funProfile = {};
+    for (const r of interests) {
+      ratingsMeta.localRevisions["interest:" + (r.build_id || r.id)] = r.revision;
       if (r.stars == null) continue; // tombstone; 0 é nota válida
       profile[r.build_id || r.id] = r;
-      ratingsMeta.localRevisions[r.build_id || r.id] = r.revision;
+    }
+    for (const r of funs) {
+      ratingsMeta.localRevisions["fun:" + (r.build_id || r.id)] = r.revision;
+      if (r.half_stars == null) continue;
+      funProfile[r.build_id || r.id] = r;
     }
   }
 }
@@ -877,6 +922,7 @@ async function syncRemote({ keepalive = false } = {}) {
     // Servidor é a cópia sincronizada; votos locais pendentes nunca são
     // sobrescritos por esta leitura.
     profile = data.ratings || {};
+    funProfile = data.fun || {};
   }
 }
 
@@ -974,26 +1020,33 @@ function readFeedback(panel) {
 }
 
 app.addEventListener("click", async (event) => {
-  const button = event.target.closest("[data-stars],[data-remove-rating]");
+  const button = event.target.closest("[data-stars],[data-remove-rating],[data-fun-half],[data-remove-fun]");
   if (!button) return;
   const panel = button.closest("[data-rating]");
   const build = buildForRating(panel.dataset.rating);
   if (!build) return;
-  const stars = button.dataset.removeRating ? null : Number(button.dataset.stars);
   const feedback = readFeedback(panel);
-  applyRatingLocally(makeRatingEvent(build, { stars, ...feedback }));
+  if (button.dataset.funHalf || button.dataset.removeFun) {
+    const halfStars = button.dataset.removeFun ? null : Number(button.dataset.funHalf);
+    applyRatingLocally(makeRatingEvent(build, { kind: "fun", halfStars, ...feedback }));
+  } else {
+    const stars = button.dataset.removeRating ? null : Number(button.dataset.stars);
+    applyRatingLocally(makeRatingEvent(build, { kind: "interest", stars, ...feedback }));
+  }
   await ensureAuthForRating();
 });
 
-// Tags/vitória salvam de verdade, sem exigir re-clicar na estrela.
+// Tags/vitória salvam de verdade junto da diversão, sem re-clicar.
 app.addEventListener("change", async (event) => {
   const panel = event.target.closest?.("[data-rating]");
   if (!panel || !event.target.closest(".feedback")) return;
-  const current = profile[panel.dataset.rating];
-  if (current?.stars == null) return; // sem nota ainda: vai junto quando avaliar (0 também é nota)
+  const current = funProfile[panel.dataset.rating];
+  if (current?.half_stars == null) return; // sem diversão ainda: vai junto ao avaliar
   const build = buildForRating(panel.dataset.rating);
   if (!build) return;
-  applyRatingLocally(makeRatingEvent(build, { stars: current.stars, ...readFeedback(panel) }));
+  applyRatingLocally(makeRatingEvent(build, {
+    kind: "fun", halfStars: current.half_stars, ...readFeedback(panel),
+  }));
   await ensureAuthForRating();
 });
 
@@ -1029,21 +1082,40 @@ async function allOffmetaRows() {
 
 async function discover(mode) {
   app.innerHTML = '<p class="loading">Consultando a biblioteca…</p>';
-  const votes = Object.values(profile).filter((v) => v.stars != null); // inclui nota 0
+  const votes = Object.values(profile).filter((v) => v.stars != null); // interesse, inclui 0
+  const funVotes = Object.values(funProfile).filter((v) => v.half_stars != null);
   const objective = mode === "ranking";
   const notes = mode === "notas";
   const lab = mode === "laboratorio";
   let results = [];
   let buildsById = new Map();
+  const model = ["voce", "descobrir"].includes(mode)
+    ? sessionStorage.getItem("off-meta-model") || "current"
+    : "current";
   if (notes) {
-    results = [...votes].sort((a, b) => b.stars - a.stars || String(b.client_ts || "").localeCompare(String(a.client_ts || "")));
+    const byId = new Map();
+    for (const v of votes) byId.set(v.build_id, { ...v });
+    for (const v of funVotes) {
+      const row = byId.get(v.build_id) || { build_id: v.build_id, build_name: v.build_name, champion_key: v.champion_key, snapshot: v.snapshot, stars: null };
+      row.fun_half_stars = v.half_stars;
+      byId.set(v.build_id, row);
+    }
+    results = [...byId.values()].sort((a, b) =>
+      (b.stars ?? -1) - (a.stars ?? -1) ||
+      (b.fun_half_stars ?? -1) - (a.fun_half_stars ?? -1) ||
+      String(b.client_ts || "").localeCompare(String(a.client_ts || "")));
   } else {
     const all = await allOffmetaRows();
     buildsById = all.buildsById;
     const rowVotes = votesForRows(all.rows);
     if (mode === "amei" && !votes.some((v) => v.stars >= 4)) results = [];
     else if (lab) results = all.rows.filter((r) => !r.available || r.confidence === "exploratória");
-    else {
+    else if (model !== "current") {
+      // Experimental opt-in: exclui famílias já avaliadas (interesse) e
+      // inclui incompletas rotuladas; o padrão não muda.
+      const history = rowVotes.map((r) => ({ ...r, interest: r.stars }));
+      results = experiment(all.rows, history, { model, limit: 60 });
+    } else {
       results = rank(all.rows, rowVotes, {
         seed: "1",
         limit: 60,
@@ -1071,15 +1143,24 @@ async function discover(mode) {
           ? `Ranking pessoal a partir das suas <b>${votes.length}</b> avaliações (0 = totalmente META/nada interessante, 5 = muito off-meta e interessante). Builds já avaliadas ficam fora da lista de novidades (aparecem marcadas nas outras telas). ${votes.length < 10 ? "Ainda aprendendo o padrão: rankeie mais builds para o algoritmo ficar pessoal de verdade." : ""}`
           : "Rankeie builds de 0 a 5 (off-meta/interessante) e eu monto seu ranking pessoal. Enquanto isso, o Gabinete da Meta mostra as mais fora da curva."}</p>`
       : notes
-        ? `<p><b data-rated-count>${ratedCount()} builds avaliadas por você</b> · ${esc(syncStatusText())}</p>
+        ? `<p><b data-rated-count>${ratedCount()} interesses · ${funCount()} diversões pós-jogo</b> · ${esc(syncStatusText())}</p>
            ${votes.length ? `<p class="stats-line">Média ${(votes.reduce((s, v) => s + v.stars, 0) / votes.length).toFixed(1)}★ · distribuição ${[0, 1, 2, 3, 4, 5].map((n) => `${n}★: ${votes.filter((v) => v.stars === n).length}`).join(" · ")}</p>` : ""}
            <p class="notes-actions"><button id="export-ratings" type="button">Exportar minhas notas (JSON)</button>
            ${!local && ratingsMeta.authenticated ? '<button id="logout-ratings" type="button">Bloquear neste aparelho</button>' : ""}
            ${!local && !ratingsMeta.authenticated && !ratingsMeta.locked ? '<button id="unlock-ratings" type="button">Desbloquear com código</button>' : ""}</p>`
         : "";
-  app.innerHTML = `<a class="back" href="#/">← Campeões</a><h1>${titles[mode]}</h1>${intro}<div id="results"></div><button id="more">Ver mais</button>`;
+  const modelSelector = ["voce", "descobrir"].includes(mode)
+    ? `<p class="model-selector"><label>Modelo <select id="model-select" aria-label="Modelo de recomendação">
+        ${Object.entries(MODEL_LABEL).map(([value, label]) => `<option value="${value}" ${value === model ? "selected" : ""}>${esc(label)}</option>`).join("")}
+       </select></label>${model !== "current" ? ' <span class="pending-mark">experimental — comparação opt-in, não é o padrão; incompletas vêm rotuladas</span>' : ""}</p>`
+    : "";
+  app.innerHTML = `<a class="back" href="#/">← Campeões</a><h1>${titles[mode]}</h1>${intro}${modelSelector}<div id="results"></div><button id="more">Ver mais</button>`;
+  document.getElementById("model-select")?.addEventListener("change", (event) => {
+    sessionStorage.setItem("off-meta-model", event.target.value);
+    route();
+  });
   document.getElementById("export-ratings")?.addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ratings: profile, pendingEvents: outbox }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ratings: profile, fun: funProfile, pendingEvents: outbox }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "off-meta-minhas-notas.json";
@@ -1101,7 +1182,7 @@ async function discover(mode) {
     list.innerHTML = `<p class="no-data">${mode === "amei"
       ? "Avalie uma build com 4 ou mais estrelas para ver parecidas."
       : notes
-        ? "Nenhuma nota ainda. Rankeie qualquer build de 0 a 5 (off-meta/interessante)."
+        ? "Nenhuma nota ainda. Dê interesse de 0 a 5 e, depois de jogar, a diversão de 0,5 a 5."
         : "Nada por aqui ainda."}</p>`;
     more.hidden = true;
     return;
@@ -1126,7 +1207,7 @@ async function discover(mode) {
       }
       if (!build && row.snapshot) {
         cards.push(`<article class="build"><h3>${esc(row.build_name || id)}</h3>
-          <p class="concept">Sua nota: ${row.stars}★ · build fora da biblioteca atual (nota preservada no histórico).</p></article>`);
+          <p class="concept">${row.stars != null ? `Interesse: ${row.stars}★` : "Sem interesse"}${row.fun_half_stars != null ? ` · Diversão: ${String(row.fun_half_stars / 2).replace(".", ",")}★` : ""} · build fora da biblioteca atual (notas preservadas no histórico).</p></article>`);
         continue;
       }
       if (!build) continue;
@@ -1134,6 +1215,7 @@ async function discover(mode) {
         showChampion: true,
         objective,
         place: lab || notes ? null : offset + i + 1,
+        reason: row.experimental ? row.reason : null,
         row: row.sample ? row : undefined,
       }));
     }

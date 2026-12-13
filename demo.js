@@ -68,13 +68,13 @@ try {
   };
   console.log(
     "Dou 5 para o segundo",
-    await call("set_rating", event).then((v) => v.stars),
+    await call("set_interest", event).then((v) => v.stars),
   );
-  assert.equal((await call("set_rating", event)).revision, 1);
+  assert.equal((await call("set_interest", event)).revision, 1);
   assert(
     (
       await client.callTool({
-        name: "set_rating",
+        name: "set_interest",
         arguments: { ...event, event_id: "conflict" },
       })
     ).isError,
@@ -104,7 +104,7 @@ try {
   await panel.locator('[data-stars="3"]').press("Enter");
   await page.waitForFunction(() => JSON.parse(localStorage.getItem("off.ratings.outbox.v2") || "[]").length === 0);
   const current = async () =>
-    (await call("list_ratings")).ratings.find(
+    (await call("list_interests")).ratings.find(
       (r) => r.build_version_id === build_version_id,
     );
   assert.equal((await current()).stars, 3);
