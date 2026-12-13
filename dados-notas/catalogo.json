@@ -1,0 +1,4631 @@
+{
+ "items": {
+  "1001": {
+   "desc": "25 de Velocidade de Movimento",
+   "gold": 300,
+   "id": 1001,
+   "name": "Botas",
+   "plaintext": "Aumenta levemente a Velocidade de Movimento",
+   "stats": {
+    "FlatMovementSpeedMod": 25
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "1004": {
+   "desc": "50% de Regeneração de Mana base",
+   "gold": 200,
+   "id": 1004,
+   "name": "Amuleto da Fada",
+   "plaintext": "Aumenta levemente a Regeneração de Mana",
+   "stats": {},
+   "tags": [
+    "ManaRegen"
+   ]
+  },
+  "1006": {
+   "desc": "100% de Regeneração de Vida base",
+   "gold": 300,
+   "id": 1006,
+   "name": "Pérola do Rejuvenescimento",
+   "plaintext": "Aumenta levemente a Regeneração de Vida",
+   "stats": {},
+   "tags": [
+    "HealthRegen"
+   ]
+  },
+  "1011": {
+   "desc": "350 de Vida",
+   "gold": 900,
+   "id": 1011,
+   "name": "Cinto do Gigante",
+   "plaintext": "Aumenta drasticamente a Vida",
+   "stats": {
+    "FlatHPPoolMod": 350
+   },
+   "tags": [
+    "Health"
+   ]
+  },
+  "1018": {
+   "desc": "15% de Chance de Acerto Crítico",
+   "gold": 600,
+   "id": 1018,
+   "name": "Capa da Agilidade",
+   "plaintext": "Aumenta a Chance de Acerto Crítico",
+   "stats": {
+    "FlatCritChanceMod": 0.15
+   },
+   "tags": [
+    "CriticalStrike"
+   ]
+  },
+  "1026": {
+   "desc": "45 de Poder de Habilidade",
+   "gold": 850,
+   "id": 1026,
+   "name": "Varinha Explosiva",
+   "plaintext": "Aumenta moderadamente o Poder de Habilidade",
+   "stats": {
+    "FlatMagicDamageMod": 45
+   },
+   "tags": [
+    "SpellDamage"
+   ]
+  },
+  "1027": {
+   "desc": "300 de Mana",
+   "gold": 300,
+   "id": 1027,
+   "name": "Cristal de Safira",
+   "plaintext": "Aumenta a Mana",
+   "stats": {
+    "FlatMPPoolMod": 300
+   },
+   "tags": [
+    "Mana"
+   ]
+  },
+  "1028": {
+   "desc": "150 de Vida",
+   "gold": 400,
+   "id": 1028,
+   "name": "Cristal de Rubi",
+   "plaintext": "Aumenta a Vida",
+   "stats": {
+    "FlatHPPoolMod": 150
+   },
+   "tags": [
+    "Health"
+   ]
+  },
+  "1029": {
+   "desc": "15 de Armadura",
+   "gold": 300,
+   "id": 1029,
+   "name": "Couraça de Pano",
+   "plaintext": "Aumenta levemente a Armadura",
+   "stats": {
+    "FlatArmorMod": 15
+   },
+   "tags": [
+    "Armor"
+   ]
+  },
+  "1031": {
+   "desc": "40 de Armadura",
+   "gold": 800,
+   "id": 1031,
+   "name": "Cota de Malha",
+   "plaintext": "Aumenta drasticamente a Armadura",
+   "stats": {
+    "FlatArmorMod": 40
+   },
+   "tags": [
+    "Armor"
+   ]
+  },
+  "1033": {
+   "desc": "20 de Resistência Mágica",
+   "gold": 400,
+   "id": 1033,
+   "name": "Manto Anula-Magia",
+   "plaintext": "Aumenta levemente a Resistência Mágica",
+   "stats": {
+    "FlatSpellBlockMod": 20
+   },
+   "tags": [
+    "SpellBlock"
+   ]
+  },
+  "1036": {
+   "desc": "10 de Dano de Ataque",
+   "gold": 350,
+   "id": 1036,
+   "name": "Espada Longa",
+   "plaintext": "Aumenta levemente o Dano de Ataque",
+   "stats": {
+    "FlatPhysicalDamageMod": 10
+   },
+   "tags": [
+    "Damage",
+    "Lane"
+   ]
+  },
+  "1037": {
+   "desc": "25 de Dano de Ataque",
+   "gold": 875,
+   "id": 1037,
+   "name": "Picareta",
+   "plaintext": "Aumenta moderadamente o Dano de Ataque",
+   "stats": {
+    "FlatPhysicalDamageMod": 25
+   },
+   "tags": [
+    "Damage"
+   ]
+  },
+  "1038": {
+   "desc": "40 de Dano de Ataque",
+   "gold": 1300,
+   "id": 1038,
+   "name": "Espada G. p. C.",
+   "plaintext": "Aumenta drasticamente o Dano de Ataque",
+   "stats": {
+    "FlatPhysicalDamageMod": 40
+   },
+   "tags": [
+    "Damage"
+   ]
+  },
+  "1042": {
+   "desc": "10% de Velocidade de Ataque",
+   "gold": 250,
+   "id": 1042,
+   "name": "Adaga",
+   "plaintext": "Aumenta levemente a Velocidade de Ataque",
+   "stats": {
+    "PercentAttackSpeedMod": 0.1
+   },
+   "tags": [
+    "AttackSpeed"
+   ]
+  },
+  "1043": {
+   "desc": "15% de Velocidade de Ataque Ferroada Os ataques causam 15 de Dano Físico adicional ao contato .",
+   "gold": 700,
+   "id": 1043,
+   "name": "Arco Recurvo",
+   "plaintext": "Aumenta drasticamente a Velocidade de Ataque",
+   "stats": {
+    "PercentAttackSpeedMod": 0.15
+   },
+   "tags": [
+    "AttackSpeed",
+    "OnHit"
+   ]
+  },
+  "1052": {
+   "desc": "20 de Poder de Habilidade",
+   "gold": 400,
+   "id": 1052,
+   "name": "Tomo Amplificador",
+   "plaintext": "Aumenta levemente o Poder de Habilidade",
+   "stats": {
+    "FlatMagicDamageMod": 20
+   },
+   "tags": [
+    "SpellDamage"
+   ]
+  },
+  "1053": {
+   "desc": "15 de Dano de Ataque 7% de Roubo de Vida",
+   "gold": 900,
+   "id": 1053,
+   "name": "Cetro Vampírico",
+   "plaintext": "Ataques básicos restauram Vida",
+   "stats": {
+    "FlatPhysicalDamageMod": 15,
+    "PercentLifeStealMod": 0.07
+   },
+   "tags": [
+    "Damage",
+    "LifeSteal"
+   ]
+  },
+  "1054": {
+   "desc": "110 de Vida Foco Definitivo Restaura 4 de Vida a cada 5s. Após sofrer dano de um Campeão, restaura Vida ao longo de 8s. Ajudinha Ataques causam 5 de Dano Físico adicional a tropas.",
+   "gold": 450,
+   "id": 1054,
+   "name": "Escudo de Doran",
+   "plaintext": "Bom item iniciante defensivo",
+   "stats": {
+    "FlatHPPoolMod": 110,
+    "FlatHPRegenMod": 0.8
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Lane"
+   ]
+  },
+  "1055": {
+   "desc": "10 de Dano de Ataque 80 de Vida 2.5% de Vampirismo Universal",
+   "gold": 450,
+   "id": 1055,
+   "name": "Lâmina de Doran",
+   "plaintext": "Bom item iniciante para atacantes",
+   "stats": {
+    "FlatHPPoolMod": 80,
+    "FlatPhysicalDamageMod": 10
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "LifeSteal",
+    "SpellVamp",
+    "Lane"
+   ]
+  },
+  "1056": {
+   "desc": "18 de Poder de Habilidade 90 de Vida Drenar Restaura 1 de Mana por segundo, aumentado para 2 de Mana por segundo por 5s após causar dano a um Campeão inimigo. Caso você não possa receber Mana, cura em 45% do mesmo valor. Ajudinha Os ataques causam 5 de Dano Físico adicional a tropas.",
+   "gold": 400,
+   "id": 1056,
+   "name": "Anel de Doran",
+   "plaintext": "Bom item iniciante para conjuradores",
+   "stats": {
+    "FlatHPPoolMod": 90,
+    "FlatMagicDamageMod": 18
+   },
+   "tags": [
+    "Health",
+    "Lane",
+    "ManaRegen",
+    "SpellDamage"
+   ]
+  },
+  "1057": {
+   "desc": "45 de Resistência Mágica",
+   "gold": 850,
+   "id": 1057,
+   "name": "Capa Negatron",
+   "plaintext": "Aumenta moderadamente a Resistência Mágica",
+   "stats": {
+    "FlatSpellBlockMod": 45
+   },
+   "tags": [
+    "SpellBlock"
+   ]
+  },
+  "1058": {
+   "desc": "65 de Poder de Habilidade",
+   "gold": 1200,
+   "id": 1058,
+   "name": "Bastão Desnecessariamente Grande",
+   "plaintext": "Aumenta drasticamente o Poder de Habilidade",
+   "stats": {
+    "FlatMagicDamageMod": 65
+   },
+   "tags": [
+    "SpellDamage"
+   ]
+  },
+  "1082": {
+   "desc": "15 de Poder de Habilidade 50 de Vida Glória Eliminações concedem Glória , até um máximo de 10. Perde 5 de Glória ao morrer. Recebe 4 de Poder de Habilidade por acúmulo de Glória .",
+   "gold": 350,
+   "id": 1082,
+   "name": "Lacre Sombrio",
+   "plaintext": "Proporciona Poder de Habilidade e Mana. Seu poder aumenta conforme abate inimigos.",
+   "stats": {
+    "FlatHPPoolMod": 50,
+    "FlatMagicDamageMod": 15
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "Lane"
+   ]
+  },
+  "1083": {
+   "desc": "7 de Dano de Ataque Ceifar Restaura 3 de Vida ao contato . Abater uma tropa concede 1 de ouro , até um máximo de 100 . Atingir o limite concede mais 350 de ouro .",
+   "gold": 450,
+   "id": 1083,
+   "name": "Abatedora",
+   "plaintext": "Proporciona dano e Roubo de Vida ao contato. Abater tropas concede ouro adicional",
+   "stats": {
+    "FlatPhysicalDamageMod": 7
+   },
+   "tags": [
+    "Damage",
+    "OnHit",
+    "Lane"
+   ]
+  },
+  "1086": {
+   "desc": "7 de Dano de Ataque 15% de Velocidade de Ataque 1.5% de Vampirismo Universal",
+   "gold": 400,
+   "id": 1086,
+   "name": "Arco de Doran",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 7,
+    "PercentAttackSpeedMod": 0.15
+   },
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "SpellVamp",
+    "Lane"
+   ]
+  },
+  "1101": {
+   "desc": "Companheiros da Selva Invoca um Garrabrasa para ajudar você contra monstros. O companheiro cresce conforme você caça mais monstros, fortalecendo seu Golpear . Ao crescer completamente, ele cumpre a missão da selva e imbui esporadicamente seu próximo Ataque ou Habilidade para queimar inimigos e causar Lentidão a eles. Abater monstros grandes ativa esse efeito imediatamente.",
+   "gold": 450,
+   "id": 1101,
+   "name": "Filhote de Garrabrasa",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Jungle"
+   ]
+  },
+  "1102": {
+   "desc": "Companheiros da Selva Invoca um Andabrisas para ajudar você contra monstros. O companheiro cresce conforme você caça mais monstros, fortalecendo seu Golpear . Ao crescer completamente, ele cumpre a missão da selva e concede Velocidade de Movimento ao entrar em um arbusto, que aumenta ao abater monstros grandes.",
+   "gold": 450,
+   "id": 1102,
+   "name": "Cria de Andabrisas",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Jungle"
+   ]
+  },
+  "1103": {
+   "desc": "Companheiros da Selva Invoca um Esmagamusgo para ajudar você contra monstros. O companheiro cresce conforme você caça mais monstros, fortalecendo seu Golpear . Ao crescer completamente, ele cumpre a missão da selva e concede um Escudo quando fora de combate e ao abater monstros grandes.",
+   "gold": 450,
+   "id": 1103,
+   "name": "Broto de Esmagamusgo",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Jungle"
+   ]
+  },
+  "1105": {
+   "desc": "Companheiros da Selva Invoca um Esmagamusgo para ajudar você contra monstros. O companheiro cresce conforme você caça mais monstros, fortalecendo seu Golpear . Ao crescer completamente, ele cumpre a missão da selva e concede um Escudo quando fora de combate e ao abater monstros grandes.",
+   "gold": 450,
+   "id": 1105,
+   "name": "Broto de Esmagamusgo",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Jungle"
+   ]
+  },
+  "1106": {
+   "desc": "Companheiros da Selva Invoca um Andabrisas para ajudar você contra monstros. O companheiro cresce conforme você caça mais monstros, fortalecendo seu Golpear . Ao crescer completamente, ele cumpre a missão da selva e concede Velocidade de Movimento ao entrar em um arbusto, que aumenta ao abater monstros grandes.",
+   "gold": 450,
+   "id": 1106,
+   "name": "Cria de Andabrisas",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Jungle"
+   ]
+  },
+  "1107": {
+   "desc": "Companheiros da Selva Invoca um Garrabrasa para ajudar você contra monstros. O companheiro cresce conforme você caça mais monstros, fortalecendo seu Golpear . Ao crescer completamente, ele cumpre a missão da selva e imbui esporadicamente seu próximo Ataque ou Habilidade para queimar inimigos e causar Lentidão a eles. Abater monstros grandes ativa esse efeito imediatamente.",
+   "gold": 450,
+   "id": 1107,
+   "name": "Filhote de Garrabrasa",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Jungle"
+   ]
+  },
+  "1120": {
+   "desc": "150 de Vida 8 de Armadura 8 de Resistência Mágica Ajudinha Os ataques causam 5 de Dano Físico adicional a tropas.",
+   "gold": 450,
+   "id": 1120,
+   "name": "Elmo de Doran",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 8,
+    "FlatHPPoolMod": 150,
+    "FlatSpellBlockMod": 8
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "Lane"
+   ]
+  },
+  "1501": {
+   "desc": "",
+   "gold": 0,
+   "id": 1501,
+   "name": "Fortificação",
+   "plaintext": "",
+   "stats": {},
+   "tags": []
+  },
+  "1502": {
+   "desc": "Reforçado Torres sofrem 80% de dano a menos, incluindo Dano Verdadeiro, enquanto não houver tropas inimigas nem Arautos do Vale por perto. Fraqueza Corpo a Corpo Torres sofrem 20% de dano a mais de Campeões corpo a corpo.",
+   "gold": 0,
+   "id": 1502,
+   "name": "Armadura Reforçada",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1503": {
+   "desc": "",
+   "gold": 0,
+   "id": 1503,
+   "name": "Olho do Vigia",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "HealthRegen",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1505": {
+   "desc": "Reforçado Torres sofrem 80% de dano a menos, incluindo Dano Verdadeiro, enquanto não houver tropas inimigas nem Arautos do Vale por perto. Fraqueza Corpo a Corpo Torres sofrem 20% de dano a mais de Campeões corpo a corpo. Regeneração As Torres do Inibidor têm Regeneração de Vida, mas não conseguem regenerar além do segmento atual com 30%, 75% e 100% de Vida.",
+   "gold": 0,
+   "id": 1505,
+   "name": "Armadura Reforçada",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1506": {
+   "desc": "Reforçado Torres sofrem 80% de dano a menos, incluindo Dano Verdadeiro, enquanto não houver tropas inimigas nem Arautos do Vale por perto. Fraqueza Corpo a Corpo Torres sofrem 20% de dano a mais de Campeões corpo a corpo. Regeneração As Torres do Inibidor têm Regeneração de Vida, mas não conseguem regenerar além do segmento atual com 30%, 75% e 100% de Vida.",
+   "gold": 0,
+   "id": 1506,
+   "name": "Armadura Reforçada",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1507": {
+   "desc": "",
+   "gold": 0,
+   "id": 1507,
+   "name": "Sobrecarga",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1508": {
+   "desc": "",
+   "gold": 0,
+   "id": 1508,
+   "name": "Meias Antitorre",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1509": {
+   "desc": "",
+   "gold": 0,
+   "id": 1509,
+   "name": "Entusiasmo",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1510": {
+   "desc": "",
+   "gold": 0,
+   "id": 1510,
+   "name": "Entusiasmo Sem Noção",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1511": {
+   "desc": "",
+   "gold": 0,
+   "id": 1511,
+   "name": "Armadura Super Mech",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1512": {
+   "desc": "",
+   "gold": 0,
+   "id": 1512,
+   "name": "Campo de Força Super Mech",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1515": {
+   "desc": "",
+   "gold": 0,
+   "id": 1515,
+   "name": "Barricada da Torre",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor"
+   ]
+  },
+  "1516": {
+   "desc": "",
+   "gold": 0,
+   "id": 1516,
+   "name": "Recompensa de estrutura",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "HealthRegen",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1517": {
+   "desc": "",
+   "gold": 0,
+   "id": 1517,
+   "name": "Recompensa de estrutura",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "HealthRegen",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1518": {
+   "desc": "",
+   "gold": 0,
+   "id": 1518,
+   "name": "Recompensa de estrutura",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "HealthRegen",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1519": {
+   "desc": "",
+   "gold": 0,
+   "id": 1519,
+   "name": "Recompensa de estrutura",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "HealthRegen",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1520": {
+   "desc": "",
+   "gold": 0,
+   "id": 1520,
+   "name": "SobrecarregadoHA",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1521": {
+   "desc": "",
+   "gold": 0,
+   "id": 1521,
+   "name": "Fortificação",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "OnHit"
+   ]
+  },
+  "1522": {
+   "desc": "",
+   "gold": 0,
+   "id": 1522,
+   "name": "Fortalecimento de Torre",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "Damage"
+   ]
+  },
+  "1523": {
+   "desc": "",
+   "gold": 0,
+   "id": 1523,
+   "name": "Sobrecarga",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "ManaRegen",
+    "OnHit"
+   ]
+  },
+  "1524": {
+   "desc": "",
+   "gold": 0,
+   "id": 1524,
+   "name": "Crescimento",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Armor",
+    "Damage"
+   ]
+  },
+  "2001": {
+   "desc": "Teleporta seu Campeão para a Plataforma de Invocação após 8s. Sofrer dano cancela o Teleporte.",
+   "gold": 60,
+   "id": 2001,
+   "name": "Retorno",
+   "plaintext": "",
+   "stats": {},
+   "tags": []
+  },
+  "2003": {
+   "desc": "Consumir Restaura 120 de Vida ao longo de 15s.",
+   "gold": 50,
+   "id": 2003,
+   "name": "Poção de Vida",
+   "plaintext": "Consuma para restaurar Vida ao longo do tempo",
+   "stats": {},
+   "tags": [
+    "HealthRegen",
+    "Consumable",
+    "Lane",
+    "Jungle"
+   ]
+  },
+  "2007": {
+   "desc": "",
+   "gold": 60,
+   "id": 2007,
+   "name": "Retorno Desabilitado",
+   "plaintext": "",
+   "stats": {},
+   "tags": []
+  },
+  "2010": {
+   "desc": "Ativo – Consumir: Coma o biscoito para restaurar Vida ao longo de 5s, aumentado com base na Vida perdida. Consumir ou vender um biscoito concede 30 de Vida máxima permanentemente.",
+   "gold": 50,
+   "id": 2010,
+   "name": "Biscoito Total da Determinação Eterna",
+   "plaintext": "",
+   "stats": {},
+   "tags": []
+  },
+  "2019": {
+   "desc": "15 de Dano de Ataque 30 de Armadura",
+   "gold": 1100,
+   "id": 2019,
+   "name": "Sigilo de Aço",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 30,
+    "FlatPhysicalDamageMod": 15
+   },
+   "tags": [
+    "Armor",
+    "Damage"
+   ]
+  },
+  "2020": {
+   "desc": "25 de Dano de Ataque 10 de Aceleração de Habilidade 5 de Letalidade",
+   "gold": 1337,
+   "id": 2020,
+   "name": "Brutalizador",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 25
+   },
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "ArmorPenetration"
+   ]
+  },
+  "2021": {
+   "desc": "15 de Dano de Ataque 250 de Vida",
+   "gold": 1150,
+   "id": 2021,
+   "name": "Tunelizador",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 250,
+    "FlatPhysicalDamageMod": 15
+   },
+   "tags": [
+    "Health",
+    "Damage"
+   ]
+  },
+  "2022": {
+   "desc": "5 de Aceleração de Habilidade",
+   "gold": 250,
+   "id": 2022,
+   "name": "Partícula Brilhante",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "CooldownReduction"
+   ]
+  },
+  "2031": {
+   "desc": "Ativo (2 cargas) Restaura 100 de Vida ao longo de 12s. Recarrega ao visitar a loja.",
+   "gold": 150,
+   "id": 2031,
+   "name": "Poção com Refil",
+   "plaintext": "Restaura Vida ao longo do tempo. Recarrega na loja",
+   "stats": {},
+   "tags": [
+    "HealthRegen",
+    "Consumable",
+    "Active",
+    "Lane",
+    "Jungle"
+   ]
+  },
+  "2033": {
+   "desc": "Ativo – Consumir: Consome uma carga para restaurar 100 de Vida e 75 de Mana ao longo de 12s. Durante esse período, Ataques e Habilidades de dano queimam Campeões inimigos, causando 15 (20 se você não puder ganhar Mana) de Dano Mágico ao longo de 3s. Armazena até 3 cargas que são repostas ao visitar a loja. O dano de Corrupção é reduzido para 50% ao ser ativado por habilidades de área de ação ou de dano periódico.",
+   "gold": 500,
+   "id": 2033,
+   "name": "Poção Corrupta",
+   "plaintext": "Restaura Vida e Mana ao longo do tempo, melhorando o poder de combate. Recarrega na loja",
+   "stats": {},
+   "tags": [
+    "Active",
+    "Consumable",
+    "HealthRegen",
+    "Lane",
+    "ManaRegen"
+   ]
+  },
+  "2051": {
+   "desc": "150 de Vida Recuperação: restaura 20 de Vida a cada 5s. Impassível: bloqueia 15 de dano sofrido de Ataques e Habilidades de Campeões (25% de eficácia contra Habilidades de dano ao longo do tempo).",
+   "gold": 950,
+   "id": 2051,
+   "name": "Berrante do Guardião",
+   "plaintext": "Bom item iniciante para tanques",
+   "stats": {
+    "FlatHPPoolMod": 150,
+    "FlatHPRegenMod": 4
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Lane"
+   ]
+  },
+  "2052": {
+   "desc": "Ativo – Consumir: Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho. Esta saborosa mistura de galinha avarosiana com ervas freljordanas locais — colhidas diariamente e ultracongeladas — contém os nutrientes essenciais para manter seu Poro calmo e feliz. Toda a renda será doada para a preservação do habitat do Poro-pintado, que está em risco de extinção.",
+   "gold": 0,
+   "id": 2052,
+   "name": "Poritos",
+   "plaintext": "",
+   "stats": {},
+   "tags": []
+  },
+  "2055": {
+   "desc": "Consumir Posiciona uma Sentinela de Controle que concede visão e revela Sentinelas Invisíveis inimigas, armadilhas e inimigos Camuflados .",
+   "gold": 75,
+   "id": 2055,
+   "name": "Sentinela de Controle",
+   "plaintext": "Usada para desativar sentinelas e armadilhas invisíveis em uma área",
+   "stats": {},
+   "tags": [
+    "Consumable",
+    "Lane",
+    "Stealth",
+    "Vision"
+   ]
+  },
+  "2065": {
+   "desc": "50 de Poder de Habilidade 15 de Aceleração de Habilidade 4% de Velocidade de Movimento 125% de Regeneração de Mana base Discurso Inspirador Concede aos aliados próximos 30% de Velocidade de Movimento por 4s.",
+   "gold": 2200,
+   "id": 2065,
+   "name": "Hino Bélico de Shurelya",
+   "plaintext": "Ative para acelerar aliados próximos",
+   "stats": {
+    "FlatMagicDamageMod": 50,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "Active",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "2138": {
+   "desc": "Consumir Concede 300 de Vida , 25% de Tenacidade e aumenta o tamanho por 3min. Enquanto ativo, você deixa um rastro atrás de você que aumenta em 15% a Velocidade de Movimento dos Campeões aliados.",
+   "gold": 500,
+   "id": 2138,
+   "name": "Elixir de Ferro",
+   "plaintext": "Temporariamente aumenta as defesas. Deixa um rastro para que seus aliados sigam",
+   "stats": {},
+   "tags": [
+    "Health",
+    "Consumable",
+    "NonbootsMovement",
+    "Tenacity"
+   ]
+  },
+  "2139": {
+   "desc": "Consumir Concede 50 de Poder de Habilidade e 15% de Regeneração de Mana por 3min. Enquanto ativo, causar dano a um Campeão ou torre causa 25 de Dano Verdadeiro adicional (5s contra Campeões).",
+   "gold": 500,
+   "id": 2139,
+   "name": "Elixir da Feitiçaria",
+   "plaintext": "Temporariamente concede Poder de Habilidade e dano adicional a Campeões e torres",
+   "stats": {},
+   "tags": [
+    "Consumable",
+    "ManaRegen",
+    "SpellDamage"
+   ]
+  },
+  "2140": {
+   "desc": "Consumir Concede 30 de Dano de Ataque e 12% de Vampirismo Físico contra Campeões por 3min.",
+   "gold": 500,
+   "id": 2140,
+   "name": "Elixir da Ira",
+   "plaintext": "Temporariamente concede Dano de Ataque e cura ao causar Dano Físico a Campeões",
+   "stats": {},
+   "tags": [
+    "Consumable",
+    "Damage",
+    "LifeSteal",
+    "SpellVamp"
+   ]
+  },
+  "2141": {
+   "desc": "Faz bem pra cabeça. Ativo – Consumir: Este suco não faz nada.",
+   "gold": 300,
+   "id": 2141,
+   "name": "Suco de Chapéu",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Damage",
+    "Consumable"
+   ]
+  },
+  "2150": {
+   "desc": "Consumir Concede 1 Ponto de Habilidade. Este item não aumenta seu nível ou permite realocar Pontos de Habilidade além do valor máximo normal.",
+   "gold": 0,
+   "id": 2150,
+   "name": "Elixir da Habilidade",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Consumable"
+   ]
+  },
+  "2151": {
+   "desc": "Consumir Concede 5 de Dano Verdadeiro ao contato contra tropas por 60s. Quando o efeito expira, recebe 60 de ouro.",
+   "gold": 50,
+   "id": 2151,
+   "name": "Elixir da Avareza",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Health",
+    "Consumable",
+    "Tenacity"
+   ]
+  },
+  "2152": {
+   "desc": "Consumir Concede 25 de Força Adaptativa por 60s.",
+   "gold": 50,
+   "id": 2152,
+   "name": "Elixir da Força",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Consumable",
+    "Tenacity"
+   ]
+  },
+  "2403": {
+   "desc": "Ativo – Consumir: Abate a tropa-alvo. (0s)",
+   "gold": 0,
+   "id": 2403,
+   "name": "Pulverizador de Tropas",
+   "plaintext": "",
+   "stats": {},
+   "tags": []
+  },
+  "2420": {
+   "desc": "40 de Poder de Habilidade 25 de Armadura Tempo Paralisado (uso único) Entra em Estase por 2.5s.",
+   "gold": 1600,
+   "id": 2420,
+   "name": "Armaguarda da Caçadora",
+   "plaintext": "Ative para ficar invencível, mas incapaz de realizar qualquer ação",
+   "stats": {
+    "FlatArmorMod": 25,
+    "FlatMagicDamageMod": 40
+   },
+   "tags": [
+    "Armor",
+    "SpellDamage",
+    "Active"
+   ]
+  },
+  "2421": {
+   "desc": "40 de Poder de Habilidade 25 de Armadura Tempo Estilhaçado A Armaguarda está quebrada, mas ainda pode ser aprimorada. Após quebrar uma Armaguarda, a loja venderá apenas Armaguarda Despedaçada .",
+   "gold": 1600,
+   "id": 2421,
+   "name": "Armaguarda Despedaçada",
+   "plaintext": "Aprimoramentos para o Cronômetro",
+   "stats": {
+    "FlatArmorMod": 25,
+    "FlatMagicDamageMod": 40
+   },
+   "tags": []
+  },
+  "2422": {
+   "desc": "25 de Velocidade de Movimento Concede 10 de Velocidade de Movimento adicional. Botas feitas com as Botas Levemente Mágicas mantêm a Velocidade de Movimento adicional.",
+   "gold": 300,
+   "id": 2422,
+   "name": "Botas Levemente Mágicas",
+   "plaintext": "",
+   "stats": {
+    "FlatMovementSpeedMod": 25
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "2501": {
+   "desc": "40 de Dano de Ataque 550 de Vida Tirania Recebe 2.5% da sua Vida adicional como Dano de Ataque . Retaliação Recebe até 10% de Dano de Ataque aumentado com base no percentual de Vida perdida.",
+   "gold": 3300,
+   "id": 2501,
+   "name": "Armadura Sangrenta do Suserano",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 550,
+    "FlatPhysicalDamageMod": 40
+   },
+   "tags": [
+    "Health",
+    "Damage"
+   ]
+  },
+  "2502": {
+   "desc": "400 de Vida 50 de Armadura 15 de Aceleração de Habilidade Angústia Enquanto estiver em combate contra Campeões, a cada 4s, causa Dano Mágico a Campeões inimigos próximos e cura 250% do dano causado.",
+   "gold": 2800,
+   "id": 2502,
+   "name": "Desespero Eterno",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 50,
+    "FlatHPPoolMod": 400
+   },
+   "tags": [
+    "Health",
+    "Armor",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "2503": {
+   "desc": "80 de Poder de Habilidade 600 de Mana 20 de Aceleração de Habilidade Labareda Nefasta Habilidades de dano causam Dano Mágico adicional por 3s. Chamas Negras Para cada Campeão inimigo, monstro grande ou monstro épico afetado pela sua Labareda Nefasta , recebe 4% de Poder de Habilidade .",
+   "gold": 2800,
+   "id": 2503,
+   "name": "Tocha de Chamas Negras",
+   "plaintext": "",
+   "stats": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 80
+   },
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "2504": {
+   "desc": "400 de Vida 80 de Resistência Mágica 100% de Regeneração de Vida base Perdição dos Magos Depois de não sofrer Dano Mágico por 15s, recebe um Escudo Mágico .",
+   "gold": 2900,
+   "id": 2504,
+   "name": "Rookern Lamúrico",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatSpellBlockMod": 80
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "HealthRegen"
+   ]
+  },
+  "2508": {
+   "desc": "30 de Poder de Habilidade Inflamar Habilidades de dano causam 15 de Dano Mágico adicional ao longo de 3s. Causa 45 de Dano Mágico adicional contra monstros.",
+   "gold": 900,
+   "id": 2508,
+   "name": "Cinzas do Destino",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 30
+   },
+   "tags": [
+    "SpellDamage"
+   ]
+  },
+  "2510": {
+   "desc": "300 de Vida 60 de Poder de Habilidade 20 de Aceleração de Habilidade 20% de Velocidade de Ataque Lâmina Arcana (0s) Após usar uma habilidade, seu próximo ataque causa 0 de Dano Mágico adicional , cura você em 0 ao contato e então aplica efeitos ao contato uma vez a mais.",
+   "gold": 3100,
+   "id": 2510,
+   "name": "Aurora e Crepúsculo",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 300,
+    "FlatMagicDamageMod": 60,
+    "PercentAttackSpeedMod": 0.2
+   },
+   "tags": [
+    "Health",
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit",
+    "AbilityHaste"
+   ]
+  },
+  "2512": {
+   "desc": "45% de Velocidade de Ataque 25% de Chance de Acerto Crítico 4% de Velocidade de Movimento Vigília Noturna Recebe 30 de Aceleração da Habilidade Ultimate. Barragem de Abertura Depois de conjurar sua ultimate, seus próximos 3 ataques básicos recebem 50% de Velocidade de Ataque + Acerto Crítico de 80% do seu dano de Acerto Crítico normal por 8s. Se algum ataque já for um Acerto Crítico, em vez disso, ele causa 15% de Da",
+   "gold": 2650,
+   "id": 2512,
+   "name": "Dardos de Caça-Demônios",
+   "plaintext": "",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.45,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "2517": {
+   "desc": "65 de Dano de Ataque 5% de Vampirismo Universal 20% de Tenacidade Fome Recebe Aceleração de Habilidade com base no seu DdA adicional. Banquete Quando um Campeão a quem você causou dano recentemente é abatido, recebe Vampirismo Universal por um período moderado.",
+   "gold": 3100,
+   "id": 2517,
+   "name": "Fome Eterna",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 65
+   },
+   "tags": [
+    "Damage",
+    "LifeSteal",
+    "SpellVamp",
+    "Tenacity",
+    "AbilityHaste"
+   ]
+  },
+  "2520": {
+   "desc": "55 de Dano de Ataque 18 de Letalidade 15 de Aceleração de Habilidade Investida Esculpida (0s) Causar dano de habilidade a um Campeão ou monstro épico causa 0 de Dano Verdadeiro adicional. Sabotagem Eliminar um Campeão até 3s após você causar dano a ele concede Sabotagem por 25000s. Enquanto você tiver Sabotagem, seu próximo ataque contra um monstro épico ou torre causará 0 de Dano Verdadeiro adicional ao longo de 3s.",
+   "gold": 3000,
+   "id": 2520,
+   "name": "Quebra-Bastião",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "2522": {
+   "desc": "90 de Poder de Habilidade 300 de Mana 10 de Aceleração de Habilidade Mana Concretizado (0s) Por 8s, seu Mana é Fortalecido. Enquanto Fortalecido, suas habilidades custam 100% de Mana a mais, você recebe 0 de dano de habilidade, Escudo e cura aumentados e os Tempos de Recarga das habilidades básicas avançam 30% mais rápido.",
+   "gold": 2800,
+   "id": 2522,
+   "name": "Concretizador",
+   "plaintext": "",
+   "stats": {
+    "FlatMPPoolMod": 300,
+    "FlatMagicDamageMod": 90
+   },
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ]
+  },
+  "2523": {
+   "desc": "55 de Dano de Ataque 25% de Chance de Acerto Crítico Magnificação Causa até 10% de dano a mais com Ataques com base na distância que seu inimigo está de você (dano máximo a 500 de alcance). Mira Arcana Quando um Campeão a quem você tenha causado dano nos últimos 3s for abatido, recebe 100 de Alcance de Ataque adicional por 8s.",
+   "gold": 2800,
+   "id": 2523,
+   "name": "Hexótica C44",
+   "plaintext": "",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike"
+   ]
+  },
+  "2524": {
+   "desc": "200 de Vida 15 de Aceleração de Habilidade 20 de Armadura 20 de Resistência Mágica Fanfarra Causar Lentidão ou Imobilizar um Campeão inimigo concede Fanfarra por 0s. Fanfarra concede 20 de Velocidade de Movimento . Enquanto tiver Fanfarra, aliados próximos, incluindo você, recebem 0 de Velocidade de Ataque .",
+   "gold": 2300,
+   "id": 2524,
+   "name": "Bandocanos",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 20,
+    "FlatHPPoolMod": 200,
+    "FlatSpellBlockMod": 20
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "AttackSpeed",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "2525": {
+   "desc": "600 de Vida 20 de Aceleração de Habilidade Salva-Vidas (0s) Ao sofrer dano suficiente para reduzir sua Vida a menos de 30%, você recebe 0 de Vida máxima por 5s, depois cura 0 de Vida ao longo da duração. Enquanto regenera Vida, você recebe 15% de aumento de Tamanho, 10% de Velocidade de Movimento e 25% de Tenacidade.",
+   "gold": 2600,
+   "id": 2525,
+   "name": "Couraça Protoplasmática",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 600
+   },
+   "tags": [
+    "Health",
+    "NonbootsMovement",
+    "Tenacity",
+    "AbilityHaste"
+   ]
+  },
+  "2526": {
+   "desc": "200 de Vida 8% de Cura e Resistência do Escudo 75% de Regeneração de Mana base 300 de Mana Harmonia Recebe 0% de Potência de Escudo e Cura. Fluxo de Mana (8s, máx. de 5 cargas) Acertar Habilidades concede 4 de Mana máximo (dobrado contra Campeões). Transforma-se em Diadema de Canções com 360 de Mana máximo .",
+   "gold": 2250,
+   "id": 2526,
+   "name": "Tiara Sussurrante",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "FlatMPPoolMod": 300
+   },
+   "tags": [
+    "Health",
+    "Mana",
+    "ManaRegen"
+   ]
+  },
+  "2530": {
+   "desc": "200 de Vida 8% de Cura e Resistência do Escudo 1000 de Mana 100% de Regeneração de Mana base Harmonia Recebe 0% de Potência de Escudo e Cura. Consonância Enquanto você ou um aliado ao qual você concedeu cura ou Escudo nos últimos 3s está em combate com Campeões, a cada segundo, cura o Campeão aliado próximo com a Vida mais baixa.",
+   "gold": 2250,
+   "id": 2530,
+   "name": "Diadema de Canções",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "FlatMPPoolMod": 1000
+   },
+   "tags": [
+    "Health",
+    "Mana",
+    "ManaRegen",
+    "AbilityHaste"
+   ]
+  },
+  "3002": {
+   "desc": "250 de Vida 40 de Armadura 4% de Velocidade de Movimento Liderança Enquanto estiver se movendo, acumulará até 20 de Velocidade de Movimento adicional . Com o máximo de velocidade: cria um rastro que concede aos Campeões aliados Velocidade de Movimento equivalente a 15% da sua. Se seu Campeão for um atacante corpo a corpo, seu próximo ataque causará 50% de Lentidão ao alvo por 1s.",
+   "gold": 2400,
+   "id": 3002,
+   "name": "Desbravador",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 40,
+    "FlatHPPoolMod": 250,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Health",
+    "Armor",
+    "NonbootsMovement"
+   ]
+  },
+  "3003": {
+   "desc": "70 de Poder de Habilidade 600 de Mana 25 de Aceleração de Habilidade Fascínio Recebe Poder de Habilidade equivalente a 1% do Mana adicional . Fluxo de Mana (8s, máximo de 5 cargas) Acertar Habilidades concede 5 de Mana máximo (dobrado contra Campeões). Transforma-se em Abraço de Seraph com 360 de Mana máximo .",
+   "gold": 2900,
+   "id": 3003,
+   "name": "Cajado do Arcanjo",
+   "plaintext": "Aumenta o Poder de Habilidade com base na Mana máxima",
+   "stats": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 70
+   },
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ]
+  },
+  "3004": {
+   "desc": "35 de Dano de Ataque 500 de Mana 15 de Aceleração de Habilidade Fascínio Recebe 0 de Dano de Ataque adicional . Fluxo de Mana (8s, máximo de 4 cargas) Acertar Ataques e Habilidades concede 3 de Mana máximo (dobrado contra Campeões). Transforma-se em Muramana com 360 de Mana máximo .",
+   "gold": 2900,
+   "id": 3004,
+   "name": "Manamune",
+   "plaintext": "Aumenta o Dano de Ataque com base na Mana máxima",
+   "stats": {
+    "FlatMPPoolMod": 500,
+    "FlatPhysicalDamageMod": 35
+   },
+   "tags": [
+    "Damage",
+    "Mana",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ]
+  },
+  "3006": {
+   "desc": "30% de Velocidade de Ataque 45 de Velocidade de Movimento",
+   "gold": 1100,
+   "id": 3006,
+   "name": "Grevas do Berserker",
+   "plaintext": "Aprimora a Velocidade de Movimento e de Ataque",
+   "stats": {
+    "FlatMovementSpeedMod": 45,
+    "PercentAttackSpeedMod": 0.3
+   },
+   "tags": [
+    "AttackSpeed",
+    "Boots"
+   ]
+  },
+  "3008": {
+   "desc": "45 de Velocidade de Movimento 4% de Vampirismo Universal Eliminar Recebe 0.6% de Vampirismo Universal ao eliminar um Campeão. Acumula até 10 vezes.",
+   "gold": 1100,
+   "id": 3008,
+   "name": "Grevas Vorazes",
+   "plaintext": "Aumenta o Dano de Ataque com base na Mana máxima",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "LifeSteal",
+    "SpellVamp",
+    "Boots"
+   ]
+  },
+  "3009": {
+   "desc": "55 de Velocidade de Movimento Pés Velozes Reduz a eficácia dos efeitos de Lentidão em 25%.",
+   "gold": 1000,
+   "id": 3009,
+   "name": "Botas da Rapidez",
+   "plaintext": "Aprimora a Velocidade de Movimento e reduz o efeito de Lentidões",
+   "stats": {
+    "FlatMovementSpeedMod": 55
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "3010": {
+   "desc": "40 de Velocidade de Movimento Sincronia Recebe 10 de Velocidade de Movimento quando estiver fora de combate. Simbiose Depois de percorrer 150000 unidades de distância, transforma-se em Almas Sincronizadas .",
+   "gold": 900,
+   "id": 3010,
+   "name": "Solas Simbióticas",
+   "plaintext": "Gasta Mana para recuperar Vida",
+   "stats": {
+    "FlatMovementSpeedMod": 40
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "3011": {
+   "desc": "35 de Poder de Habilidade 10% de Cura e Resistência do Escudo 75% de Regeneração de Mana base 15 de Aceleração de Habilidade Toxina de Cogumelo: causar dano aplica 40% de Feridas Dolorosas aos Campeões por 3s. Feridas Dolorosas reduz a eficácia de efeitos de cura e Regeneração.",
+   "gold": 1900,
+   "id": 3011,
+   "name": "Putrificador Quimtec",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 35
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "AbilityHaste"
+   ]
+  },
+  "3013": {
+   "desc": "45 de Velocidade de Movimento Cria do Vazio Recebe Retorno Acelerado. Sincronia Recebe 45 de Velocidade de Movimento quando estiver fora de combate.",
+   "gold": 900,
+   "id": 3013,
+   "name": "Almas Sincronizadas",
+   "plaintext": "",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "3020": {
+   "desc": "12 de Penetração Mágica 45 de Velocidade de Movimento",
+   "gold": 1100,
+   "id": 3020,
+   "name": "Sapatos do Feiticeiro",
+   "plaintext": "Aprimora a Velocidade de Movimento e o Dano Mágico",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "Boots",
+    "MagicPenetration"
+   ]
+  },
+  "3024": {
+   "desc": "25 de Armadura 300 de Mana 10 de Aceleração de Habilidade",
+   "gold": 900,
+   "id": 3024,
+   "name": "Broquel Glacial",
+   "plaintext": "Aumenta a Armadura e Redução do Tempo de Recarga",
+   "stats": {
+    "FlatArmorMod": 25,
+    "FlatMPPoolMod": 300
+   },
+   "tags": [
+    "Armor",
+    "Mana",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3026": {
+   "desc": "55 de Dano de Ataque 45 de Armadura Renascimento Ao sofrer dano letal, restaura 50% da Vida base e 100% do Mana máximo após 4s de Estase .",
+   "gold": 3200,
+   "id": 3026,
+   "name": "Anjo Guardião",
+   "plaintext": "Periodicamente ressuscita um campeão ao morrer",
+   "stats": {
+    "FlatArmorMod": 45,
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Armor",
+    "Damage"
+   ]
+  },
+  "3031": {
+   "desc": "75 de Dano de Ataque 25% de Chance de Acerto Crítico 30% de Dano de Acerto Crítico",
+   "gold": 3500,
+   "id": 3031,
+   "name": "Gume do Infinito",
+   "plaintext": "Aprimora drasticamente os acertos críticos",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 75
+   },
+   "tags": [
+    "CriticalStrike",
+    "Damage"
+   ]
+  },
+  "3032": {
+   "desc": "50 de Dano de Ataque 45% de Velocidade de Ataque 0% de Chance de Acerto Crítico Praticar e Matar Ao Atacar, recebe Chance de Acerto Crítico permanentemente, até 25%. Agitação Ao Atacar um Campeão inimigo, recebe 30% de Velocidade de Ataque por 6s (30s de Tempo de Recarga). Ataques reduzem esse Tempo de Recarga em 1s, e Acertos Críticos em 2s.",
+   "gold": 3000,
+   "id": 3032,
+   "name": "Flechatroz de Yun Tal",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 50,
+    "PercentAttackSpeedMod": 0.45
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "AttackSpeed"
+   ]
+  },
+  "3033": {
+   "desc": "35 de Dano de Ataque 30% de Penetração de Armadura 25% de Chance de Acerto Crítico Feridas Dolorosas Causar Dano Físico aplica 40% de Ferimentos a Campeões inimigos por 3s.",
+   "gold": 3000,
+   "id": 3033,
+   "name": "Lembrete Mortal",
+   "plaintext": "Supera inimigos que têm muita recuperação de Vida e Armadura",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 35
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ArmorPenetration"
+   ]
+  },
+  "3035": {
+   "desc": "20 de Dano de Ataque 18% de Penetração de Armadura",
+   "gold": 1450,
+   "id": 3035,
+   "name": "Último Sussurro",
+   "plaintext": "Supera inimigos que têm muita Armadura",
+   "stats": {
+    "FlatPhysicalDamageMod": 20
+   },
+   "tags": [
+    "ArmorPenetration",
+    "Damage"
+   ]
+  },
+  "3036": {
+   "desc": "35 de Dano de Ataque 35% de Penetração de Armadura 25% de Chance de Acerto Crítico Mata-Gigantes Causa até 15% de dano adicional a Campeões com base na Vida adicional deles. Adicional de dano máximo atingido com 1500 de Vida adicional.",
+   "gold": 3300,
+   "id": 3036,
+   "name": "Lembranças do Lorde Dominik",
+   "plaintext": "Supera inimigos com muita Vida e Armadura",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 35
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ArmorPenetration"
+   ]
+  },
+  "3040": {
+   "desc": "70 de Poder de Habilidade 1000 de Mana 25 de Aceleração de Habilidade Fascínio Recebe 0 de Poder de Habilidade . Salva-Vidas (0s) Ao sofrer dano suficiente para reduzir sua Vida a menos de 30%, recebe 0 de Escudo por 3s.",
+   "gold": 2900,
+   "id": 3040,
+   "name": "Abraço de Seraph",
+   "plaintext": "",
+   "stats": {
+    "FlatMPPoolMod": 1000,
+    "FlatMagicDamageMod": 70
+   },
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ]
+  },
+  "3041": {
+   "desc": "20 de Poder de Habilidade 100 de Vida Glória Eliminações concedem Glória , até um máximo de 25. Perde 10 de Glória ao morrer. Recebe 5 de Poder de Habilidade por acúmulo de Glória e 10% de Velocidade de Movimento com 10 ou mais acúmulos de Glória .",
+   "gold": 1500,
+   "id": 3041,
+   "name": "Ladrão de Almas de Mejai",
+   "plaintext": "Concede Poder de Habilidade por abates e assistências",
+   "stats": {
+    "FlatHPPoolMod": 100,
+    "FlatMagicDamageMod": 20
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "NonbootsMovement"
+   ]
+  },
+  "3042": {
+   "desc": "35 de Dano de Ataque 1000 de Mana 15 de Aceleração de Habilidade Fascínio Recebe 2% de Mana máximo como Dano de Ataque adicional . Choque Ataques contra Campeões causam 1.2% do Mana máximo como Dano Físico adicional ao contato . Habilidades de dano contra Campeões causam 3% - 4% do Mana máximo como Dano Físico adicional.",
+   "gold": 2900,
+   "id": 3042,
+   "name": "Muramana",
+   "plaintext": "",
+   "stats": {
+    "FlatMPPoolMod": 1000,
+    "FlatPhysicalDamageMod": 35
+   },
+   "tags": [
+    "Damage",
+    "Mana",
+    "CooldownReduction",
+    "OnHit",
+    "ArmorPenetration"
+   ]
+  },
+  "3044": {
+   "desc": "15 de Dano de Ataque 200 de Vida Fúria Ataques concedem Velocidade de Movimento por 2s.",
+   "gold": 1100,
+   "id": 3044,
+   "name": "Fago",
+   "plaintext": "Ataques e abates dão um efeito curto de velocidade",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "FlatPhysicalDamageMod": 15
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "NonbootsMovement"
+   ]
+  },
+  "3046": {
+   "desc": "65% de Velocidade de Ataque 25% de Chance de Acerto Crítico 10% de Velocidade de Movimento Valsa Espectral Recebe efeito Fantasma .",
+   "gold": 2650,
+   "id": 3046,
+   "name": "Dançarina Fantasma",
+   "plaintext": "Move-se mais rápido ao atacar inimigos e ganha um escudo quando está com pouca Vida",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.65,
+    "PercentMovementSpeedMod": 0.1
+   },
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ]
+  },
+  "3047": {
+   "desc": "25 de Armadura 45 de Velocidade de Movimento Barricada Reduz o dano sofrido de Ataques em 10%.",
+   "gold": 1200,
+   "id": 3047,
+   "name": "Botas Galvanizadas de Aço",
+   "plaintext": "Aprimora a Velocidade de Movimento e reduz o dano de ataques básicos recebidos",
+   "stats": {
+    "FlatArmorMod": 25,
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "Armor",
+    "Boots"
+   ]
+  },
+  "3050": {
+   "desc": "300 de Vida 25 de Armadura 25 de Resistência Mágica 10 de Aceleração de Habilidade Tempestade do Raio de Gelo Conjurar sua ultimate invoca uma tempestade ao seu redor por 5s. A tempestade causa 30 de Dano Mágico por segundo e 30% de Lentidão a Campeões inimigos.",
+   "gold": 2200,
+   "id": 3050,
+   "name": "Convergência de Zeke",
+   "plaintext": "Concede efeitos a você e seu aliado ao conjurar sua ultimate",
+   "stats": {
+    "FlatArmorMod": 25,
+    "FlatHPPoolMod": 300,
+    "FlatSpellBlockMod": 25
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "AbilityHaste"
+   ]
+  },
+  "3051": {
+   "desc": "20 de Dano de Ataque 20% de Velocidade de Ataque",
+   "gold": 1200,
+   "id": 3051,
+   "name": "Machado Termestre",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 20,
+    "PercentAttackSpeedMod": 0.2
+   },
+   "tags": [
+    "Damage",
+    "AttackSpeed"
+   ]
+  },
+  "3053": {
+   "desc": "400 de Vida 20% de Tenacidade Garras Caçadoras Recebe Dano de Ataque adicional . Salva-Vidas Ao sofrer dano que reduziria sua Vida a menos de 30%, concede um Escudo que decai por 4.5s.",
+   "gold": 3200,
+   "id": 3053,
+   "name": "Sinal de Sterak",
+   "plaintext": "Protege contra fortes rajadas de dano",
+   "stats": {
+    "FlatHPPoolMod": 400
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "Tenacity"
+   ]
+  },
+  "3057": {
+   "desc": "10 de Aceleração de Habilidade Lâmina Arcana Após usar uma Habilidade, seu próximo Ataque causa Dano Físico adicional ao contato .",
+   "gold": 900,
+   "id": 3057,
+   "name": "Fulgor",
+   "plaintext": "Concede um efeito ao ataque básico feito após uma conjuração",
+   "stats": {},
+   "tags": [
+    "OnHit",
+    "AbilityHaste"
+   ]
+  },
+  "3065": {
+   "desc": "400 de Vida 50 de Resistência Mágica 10 de Aceleração de Habilidade 100% de Regeneração de Vida base Vitalidade Imensurável Curas e Escudos em você são aumentados em 25%.",
+   "gold": 2700,
+   "id": 3065,
+   "name": "Semblante Espiritual",
+   "plaintext": "Aumenta a Vida e efeitos de cura",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatSpellBlockMod": 50
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "HealthRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3066": {
+   "desc": "200 de Vida 4% de Velocidade de Movimento",
+   "gold": 800,
+   "id": 3066,
+   "name": "Couraça Lunar Alada",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Health",
+    "NonbootsMovement"
+   ]
+  },
+  "3067": {
+   "desc": "200 de Vida 10 de Aceleração de Habilidade",
+   "gold": 800,
+   "id": 3067,
+   "name": "Gema Ardente",
+   "plaintext": "Aumenta a Vida e a Redução do Tempo de Recarga",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3068": {
+   "desc": "350 de Vida 50 de Armadura 10 de Aceleração de Habilidade Imolar Depois de causar ou sofrer qualquer dano, você causa Dano Mágico por segundo a inimigos próximos por 3s.",
+   "gold": 2800,
+   "id": 3068,
+   "name": "Égide de Fogo Solar",
+   "plaintext": "Fornece muita Armadura. Causa dano constante a inimigos próximos. Imobilizar inimigos libera uma onda de dano flamejante.",
+   "stats": {
+    "FlatArmorMod": 50,
+    "FlatHPPoolMod": 350
+   },
+   "tags": [
+    "Health",
+    "Armor",
+    "Aura",
+    "AbilityHaste"
+   ]
+  },
+  "3070": {
+   "desc": "240 de Mana Fluxo de Mana (8s, máximo de 4 cargas) Acertar Habilidades concede 3 de Mana máximo (dobrado contra Campeões), até 360 . Ajudinha Ataques causam 5 de Dano Físico adicional a tropas.",
+   "gold": 400,
+   "id": 3070,
+   "name": "Lágrima da Deusa",
+   "plaintext": "Aumenta a Mana máxima conforme ela é gasta",
+   "stats": {
+    "FlatMPPoolMod": 240
+   },
+   "tags": [
+    "Mana",
+    "ManaRegen"
+   ]
+  },
+  "3071": {
+   "desc": "45 de Dano de Ataque 400 de Vida 20 de Aceleração de Habilidade Talhar Causar Dano Físico a Campeões reduz a Armadura do alvo em 6% por 6s (acumula 5x). Fervor Causar Dano Físico concede 0 de Velocidade de Movimento por 2s.",
+   "gold": 3000,
+   "id": 3071,
+   "name": "Cutelo Negro",
+   "plaintext": "Causar dano físico reduz Armadura de Campeões inimigos",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatPhysicalDamageMod": 45
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "CooldownReduction",
+    "OnHit",
+    "NonbootsMovement",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "3072": {
+   "desc": "80 de Dano de Ataque 15% de Roubo de Vida Ícor-escudo Converte a cura excedente do Roubo de Vida em um Escudo .",
+   "gold": 3400,
+   "id": 3072,
+   "name": "Sedenta por Sangue",
+   "plaintext": "Concede Dano de Ataque, Roubo de Vida. O Roubo de Vida pode sobrecurar",
+   "stats": {
+    "FlatPhysicalDamageMod": 80,
+    "PercentLifeStealMod": 0.15
+   },
+   "tags": [
+    "Damage",
+    "LifeSteal"
+   ]
+  },
+  "3073": {
+   "desc": "40 de Dano de Ataque 20% de Velocidade de Ataque 450 de Vida Hexcarregado Recebe 30 de Aceleração da Habilidade Ultimate. Turbo Depois de conjurar sua ultimate, recebe 0% de Velocidade de Ataque e 0% de Velocidade de Movimento por 8s.",
+   "gold": 3000,
+   "id": 3073,
+   "name": "Hexoplaca Experimental",
+   "plaintext": "Aumenta a Mana máxima conforme ela é gasta",
+   "stats": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 40,
+    "PercentAttackSpeedMod": 0.2
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "AttackSpeed",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "3074": {
+   "desc": "65 de Dano de Ataque 15 de Aceleração de Habilidade 12% de Roubo de Vida Fenda Ataques causam Dano Físico a inimigos próximos. Crescente Raivosa Causa Dano Físico a inimigos ao seu redor. Seu Roubo de Vida se aplica a esse dano.",
+   "gold": 3300,
+   "id": 3074,
+   "name": "Hidra Raivosa",
+   "plaintext": "Ataques corpo a corpo atingem inimigos próximos, causando dano restaurando Vida",
+   "stats": {
+    "FlatPhysicalDamageMod": 65,
+    "PercentLifeStealMod": 0.12
+   },
+   "tags": [
+    "Damage",
+    "LifeSteal",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ]
+  },
+  "3075": {
+   "desc": "150 de Vida 75 de Armadura Espinhos Ao ser atingido por um Ataque, causa Dano Mágico ao atacante e aplica 40% de Ferimentos por 3s se ele for um Campeão.",
+   "gold": 2450,
+   "id": 3075,
+   "name": "Armadura de Espinhos",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 75,
+    "FlatHPPoolMod": 150
+   },
+   "tags": [
+    "Health",
+    "Armor"
+   ]
+  },
+  "3076": {
+   "desc": "30 de Armadura Espinhos Ao ser atingido por um Ataque, causa 0 de Dano Mágico ao atacante e aplica 40% de Ferimentos por 3s se ele for um Campeão.",
+   "gold": 800,
+   "id": 3076,
+   "name": "Colete Espinhoso",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 30
+   },
+   "tags": [
+    "Armor"
+   ]
+  },
+  "3077": {
+   "desc": "25 de Dano de Ataque Fenda Ataques causam Dano Físico a inimigos próximos. Crescente Causa Dano Físico a inimigos ao seu redor.",
+   "gold": 1200,
+   "id": 3077,
+   "name": "Tiamat",
+   "plaintext": "Ataques corpo a corpo atingem inimigos próximos",
+   "stats": {
+    "FlatPhysicalDamageMod": 25
+   },
+   "tags": [
+    "Damage",
+    "OnHit"
+   ]
+  },
+  "3078": {
+   "desc": "36 de Dano de Ataque 30% de Velocidade de Ataque 333 de Vida 15 de Aceleração de Habilidade Lâmina Arcana Após usar uma Habilidade, seu próximo Ataque causa Dano Físico adicional ao contato . Apressar Ataques concedem 20 de Velocidade de Movimento por 2s.",
+   "gold": 3333,
+   "id": 3078,
+   "name": "Força da Trindade",
+   "plaintext": "Toneladas de dano",
+   "stats": {
+    "FlatHPPoolMod": 333,
+    "FlatPhysicalDamageMod": 36,
+    "PercentAttackSpeedMod": 0.3
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "AttackSpeed",
+    "CooldownReduction",
+    "OnHit",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "3082": {
+   "desc": "40 de Armadura Duro como Pedra Reduz o dano sofrido de Ataques.",
+   "gold": 1000,
+   "id": 3082,
+   "name": "Carapaça do Vigia",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 40
+   },
+   "tags": [
+    "Armor"
+   ]
+  },
+  "3083": {
+   "desc": "1000 de Vida 100% de Regeneração de Vida base Coração de Warmog Caso você tenha 2000 de Vida adicional e não tenha sofrido dano nos últimos 8s, restaura 0 de Vida por segundo. Vitalidade de Warmog Recebe Vida adicional equivalente a 12% da sua Vida de itens ( 0 ).",
+   "gold": 3100,
+   "id": 3083,
+   "name": "Armadura de Warmog",
+   "plaintext": "Concede uma boa quantidade de Vida e de Regeneração de Vida",
+   "stats": {
+    "FlatHPPoolMod": 1000
+   },
+   "tags": [
+    "Health",
+    "HealthRegen"
+   ]
+  },
+  "3084": {
+   "desc": "900 de Vida 100% de Regeneração de Vida base Consumo Colossal (0s) por alvo Se um Campeão inimigo permanecer próximo por alguns segundos, seu próximo Ataque contra ele causará 70 mais 6% da sua Vida máxima como Dano Físico adicional e concederá 10% do dano como Vida máxima. Golias Para cada 1000 de Vida máxima , recebe 3% de aumento de tamanho, chegando a até 30%.",
+   "gold": 3000,
+   "id": 3084,
+   "name": "Coração de Aço",
+   "plaintext": "Restaura Vida em abates ou assistências",
+   "stats": {
+    "FlatHPPoolMod": 900
+   },
+   "tags": [
+    "Health",
+    "HealthRegen"
+   ]
+  },
+  "3085": {
+   "desc": "40% de Velocidade de Ataque 25% de Chance de Acerto Crítico 5% de Velocidade de Movimento Fúria do Vento Ataques disparam projéteis em 2 inimigos adicionais próximos ao alvo. Cada projétil causa Dano Físico e aplica efeitos ao contato .",
+   "gold": 2650,
+   "id": 3085,
+   "name": "Furacão de Runaan",
+   "plaintext": "Ataques à distância disparam dois projéteis em inimigos próximos",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.4,
+    "PercentMovementSpeedMod": 0.05
+   },
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "OnHit",
+    "NonbootsMovement"
+   ]
+  },
+  "3086": {
+   "desc": "15% de Velocidade de Ataque 15% de Chance de Acerto Crítico 4% de Velocidade de Movimento",
+   "gold": 1200,
+   "id": 3086,
+   "name": "Zelo",
+   "plaintext": "Leve aprimoramento na Chance de Acerto Crítico, Velocidade de Movimento e de Ataque",
+   "stats": {
+    "FlatCritChanceMod": 0.15,
+    "PercentAttackSpeedMod": 0.15,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ]
+  },
+  "3087": {
+   "desc": "45 de Dano de Ataque 45 de Poder de Habilidade 30% de Velocidade de Ataque 4% de Velocidade de Movimento Eletrocentelha Seus Ataques Energizados disparam uma cadeia de relâmpagos, aplicando efeitos ao contato e causando Dano Mágico aos alvos próximos. Eletrochoque Ataques básicos concedem acúmulos de Energizado adicionais.",
+   "gold": 3000,
+   "id": 3087,
+   "name": "Faca de Statikk",
+   "plaintext": "Movimentação acumula cargas que desferem um relâmpago em ataques básicos",
+   "stats": {
+    "FlatMagicDamageMod": 45,
+    "FlatPhysicalDamageMod": 45,
+    "PercentAttackSpeedMod": 0.3,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit",
+    "NonbootsMovement"
+   ]
+  },
+  "3089": {
+   "desc": "130 de Poder de Habilidade Apogeu Mágico Aumenta o Poder de Habilidade total em 30% .",
+   "gold": 3500,
+   "id": 3089,
+   "name": "Capuz da Morte de Rabadon",
+   "plaintext": "Aumenta drasticamente o Poder de Habilidade",
+   "stats": {
+    "FlatMagicDamageMod": 130
+   },
+   "tags": [
+    "SpellDamage"
+   ]
+  },
+  "3091": {
+   "desc": "50% de Velocidade de Ataque 45 de Resistência Mágica 20% de Tenacidade Duelo Seus Ataques causam Dano Mágico adicional ao contato .",
+   "gold": 2800,
+   "id": 3091,
+   "name": "Limite da Razão",
+   "plaintext": "Resista a Dano Mágico e arranque sua Vida de volta.",
+   "stats": {
+    "FlatSpellBlockMod": 45,
+    "PercentAttackSpeedMod": 0.5
+   },
+   "tags": [
+    "SpellBlock",
+    "AttackSpeed",
+    "OnHit",
+    "Tenacity"
+   ]
+  },
+  "3094": {
+   "desc": "35% de Velocidade de Ataque 25% de Chance de Acerto Crítico 4% de Velocidade de Movimento Atirador de Elite Seu Ataque Energizado causa 40 de Dano Mágico adicional e recebe 35% de Alcance de Ataque adicional.",
+   "gold": 2650,
+   "id": 3094,
+   "name": "Canhão Fumegante",
+   "plaintext": "Movimentação acumula cargas que desferem um ataque flamejante",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.35,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ]
+  },
+  "3095": {
+   "desc": "50 de Dano de Ataque 25% de Velocidade de Ataque 25% de Chance de Acerto Crítico Energizado Mover-se e Atacar gera um Ataque Energizado . Raio Seu Ataque Energizado causa 0 de Dano Mágico adicional e concede 45% de Velocidade de Movimento por 1.5s.",
+   "gold": 3200,
+   "id": 3095,
+   "name": "Chuva de Canivete",
+   "plaintext": "Fortalece absurdamente outros efeitos Energizados",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 50,
+    "PercentAttackSpeedMod": 0.25
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ]
+  },
+  "3100": {
+   "desc": "100 de Poder de Habilidade 6% de Velocidade de Movimento 10 de Aceleração de Habilidade Lâmina Arcana Após usar uma Habilidade, seu próximo Ataque causa Dano Mágico adicional ao contato .",
+   "gold": 2900,
+   "id": 3100,
+   "name": "Perdição de Lich",
+   "plaintext": "Concede um efeito ao ataque básico feito após uma conjuração",
+   "stats": {
+    "FlatMagicDamageMod": 100,
+    "PercentMovementSpeedMod": 0.06
+   },
+   "tags": [
+    "SpellDamage",
+    "OnHit",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "3102": {
+   "desc": "105 de Poder de Habilidade 40 de Resistência Mágica Anular Concede um Escudo de Feitiço que bloqueia a próxima Habilidade inimiga.",
+   "gold": 3000,
+   "id": 3102,
+   "name": "Véu da Banshee",
+   "plaintext": "Periodicamente bloqueia habilidades inimigas",
+   "stats": {
+    "FlatMagicDamageMod": 105,
+    "FlatSpellBlockMod": 40
+   },
+   "tags": [
+    "SpellBlock",
+    "SpellDamage"
+   ]
+  },
+  "3107": {
+   "desc": "30 de Poder de Habilidade 15 de Aceleração de Habilidade 100% de Regeneração de Mana base 10% de Cura e Resistência do Escudo Intervenção Depois de 2,5s, restaura 150 - 350 da Vida das unidades aliadas e causa 10% da Vida máxima como Dano Verdadeiro a Campeões inimigos.",
+   "gold": 2300,
+   "id": 3107,
+   "name": "Redenção",
+   "plaintext": "Ative para curar aliados e causar dano a inimigos em uma área",
+   "stats": {
+    "FlatMagicDamageMod": 30
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3108": {
+   "desc": "25 de Poder de Habilidade 10 de Aceleração de Habilidade",
+   "gold": 850,
+   "id": 3108,
+   "name": "Códex Demoníaco",
+   "plaintext": "Aumenta o Poder de Habilidade e a Redução do Tempo de Recarga",
+   "stats": {
+    "FlatMagicDamageMod": 25
+   },
+   "tags": [
+    "SpellDamage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3109": {
+   "desc": "200 de Vida 40 de Armadura 10 de Aceleração de Habilidade 100% de Regeneração de Vida base Sacrifício Enquanto seu aliado Digno estiver próximo, você sofre 14% do dano sofrido por ele e se cura em 12% do dano causado por ele a Campeões. Pacto (0s) Designa um aliado como Digno .",
+   "gold": 2300,
+   "id": 3109,
+   "name": "Juramento do Cavaleiro",
+   "plaintext": "Faça uma Parceria com um aliado para proteger um ao outro",
+   "stats": {
+    "FlatArmorMod": 40,
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Armor",
+    "Aura",
+    "Active",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3110": {
+   "desc": "75 de Armadura 400 de Mana 20 de Aceleração de Habilidade Carícia do Inverno Reduz a Velocidade de Ataque dos Campeões próximos em 20% .",
+   "gold": 2500,
+   "id": 3110,
+   "name": "Coração Congelado",
+   "plaintext": "Aumenta drasticamente a Armadura e reduz a velocidade dos ataques básicos inimigos",
+   "stats": {
+    "FlatArmorMod": 75,
+    "FlatMPPoolMod": 400
+   },
+   "tags": [
+    "Armor",
+    "Mana",
+    "Aura",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3111": {
+   "desc": "20 de Resistência Mágica 45 de Velocidade de Movimento 30% de Tenacidade",
+   "gold": 1250,
+   "id": 3111,
+   "name": "Passos de Mercúrio",
+   "plaintext": "Aumenta a Velocidade de Movimento e reduz a duração de efeitos debilitantes",
+   "stats": {
+    "FlatMovementSpeedMod": 45,
+    "FlatSpellBlockMod": 20
+   },
+   "tags": [
+    "Boots",
+    "SpellBlock",
+    "Tenacity"
+   ]
+  },
+  "3112": {
+   "desc": "50 de Poder de Habilidade 150 de Vida Recuperação: restaura 10 de Mana a cada 5s. Caso você não possa receber Mana, restaura 15 de Vida .",
+   "gold": 950,
+   "id": 3112,
+   "name": "Orbe do Guardião",
+   "plaintext": "Bom item iniciante para magos",
+   "stats": {
+    "FlatHPPoolMod": 150,
+    "FlatMagicDamageMod": 50
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "Lane"
+   ]
+  },
+  "3113": {
+   "desc": "30 de Poder de Habilidade 4% de Velocidade de Movimento",
+   "gold": 900,
+   "id": 3113,
+   "name": "Cintilação Etérea",
+   "plaintext": "Aumenta o Poder de Habilidade e a Velocidade de Movimento",
+   "stats": {
+    "FlatMagicDamageMod": 30,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "NonbootsMovement",
+    "SpellDamage"
+   ]
+  },
+  "3114": {
+   "desc": "50% de Regeneração de Mana base 8% de Cura e Resistência do Escudo",
+   "gold": 600,
+   "id": 3114,
+   "name": "Ídolo Proibido",
+   "plaintext": "Aumenta o poder de curas e escudos, Regeneração de Mana e Redução do Tempo de Recarga",
+   "stats": {},
+   "tags": [
+    "ManaRegen"
+   ]
+  },
+  "3115": {
+   "desc": "80 de Poder de Habilidade 50% de Velocidade de Ataque 15 de Aceleração de Habilidade Mordida Icathiana Seus Ataques causam Dano Mágico adicional ao contato .",
+   "gold": 2900,
+   "id": 3115,
+   "name": "Dente de Na'Shor",
+   "plaintext": "Aumenta a Velocidade de Ataque, Poder de Habilidade e Redução do Tempo de Recarga",
+   "stats": {
+    "FlatMagicDamageMod": 80,
+    "PercentAttackSpeedMod": 0.5
+   },
+   "tags": [
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit",
+    "AbilityHaste"
+   ]
+  },
+  "3116": {
+   "desc": "65 de Poder de Habilidade 400 de Vida Geada Habilidades de dano também causam 30% de Lentidão aos inimigos por 1s.",
+   "gold": 2600,
+   "id": 3116,
+   "name": "Cetro de Cristal de Rylai",
+   "plaintext": "Habilidades reduzem a velocidade de inimigos",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatMagicDamageMod": 65
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "Slow"
+   ]
+  },
+  "3117": {
+   "desc": "",
+   "gold": 1000,
+   "id": 3117,
+   "name": "Botas da Mobilidade",
+   "plaintext": "Aumenta drasticamente a Velocidade de Movimento quando fora de combate",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "3118": {
+   "desc": "90 de Poder de Habilidade 600 de Mana 15 de Aceleração de Habilidade Escárnio Recebe 20 de Aceleração de Habilidade da Ultimate. Névoa Odiosa Causar dano a um Campeão com sua Ultimate queima o chão abaixo dele por 3s, causando Dano Mágico por segundo e reduzindo-lhe a Resistência Mágica .",
+   "gold": 2700,
+   "id": 3118,
+   "name": "Malevolência",
+   "plaintext": "Faça uma Parceria com um aliado para proteger um ao outro",
+   "stats": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 90
+   },
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ]
+  },
+  "3119": {
+   "desc": "550 de Vida 500 de Mana 15 de Aceleração de Habilidade Fascínio Recebe 0 de Vida . Fluxo de Mana (8s, máximo de 4 cargas) Acertar Ataques e Habilidades concede 3 de Mana máximo (dobrado contra Campeões). Transforma-se em Fimbulwinter com 360 de Mana máximo .",
+   "gold": 2400,
+   "id": 3119,
+   "name": "Aproximação Invernal",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 550,
+    "FlatMPPoolMod": 500
+   },
+   "tags": [
+    "Health",
+    "Mana",
+    "AbilityHaste"
+   ]
+  },
+  "3121": {
+   "desc": "550 de Vida 1000 de Mana 15 de Aceleração de Habilidade Fascínio Recebe 0 de Vida . Perpétuo (0s) Imobilizar ou causar Lentidão (apenas corpo a corpo) a um Campeão inimigo concede um Escudo por 3s. O Escudo aumenta em 80% se houver mais de um inimigo por perto.",
+   "gold": 2400,
+   "id": 3121,
+   "name": "Fimbulwinter",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 550,
+    "FlatMPPoolMod": 1000
+   },
+   "tags": [
+    "Health",
+    "Mana",
+    "AbilityHaste"
+   ]
+  },
+  "3123": {
+   "desc": "15 de Dano de Ataque Feridas Dolorosas Causar Dano Físico a Campeões aplica 40% de Ferimentos por 3s.",
+   "gold": 800,
+   "id": 3123,
+   "name": "Chamado do Carrasco",
+   "plaintext": "Supera inimigos com alto recebimento de vida",
+   "stats": {
+    "FlatPhysicalDamageMod": 15
+   },
+   "tags": [
+    "Damage"
+   ]
+  },
+  "3124": {
+   "desc": "30 de Dano de Ataque 30 de Poder de Habilidade 25% de Velocidade de Ataque Ira Ataques causam 30 de Dano Mágico adicional ao contato . Golpe Fervente Ataques concedem 8% de Velocidade de Ataque por 4s (acumula 4x). Enquanto estiver com o máximo de acúmulos, cada terceiro Ataque aplica efeitos ao contato duas vezes.",
+   "gold": 3000,
+   "id": 3124,
+   "name": "Lâmina da Fúria de Guinsoo",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 30,
+    "FlatPhysicalDamageMod": 30,
+    "PercentAttackSpeedMod": 0.25
+   },
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit"
+   ]
+  },
+  "3133": {
+   "desc": "20 de Dano de Ataque 10 de Aceleração de Habilidade",
+   "gold": 1050,
+   "id": 3133,
+   "name": "Martelo de Guerra de Caulfield",
+   "plaintext": "Dano de Ataque e Redução do Tempo de Recarga",
+   "stats": {
+    "FlatPhysicalDamageMod": 20
+   },
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3134": {
+   "desc": "20 de Dano de Ataque 10 de Letalidade",
+   "gold": 1000,
+   "id": 3134,
+   "name": "Punhal Serrilhado",
+   "plaintext": "Aumenta o Dano de Ataque e a Letalidade",
+   "stats": {
+    "FlatPhysicalDamageMod": 20
+   },
+   "tags": [
+    "Damage",
+    "ArmorPenetration"
+   ]
+  },
+  "3135": {
+   "desc": "95 de Poder de Habilidade 40% de Penetração Mágica",
+   "gold": 3000,
+   "id": 3135,
+   "name": "Cajado do Vazio",
+   "plaintext": "Aumenta o Dano Mágico",
+   "stats": {
+    "FlatMagicDamageMod": 95
+   },
+   "tags": [
+    "MagicPenetration",
+    "SpellDamage"
+   ]
+  },
+  "3137": {
+   "desc": "75 de Poder de Habilidade 30% de Penetração Mágica 20 de Aceleração de Habilidade Vida na Morte Quando um Campeão a quem você tenha causado dano nos últimos 3s for abatido, uma explosão de cura se propagará do cadáver.",
+   "gold": 3000,
+   "id": 3137,
+   "name": "Criptoflora",
+   "plaintext": "Ative para remover todos os efeitos negativos e conceder Velocidade de Movimento drástica",
+   "stats": {
+    "FlatMagicDamageMod": 75
+   },
+   "tags": [
+    "SpellDamage",
+    "MagicPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "3139": {
+   "desc": "50 de Dano de Ataque 35 de Resistência Mágica 10% de Roubo de Vida ATIVOS Mercúrio Remove todos os efeitos negativos de Controle de Grupo (exceto Arremesso ao ar ) e concede Velocidade de Movimento.",
+   "gold": 3200,
+   "id": 3139,
+   "name": "Cimitarra Mercurial",
+   "plaintext": "Ative para remover todos os efeitos negativos de controle de grupo e conceder Velocidade de Movimento drástica",
+   "stats": {
+    "FlatPhysicalDamageMod": 50,
+    "FlatSpellBlockMod": 35,
+    "PercentLifeStealMod": 0.1
+   },
+   "tags": [
+    "SpellBlock",
+    "Damage",
+    "LifeSteal",
+    "Active",
+    "NonbootsMovement",
+    "Tenacity"
+   ]
+  },
+  "3140": {
+   "desc": "30 de Resistência Mágica Mercúrio Remove todos os efeitos de Controle de Grupo (exceto Arremesso ao ar ).",
+   "gold": 1300,
+   "id": 3140,
+   "name": "Bandana de Mercúrio",
+   "plaintext": "Ative para remover todos os efeitos negativos de controle de grupo",
+   "stats": {
+    "FlatSpellBlockMod": 30
+   },
+   "tags": [
+    "Active",
+    "SpellBlock"
+   ]
+  },
+  "3142": {
+   "desc": "55 de Dano de Ataque 18 de Letalidade 4% de Velocidade de Movimento Assombrar Recebe 0 de Velocidade de Movimento fora de combate. Passo Espectral Recebe Velocidade de Movimento e efeito Fantasma por 0s.",
+   "gold": 2800,
+   "id": 3142,
+   "name": "Lâmina Fantasma de Youmuu",
+   "plaintext": "Ative para aumentar drasticamente a Velocidade de Movimento",
+   "stats": {
+    "FlatPhysicalDamageMod": 55,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Damage",
+    "Active",
+    "NonbootsMovement",
+    "ArmorPenetration"
+   ]
+  },
+  "3143": {
+   "desc": "350 de Vida 75 de Armadura Resiliência Sofre 30% a menos de dano de Acertos Críticos. Humildade Causa 70% de Lentidão a inimigos próximos por 2s.",
+   "gold": 2700,
+   "id": 3143,
+   "name": "Presságio de Randuin",
+   "plaintext": "Aumenta drasticamente a defesa. Ative para reduzir a velocidade de inimigos próximos",
+   "stats": {
+    "FlatArmorMod": 75,
+    "FlatHPPoolMod": 350
+   },
+   "tags": [
+    "Health",
+    "Armor",
+    "Active",
+    "Slow"
+   ]
+  },
+  "3144": {
+   "desc": "20% de Velocidade de Ataque Tiro Certeiro Causar dano a um Campeão causa Dano Mágico adicional . Ataques reduzem o Tempo de Recarga em 1s.",
+   "gold": 600,
+   "id": 3144,
+   "name": "Estilingue do Patrulheiro",
+   "plaintext": "Ative para causar Dano Mágico e reduzir a velocidade do Campeão-alvo inimigo ",
+   "stats": {
+    "PercentAttackSpeedMod": 0.2
+   },
+   "tags": [
+    "AttackSpeed"
+   ]
+  },
+  "3145": {
+   "desc": "45 de Poder de Habilidade Entusiasmo Causar dano a um Campeão causa Dano Mágico adicional .",
+   "gold": 1100,
+   "id": 3145,
+   "name": "Alternador Hextec",
+   "plaintext": "Aumenta o Poder de Habilidade. Causa Dano Mágico adicional periodicamente ao atacar",
+   "stats": {
+    "FlatMagicDamageMod": 45
+   },
+   "tags": [
+    "SpellDamage"
+   ]
+  },
+  "3146": {
+   "desc": "80 de Poder de Habilidade 40 de Dano de Ataque 10% de Vampirismo Universal ATIVOS (0s) Disparo Elétrico Dá um choque no Campeão-alvo inimigo, causando 0 de Dano Mágico e 25% de Lentidão por 1.5s.",
+   "gold": 3000,
+   "id": 3146,
+   "name": "Pistola Laminar Hextec",
+   "plaintext": "Aumenta o Dano de Ataque e o Poder de Habilidade; ative para reduzir a velocidade de um alvo",
+   "stats": {
+    "FlatMagicDamageMod": 80,
+    "FlatPhysicalDamageMod": 40
+   },
+   "tags": [
+    "Damage",
+    "LifeSteal",
+    "SpellDamage",
+    "Active",
+    "SpellVamp"
+   ]
+  },
+  "3147": {
+   "desc": "30 de Poder de Habilidade 200 de Vida Loucura Para cada segundo em combate contra Campeões inimigos, causa 2% de dano adicional, com limite de 6%.",
+   "gold": 1300,
+   "id": 3147,
+   "name": "Máscara Assustadora",
+   "plaintext": "Causa Dano Físico adicional ao emboscar inimigos",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "FlatMagicDamageMod": 30
+   },
+   "tags": [
+    "Health",
+    "SpellDamage"
+   ]
+  },
+  "3152": {
+   "desc": "60 de Poder de Habilidade 350 de Vida 10 de Aceleração de Habilidade Supersônico Avança na direção-alvo, disparando projéteis que causam Dano Mágico .",
+   "gold": 2650,
+   "id": 3152,
+   "name": "Explocinturão Hextec",
+   "plaintext": "Ative para avançar e desferir uma explosão de fogo",
+   "stats": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 60
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "Active",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "3153": {
+   "desc": "40 de Dano de Ataque 25% de Velocidade de Ataque 10% de Roubo de Vida Gume da Névoa Ataques causam uma porcentagem da Vida atual do inimigo como Dano Físico adicional ao contato . Sombras da Tirania Atacar um Campeão 3 vezes causa 30% de Lentidão por 1s.",
+   "gold": 3200,
+   "id": 3153,
+   "name": "Espada do Rei Destruído",
+   "plaintext": "Causa dano com base na Vida do alvo. Pode roubar Velocidade de Movimento",
+   "stats": {
+    "FlatPhysicalDamageMod": 40,
+    "PercentAttackSpeedMod": 0.25,
+    "PercentLifeStealMod": 0.1
+   },
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "LifeSteal",
+    "Slow",
+    "OnHit"
+   ]
+  },
+  "3155": {
+   "desc": "25 de Dano de Ataque 25 de Resistência Mágica Salva-Vidas Ao sofrer Dano Mágico suficiente para reduzir sua Vida a menos de 30%, recebe um Escudo contra Dano Mágico por 2.5s.",
+   "gold": 1300,
+   "id": 3155,
+   "name": "Hexdrinker",
+   "plaintext": "Aumenta o Dano de Ataque e a Resistência Mágica",
+   "stats": {
+    "FlatPhysicalDamageMod": 25,
+    "FlatSpellBlockMod": 25
+   },
+   "tags": [
+    "Damage",
+    "SpellBlock"
+   ]
+  },
+  "3156": {
+   "desc": "60 de Dano de Ataque 15 de Aceleração de Habilidade 40 de Resistência Mágica Salva-Vidas Ao sofrer Dano Mágico suficiente para reduzir sua Vida a menos de 30%, recebe um Escudo contra Dano Mágico por 3s e 10% de Vampirismo Universal até o fim do combate.",
+   "gold": 3100,
+   "id": 3156,
+   "name": "Mandíbula de Malmortius",
+   "plaintext": "Concede Dano de Ataque adicional quando a Vida estiver baixa",
+   "stats": {
+    "FlatPhysicalDamageMod": 60,
+    "FlatSpellBlockMod": 40
+   },
+   "tags": [
+    "SpellBlock",
+    "Damage",
+    "LifeSteal",
+    "SpellVamp",
+    "AbilityHaste"
+   ]
+  },
+  "3157": {
+   "desc": "105 de Poder de Habilidade 50 de Armadura Tempo Paralisado Entra em Estase por 2.5s.",
+   "gold": 3250,
+   "id": 3157,
+   "name": "Ampulheta de Zhonya",
+   "plaintext": "Ative para ficar invencível, mas incapaz de realizar qualquer ação",
+   "stats": {
+    "FlatArmorMod": 50,
+    "FlatMagicDamageMod": 105
+   },
+   "tags": [
+    "Armor",
+    "SpellDamage",
+    "Active"
+   ]
+  },
+  "3158": {
+   "desc": "10 de Aceleração de Habilidade 45 de Velocidade de Movimento Perspicácia Ioniana Recebe 10 de Aceleração de Feitiços de Invocador.",
+   "gold": 900,
+   "id": 3158,
+   "name": "Botas Ionianas da Lucidez",
+   "plaintext": "Aumenta a Velocidade de Movimento e a Redução do Tempo de Recarga",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "Boots",
+    "CooldownReduction"
+   ]
+  },
+  "3161": {
+   "desc": "45 de Dano de Ataque 450 de Vida Força Dracônica Recebe 25 de Aceleração de Habilidade Básica. Determinação Concentrada Causar dano com Habilidades aumenta o dano de Habilidade e o dano da Passiva do seu Campeão em 3% por 6s (acumula 4x).",
+   "gold": 3100,
+   "id": 3161,
+   "name": "Lança de Shojin",
+   "plaintext": "Reduz o dano sofrido por Campeões em uma quantidade fixa. Ataque perto de múltiplos Campeões inimigos para aumentar essa quantidade por um curto período",
+   "stats": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 45
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "AbilityHaste"
+   ]
+  },
+  "3165": {
+   "desc": "75 de Poder de Habilidade 350 de Vida 15 de Aceleração de Habilidade Feridas Dolorosas Causar Dano Mágico a Campeões aplica 40% de Ferimento por 3s.",
+   "gold": 2850,
+   "id": 3165,
+   "name": "Morellonomicon",
+   "plaintext": "Aumenta o Dano Mágico",
+   "stats": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 75
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3168": {
+   "desc": "45 de Velocidade de Movimento 4% de Vampirismo Universal Eliminar Recebe 0.6% de Vampirismo Universal ao eliminar um Campeão. Acumula até 10 vezes. Hoje e Sempre Enquanto está com mais da metade da Vida, causa 4% de dano aumentado. Enquanto está com menos da metade da Vida, recebe mais 12% de cura, Escudo e Regeneração.",
+   "gold": 1100,
+   "id": 3168,
+   "name": "Caminho Imortal",
+   "plaintext": "",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "LifeSteal",
+    "SpellVamp",
+    "Boots"
+   ]
+  },
+  "3170": {
+   "desc": "65 de Velocidade de Movimento Pés Velozes Reduz a eficácia dos efeitos de Lentidão em 25%. Fervor Noxiano Recebe 5% da sua Velocidade de Movimento como Força Adaptativa.",
+   "gold": 1000,
+   "id": 3170,
+   "name": "Marcha Célere",
+   "plaintext": "Aumenta a defesa e reduz a duração de efeitos debilitantes",
+   "stats": {
+    "FlatMovementSpeedMod": 65
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "3171": {
+   "desc": "20 de Aceleração de Habilidade 45 de Velocidade de Movimento Perspicácia Ioniana Recebe 20 de Aceleração de Feitiço de Invocador. Aceleração Noxiana Fortalecer ou proteger aliados com Habilidades, causar dano a Campeões inimigos com Habilidades ou conjurar um Feitiço de Invocador concede 0 de Velocidade de Movimento por 4s. Aceleração Noxiana só pode ser acionada uma vez por conjuração de Habilidade.",
+   "gold": 900,
+   "id": 3171,
+   "name": "Lucidez Escarlate",
+   "plaintext": "",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "CooldownReduction",
+    "Boots"
+   ]
+  },
+  "3172": {
+   "desc": "45% de Velocidade de Ataque 45 de Velocidade de Movimento 5% de Roubo de Vida",
+   "gold": 1100,
+   "id": 3172,
+   "name": "Grevas Bélicas",
+   "plaintext": "Mobilidade e Tenacidade",
+   "stats": {
+    "FlatMovementSpeedMod": 45,
+    "PercentAttackSpeedMod": 0.45,
+    "PercentLifeStealMod": 0.05
+   },
+   "tags": [
+    "AttackSpeed",
+    "LifeSteal",
+    "NonbootsMovement"
+   ]
+  },
+  "3173": {
+   "desc": "25 de Resistência Mágica 45 de Velocidade de Movimento 30% de Tenacidade Persistência Noxiana (0s) Depois de sofrer Dano Mágico de um Campeão, recebe 0 de Escudo contra Dano Mágico por 5s.",
+   "gold": 1250,
+   "id": 3173,
+   "name": "Esmagadores Acorrentados",
+   "plaintext": "Aumenta a Velocidade de Movimento e a Redução do Tempo de Recarga",
+   "stats": {
+    "FlatMovementSpeedMod": 45,
+    "FlatSpellBlockMod": 25
+   },
+   "tags": [
+    "SpellBlock",
+    "Boots",
+    "Tenacity",
+    "MagicResist"
+   ]
+  },
+  "3174": {
+   "desc": "35 de Armadura 45 de Velocidade de Movimento Barricada Reduz o dano sofrido de Ataques em 10%. Vigor Noxiano (0s) Depois de sofrer Dano Físico de um Campeão, recebe 0 de Escudo contra Dano Físico por 5s.",
+   "gold": 1200,
+   "id": 3174,
+   "name": "Mobilização Blindada",
+   "plaintext": "Causa dano para fortalecer suas curas e escudos",
+   "stats": {
+    "FlatArmorMod": 35,
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "Armor",
+    "Boots"
+   ]
+  },
+  "3175": {
+   "desc": "20 de Penetração Mágica 8% de Penetração Mágica 45 de Velocidade de Movimento",
+   "gold": 1100,
+   "id": 3175,
+   "name": "Sapatos Enfeitiçados",
+   "plaintext": "",
+   "stats": {
+    "FlatMovementSpeedMod": 45
+   },
+   "tags": [
+    "Boots",
+    "MagicPenetration"
+   ]
+  },
+  "3176": {
+   "desc": "55 de Velocidade de Movimento Onipresente Recebe um novo efeito ativo: Teleporte. Cria do Vazio Recebe Retorno Acelerado. Sincronia Noxiana Recebe 45 de Velocidade de Movimento e 8% de Velocidade de Movimento total quando estiver fora de combate.",
+   "gold": 900,
+   "id": 3176,
+   "name": "Sempre Avante",
+   "plaintext": "",
+   "stats": {
+    "FlatMovementSpeedMod": 55
+   },
+   "tags": [
+    "Boots"
+   ]
+  },
+  "3177": {
+   "desc": "30 de Dano de Ataque 150 de Vida 15 de Aceleração de Habilidade",
+   "gold": 950,
+   "id": 3177,
+   "name": "Lâmina do Guardião",
+   "plaintext": "Bom item inicial para atacantes.",
+   "stats": {
+    "FlatHPPoolMod": 150,
+    "FlatPhysicalDamageMod": 30
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "Lane",
+    "AbilityHaste"
+   ]
+  },
+  "3179": {
+   "desc": "60 de Dano de Ataque 18 de Letalidade 15 de Aceleração de Habilidade Predador Noturno Após ficar oculto para inimigos por um breve período, seu próximo Ataque contra um Campeão causa Dano Verdadeiro adicional. Blecaute Quando você estiver perto de armadilhas ou Sentinelas Invisíveis inimigas, elas serão reveladas por um breve período. Ao revelar sentinelas, seus Ataques causam dano adicional a elas.",
+   "gold": 2800,
+   "id": 3179,
+   "name": "Glaive Sombria",
+   "plaintext": "Detecta periodicamente armadilhas e sentinelas",
+   "stats": {
+    "FlatPhysicalDamageMod": 60
+   },
+   "tags": [
+    "Damage",
+    "Vision",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "3181": {
+   "desc": "40 de Dano de Ataque 500 de Vida 4% de Velocidade de Movimento Marujo Todo quinto Ataque contra Campeões e monstros épicos causa Dano Físico adicional , aumentado contra estruturas. Invasão Pirata Tropas de cerco e supertropas aliadas próximas recebem Armadura e Resistência Mágica .",
+   "gold": 3000,
+   "id": 3181,
+   "name": "Quebracascos",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 500,
+    "FlatPhysicalDamageMod": 40,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "NonbootsMovement"
+   ]
+  },
+  "3184": {
+   "desc": "25 de Dano de Ataque 150 de Vida 5% de Roubo de Vida",
+   "gold": 950,
+   "id": 3184,
+   "name": "Martelo do Guardião",
+   "plaintext": "Bom item iniciante para atacantes",
+   "stats": {
+    "FlatHPPoolMod": 150,
+    "FlatPhysicalDamageMod": 25,
+    "PercentLifeStealMod": 0.05
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "LifeSteal",
+    "Lane"
+   ]
+  },
+  "3190": {
+   "desc": "200 de Vida 30 de Armadura 30 de Resistência Mágica 10 de Aceleração de Habilidade Devoção Concede a aliados próximos 290 - 360 de Escudo , e esse valor decai ao longo de 2.5s.",
+   "gold": 2200,
+   "id": 3190,
+   "name": "Medalhão dos Solari de Ferro",
+   "plaintext": "Ative para proteger aliados próximos contra dano",
+   "stats": {
+    "FlatArmorMod": 30,
+    "FlatHPPoolMod": 200,
+    "FlatSpellBlockMod": 30
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "Aura",
+    "Active",
+    "MagicResist",
+    "AbilityHaste"
+   ]
+  },
+  "3211": {
+   "desc": "200 de Vida 35 de Resistência Mágica 100% de Regeneração de Vida base",
+   "gold": 1250,
+   "id": 3211,
+   "name": "Capuz do Espectro",
+   "plaintext": "Aprimora a defesa e concede regeneração ao receber dano",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "FlatSpellBlockMod": 35
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "SpellBlock"
+   ]
+  },
+  "3222": {
+   "desc": "250 de Vida 100% de Regeneração de Mana base 12% de Cura e Resistência do Escudo 15 de Aceleração de Habilidade Purificar Remove todos os efeitos de Controle de Grupo de um Campeão aliado (exceto Arremesso ao Ar e Supressão ) e restaura 100 - 250 de Vida .",
+   "gold": 2300,
+   "id": 3222,
+   "name": "Bênção de Mikael",
+   "plaintext": "Ative para remover todos os efeitos debilitantes de um Campeão aliado",
+   "stats": {
+    "FlatHPPoolMod": 250
+   },
+   "tags": [
+    "Health",
+    "ManaRegen",
+    "Active",
+    "CooldownReduction",
+    "Tenacity",
+    "AbilityHaste"
+   ]
+  },
+  "3302": {
+   "desc": "30 de Dano de Ataque 35% de Velocidade de Ataque Sombra Ataques causam 0 de Dano Mágico adicional ao contato . Justaposição Alterna entre Luz e Sombra ao atacar Campeões: Ataques de Luz concedem Armadura e Resistência Mágica por 5s. Ataques de Sombra concedem 10% de Penetração de Armadura e Penetração Mágica por 5s.",
+   "gold": 3000,
+   "id": 3302,
+   "name": "Terminus",
+   "plaintext": "Periodicamente abate tropas para curar e conceder ouro a um aliado próximo",
+   "stats": {
+    "FlatPhysicalDamageMod": 30,
+    "PercentAttackSpeedMod": 0.35
+   },
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "OnHit",
+    "MagicPenetration",
+    "ArmorPenetration"
+   ]
+  },
+  "3330": {
+   "desc": "Não pode ser vendido Ativo – Amuleto: Posiciona uma efígie que dura 0s e aparece exatamente como Fiddlesticks para os inimigos. Armazena uma carga a cada 0s, com um máximo de 2 cargas. A efígie será ativada quando Campeões inimigos se aproximarem, simulando uma ação aleatória. Depois disso, ela se destruirá.",
+   "gold": 0,
+   "id": 3330,
+   "name": "Efígie do Espantalho",
+   "plaintext": "Posiciona uma Sentinela Invisível periodicamente",
+   "stats": {},
+   "tags": [
+    "Active",
+    "Jungle",
+    "Lane",
+    "Trinket",
+    "Vision"
+   ]
+  },
+  "3340": {
+   "desc": "Ativo ( 210s - 90s , máximo de 2 cargas) Posiciona uma Sentinela Invisível que concede visão por 90s - 120s .",
+   "gold": 0,
+   "id": 3340,
+   "name": "Sentinela Invisível",
+   "plaintext": "Periodicamente posiciona uma Sentinela Invisível",
+   "stats": {},
+   "tags": [
+    "Active",
+    "Jungle",
+    "Lane",
+    "Trinket",
+    "Vision"
+   ]
+  },
+  "3363": {
+   "desc": "Ativo ( 198s - 99s ) Revela uma área distante por 2s e deixa uma Sentinela que expira ao avistar um Campeão inimigo.",
+   "gold": 0,
+   "id": 3363,
+   "name": "Alteração Vidente",
+   "plaintext": "Concede alcance aumentado e revela a área-alvo",
+   "stats": {},
+   "tags": [
+    "Active",
+    "Trinket",
+    "Vision"
+   ]
+  },
+  "3364": {
+   "desc": "Ativo ( 160s - 100s , máximo de 2 cargas) Revela Sentinelas Invisíveis inimigas e armadilhas ao seu redor por 8s.",
+   "gold": 0,
+   "id": 3364,
+   "name": "Lente do Oráculo",
+   "plaintext": "Desarma sentinelas e armadilhas invisíveis próximas por um período de tempo",
+   "stats": {},
+   "tags": [
+    "Active",
+    "Trinket",
+    "Vision"
+   ]
+  },
+  "3400": {
+   "desc": "Ativo – Consumir: Recebe 0 de ouro. Ouro adicional concedido a aliados quando Pyke abater um Campeão inimigo utilizando a ultimate. Se nenhum aliado participar do abate, Pyke fica com a Parte para si mesmo!",
+   "gold": 0,
+   "id": 3400,
+   "name": "Sua Parte",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Consumable",
+    "GoldPer"
+   ]
+  },
+  "3504": {
+   "desc": "45 de Poder de Habilidade 10% de Cura e Resistência do Escudo 125% de Regeneração de Mana base 4% de Velocidade de Movimento Santificar Curar um aliado ou conceder-lhe Escudo fortalece vocês dois por 6s, concedendo 25% de Velocidade de Ataque e 20 de Dano Mágico ao contato .",
+   "gold": 2200,
+   "id": 3504,
+   "name": "Turíbulo Ardente",
+   "plaintext": "Efeitos de cura e escudo em outras unidades concedem Velocidade de Ataque a você e a elas, e seus ataques causam Dano Mágico adicional ao contato",
+   "stats": {
+    "FlatMagicDamageMod": 45,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "AttackSpeed",
+    "SpellDamage",
+    "ManaRegen",
+    "NonbootsMovement"
+   ]
+  },
+  "3508": {
+   "desc": "50 de Dano de Ataque 20 de Aceleração de Habilidade 25% de Chance de Acerto Crítico Lâmina Arcana Após usar uma habilidade, seu próximo ataque causa Dano Físico adicional e concede Mana ao contato .",
+   "gold": 3050,
+   "id": 3508,
+   "name": "Colhedor de Essência",
+   "plaintext": "",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 50
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ManaRegen",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ]
+  },
+  "3599": {
+   "desc": "Ativo – Consumir: Vincula-se a um aliado até o fim da partida, o que os torna aliados em Juramento. O Juramento fortalece tanto você quanto o aliado quando estiverem próximos.",
+   "gold": 0,
+   "id": 3599,
+   "name": "Lança Negra da Kalista",
+   "plaintext": "A lança de Kalista que coloca um aliado em Juramento.",
+   "stats": {},
+   "tags": [
+    "Consumable"
+   ]
+  },
+  "3600": {
+   "desc": "Ativo – Consumir: Vincula-se a um aliado até o fim da partida, o que os torna aliados em Juramento. O Juramento fortalece tanto você quanto o aliado quando estiverem próximos. Necessária para utilizar a ultimate da Kalista .",
+   "gold": 0,
+   "id": 3600,
+   "name": "Lança Negra da Kalista",
+   "plaintext": "A lança de Kalista que coloca um aliado em Juramento.",
+   "stats": {},
+   "tags": [
+    "Consumable"
+   ]
+  },
+  "3742": {
+   "desc": "350 de Vida 55 de Armadura 4% de Velocidade de Movimento Naufrágio Enquanto estiver se movendo, acumula até 20 de Velocidade de Movimento adicional . Seu próximo Ataque descarrega a Velocidade de Movimento acumulada para causar Dano Físico adicional . Inafundável Reduz a eficácia de efeitos de Lentidão em 15%.",
+   "gold": 2900,
+   "id": 3742,
+   "name": "Couraça do Defunto",
+   "plaintext": "Acumula Embalo com a movimentação, descarregando-o em inimigos",
+   "stats": {
+    "FlatArmorMod": 55,
+    "FlatHPPoolMod": 350,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Health",
+    "Armor",
+    "Slow",
+    "NonbootsMovement"
+   ]
+  },
+  "3748": {
+   "desc": "40 de Dano de Ataque 600 de Vida Fenda Ataques causam Dano Físico ao contato e atingem os inimigos atrás do alvo. Crescente Titânica Fortalece sua próxima Fenda para causar Dano Físico adicional ao contato , além de Dano Físico adicional aos inimigos atrás do alvo.",
+   "gold": 3300,
+   "id": 3748,
+   "name": "Hidra Titânica",
+   "plaintext": "Causa dano em área com base na vida de seu dono",
+   "stats": {
+    "FlatHPPoolMod": 600,
+    "FlatPhysicalDamageMod": 40
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Damage",
+    "OnHit"
+   ]
+  },
+  "3801": {
+   "desc": "200 de Vida 100% de Regeneração de Vida base",
+   "gold": 800,
+   "id": 3801,
+   "name": "Braçadeira Cristalina",
+   "plaintext": "Concede Vida e Regeneração de Vida",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "HealthRegen"
+   ]
+  },
+  "3802": {
+   "desc": "40 de Poder de Habilidade 300 de Mana 10 de Aceleração de Habilidade Iluminar Subir de nível restaura 20% do Mana máximo ao longo de 3s.",
+   "gold": 1200,
+   "id": 3802,
+   "name": "Capítulo Perdido",
+   "plaintext": "Restaura Mana ao subir de nível",
+   "stats": {
+    "FlatMPPoolMod": 300,
+    "FlatMagicDamageMod": 40
+   },
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "3803": {
+   "desc": "300 de Vida 375 de Mana Eternidade Restaura 10% do dano sofrido de Campeões em forma de Mana . Conjurar uma Habilidade cura 25% do Mana gasto.",
+   "gold": 1300,
+   "id": 3803,
+   "name": "Catalisador das Eras",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 300,
+    "FlatMPPoolMod": 375
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Mana",
+    "ManaRegen"
+   ]
+  },
+  "3814": {
+   "desc": "50 de Dano de Ataque 15 de Letalidade 250 de Vida Anular Concede um Escudo de Feitiço que bloqueia a próxima Habilidade inimiga.",
+   "gold": 3000,
+   "id": 3814,
+   "name": "Limiar da Noite",
+   "plaintext": "Periodicamente bloqueia habilidades inimigas",
+   "stats": {
+    "FlatHPPoolMod": 250,
+    "FlatPhysicalDamageMod": 50
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "ArmorPenetration"
+   ]
+  },
+  "3865": {
+   "desc": "",
+   "gold": 400,
+   "id": 3865,
+   "name": "Atlas Mundial",
+   "plaintext": "",
+   "stats": {},
+   "tags": [
+    "Health",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3866": {
+   "desc": "60 de Vida 75% de Regeneração de Vida base 50% de Regeneração de Mana base 5 de ouro a cada 10s Missão de Suporte Consiga 0 de ouro com este item para transformá-lo em Dádiva dos Mundos . Riquezas Compartilhadas (0s, máximo de 0 cargas) Enquanto estiver perto de um Campeão aliado, cause dano a Campeões inimigos ou abata tropas para receber ouro. Ativo (3 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+   "gold": 400,
+   "id": 3866,
+   "name": "Bússola Rúnica",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 60
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3867": {
+   "desc": "5 de ouro a cada 10s 75% de Regeneração de Vida base 75% de Regeneração de Mana base 200 de Vida Aprimorar Este item pode ser aprimorado gratuitamente para Canção de Sangue , Oposição Celestial , Criassonhos , Invadomínio de Zaz'Zak ou Trenó do Solstício . Ativo (4 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+   "gold": 400,
+   "id": 3867,
+   "name": "Dádiva dos Mundos",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3869": {
+   "desc": "200 de Vida 75% de Regeneração de Vida base 75% de Regeneração de Mana base 9 de ouro a cada 10s Bênção da Montanha Reduz o dano sofrido por Campeões por 2s após sofrer dano de um Campeão. Quando o efeito termina, causa 50% de Lentidão a inimigos próximos por 1.5s. Ativo (4 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+   "gold": 400,
+   "id": 3869,
+   "name": "Oposição Celestial",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3870": {
+   "desc": "200 de Vida 75% de Regeneração de Vida base 75% de Regeneração de Mana base 9 de ouro a cada 10s Criassonhos Conceder cura ou Escudo a um aliado sopra Bolhas do Sonho em direção a ele por 3s. O próximo Ataque dele causará Dano Mágico adicional ao contato e o próximo dano sofrido por ele será reduzido. Ativo (4 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+   "gold": 400,
+   "id": 3870,
+   "name": "Criassonhos",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3871": {
+   "desc": "200 de Vida 75% de Regeneração de Vida base 75% de Regeneração de Mana base 9 de ouro a cada 10s Explosão do Vazio Causar dano de Habilidade a um Campeão provoca uma explosão que causa Dano Mágico . Ativo (4 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+   "gold": 400,
+   "id": 3871,
+   "name": "Invadomínio de Zaz'Zak",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3876": {
+   "desc": "200 de Vida 75% de Regeneração de Vida base 75% de Regeneração de Mana base 9 de ouro a cada 10s Passeio de Trenó Causar Lentidão a um Campeão inimigo ou Imobilizá-lo próximo a aliados restaura Vida e concede 20% de Velocidade de Movimento que decai ao longo de 2.5s para você e para um aliado próximo. Ativo (4 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+   "gold": 400,
+   "id": 3876,
+   "name": "Trenó do Solstício",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3877": {
+   "desc": "200 de Vida 75% de Regeneração de Vida base 75% de Regeneração de Mana base 9 de ouro a cada 10s Lâmina Arcana Após usar uma Habilidade, seu próximo Ataque causa Dano Físico adicional ao contato . Se o alvo for um Campeão, ele sofrerá dano aumentado por 4s. Ativo (4 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+   "gold": 400,
+   "id": 3877,
+   "name": "Canção de Sangue",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 200
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ]
+  },
+  "3901": {
+   "desc": "",
+   "gold": 0,
+   "id": 3901,
+   "name": "<rarityLegendary>Disparar à Vontade</rarityLegendary><br><subtitleLeft><silver>500 Serpentes de Prata</silver></subtitleLeft>",
+   "plaintext": "A Barragem de Canhão dispara com maior frequência ao longo do tempo (6 remessas adicionais ao longo da duração).",
+   "stats": {},
+   "tags": []
+  },
+  "3902": {
+   "desc": "A Barragem de Canhão dispara ainda uma enorme bala de canhão no centro da Barragem, causando Dano Verdadeiro adicional e Lentidão .",
+   "gold": 0,
+   "id": 3902,
+   "name": "<rarityLegendary>Filha da Morte</rarityLegendary><br><subtitleLeft><silver>500 Serpentes de Prata</silver></subtitleLeft>",
+   "plaintext": "<mainText>A Barragem de Canhão dispara ainda uma enorme bala de canhão no centro da Barragem, causando <trueDamage>Dano Verdadeiro adicional</trueDamage> e <status>Lentidão</status>.</mainText>",
+   "stats": {},
+   "tags": []
+  },
+  "3903": {
+   "desc": "Aliados na área da Barragem de Canhão recebem Velocidade de Movimento adicional .",
+   "gold": 0,
+   "id": 3903,
+   "name": "<rarityLegendary>Levantar o Moral</rarityLegendary><br><subtitleLeft><silver>500 Serpentes de Prata</silver></subtitleLeft>",
+   "plaintext": "Aliados na área da Barragem de Canhão recebem <speed>Velocidade de Movimento adicional</speed>.",
+   "stats": {},
+   "tags": []
+  },
+  "3916": {
+   "desc": "25 de Poder de Habilidade Feridas Dolorosas Causar Dano Mágico a Campeões aplica 40% de Ferimento por 3s.",
+   "gold": 800,
+   "id": 3916,
+   "name": "Orbe do Oblívio",
+   "plaintext": "Aumenta o Dano Mágico",
+   "stats": {
+    "FlatMagicDamageMod": 25
+   },
+   "tags": [
+    "SpellDamage"
+   ]
+  },
+  "4005": {
+   "desc": "60 de Poder de Habilidade 15 de Aceleração de Habilidade 150% de Regeneração de Mana base Controle Recebe 20 de Aceleração de Habilidade para suas habilidades com efeitos de Imobilização . Comando Ao Imobilizar um Campeão inimigo, você aplica uma marca que o deixa 7% Vulnerável por 4s.",
+   "gold": 2400,
+   "id": 4005,
+   "name": "Mandato Imperial",
+   "plaintext": "Defere dano posteriormente.",
+   "stats": {
+    "FlatMagicDamageMod": 60
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "4401": {
+   "desc": "400 de Vida 55 de Resistência Mágica 4% de Velocidade de Movimento Impassível Recebe 70 de Resistência Mágica e 6% de Velocidade de Movimento adicional depois de sofrer Dano Mágico de Campeões 8x.",
+   "gold": 2800,
+   "id": 4401,
+   "name": "Força da Natureza",
+   "plaintext": "Velocidade de Movimento, Resistência Mágica e Regeneração de Vida máxima",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatSpellBlockMod": 55,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "NonbootsMovement"
+   ]
+  },
+  "4628": {
+   "desc": "75 de Poder de Habilidade 25 de Aceleração de Habilidade Hiperdisparo Causar Dano de Habilidade a Campeões a 600 de alcance ou mais irá Revelá-los por 6s. Foco Quando Hiperdisparo é acionado, Revela todos os demais Campeões inimigos em até 1400 de alcance por 3s.",
+   "gold": 2700,
+   "id": 4628,
+   "name": "Foco do Horizonte",
+   "plaintext": "Imobilizar um Campeão causa dano a ele com um relâmpago.",
+   "stats": {
+    "FlatMagicDamageMod": 75
+   },
+   "tags": [
+    "SpellDamage",
+    "AbilityHaste"
+   ]
+  },
+  "4629": {
+   "desc": "70 de Poder de Habilidade 350 de Vida 25 de Aceleração de Habilidade 4% de Velocidade de Movimento Dança Enfeitiçada Causar Dano Mágico ou Dano Verdadeiro a Campeões concede Velocidade de Movimento por 4s.",
+   "gold": 3000,
+   "id": 4629,
+   "name": "Ímpeto Cósmico",
+   "plaintext": "Grande Redução do Tempo de Recarga.",
+   "stats": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 70,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "4630": {
+   "desc": "25 de Poder de Habilidade 13% de Penetração Mágica",
+   "gold": 1100,
+   "id": 4630,
+   "name": "Joia da Ruína",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 25
+   },
+   "tags": [
+    "MagicPenetration",
+    "SpellDamage"
+   ]
+  },
+  "4632": {
+   "desc": "40 de Poder de Habilidade 25 de Resistência Mágica Anular Concede um Escudo de Feitiço que bloqueia a próxima Habilidade inimiga.",
+   "gold": 1600,
+   "id": 4632,
+   "name": "Barreira Verdejante",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 40,
+    "FlatSpellBlockMod": 25
+   },
+   "tags": [
+    "SpellBlock",
+    "SpellDamage"
+   ]
+  },
+  "4633": {
+   "desc": "70 de Poder de Habilidade 350 de Vida 15 de Aceleração de Habilidade Corrupção do Vazio Para cada segundo em combate contra Campeões inimigos, causa 2% de dano adicional, com limite de 8%. Com força máxima, recebe Vampirismo Universal . Infusão do Vazio Recebe 2% da sua Vida adicional como Poder de Habilidade .",
+   "gold": 3100,
+   "id": 4633,
+   "name": "Criafendas",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 70
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "SpellVamp"
+   ]
+  },
+  "4635": {
+   "desc": "20 de Poder de Habilidade 250 de Vida 5% de Vampirismo Universal",
+   "gold": 1265,
+   "id": 4635,
+   "name": "Olhar Sanguessuga",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 250,
+    "FlatMagicDamageMod": 20
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "SpellVamp"
+   ]
+  },
+  "4636": {
+   "desc": "90 de Poder de Habilidade 300 de Vida 25 de Aceleração de Habilidade Laceração Espiritual: causar dano a um Campeão com Ataques ou Habilidades causa 0 de Dano Mágico adicional e concede a você 25% de Velocidade de Movimento por 1.5s (30(0s) por Campeão). Passivo Mítico: concede a todos os outros itens Lendários 5 de Aceleração de Habilidade. Causar dano a um novo Campeão aumentará a duração do efeito de Velocidade de",
+   "gold": 2765,
+   "id": 4636,
+   "name": "Colhedor Noturno",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 300,
+    "FlatMagicDamageMod": 90
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ]
+  },
+  "4637": {
+   "desc": "75 de Poder de Habilidade 350 de Vida Olhar do Azakana: causar dano de Habilidade queima inimigos em {{ Item_Melee_Ranged_Split }} da Vida máxima como Dano Mágico por segundo durante 4s. Pacto das Trevas: receba 2% da sua Vida adicional como Poder de Habilidade . Olhar do Azakana causa um máximo de 40 de dano a monstros.",
+   "gold": 3000,
+   "id": 4637,
+   "name": "Abraço Demoníaco",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 75
+   },
+   "tags": [
+    "Health",
+    "SpellDamage"
+   ]
+  },
+  "4642": {
+   "desc": "20 de Poder de Habilidade 100% de Regeneração de Mana base 10 de Aceleração de Habilidade",
+   "gold": 900,
+   "id": 4642,
+   "name": "Espelho de Bandópolis",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 20
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "4645": {
+   "desc": "110 de Poder de Habilidade 15 de Penetração Mágica Floregris Dano Mágico e Dano Verdadeiro causam Acertos Críticos a inimigos com menos de 40% de Vida, causando 20% de dano aumentado.",
+   "gold": 3200,
+   "id": 4645,
+   "name": "Chama Sombria",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 110
+   },
+   "tags": [
+    "SpellDamage",
+    "MagicPenetration"
+   ]
+  },
+  "4646": {
+   "desc": "90 de Poder de Habilidade 15 de Penetração Mágica 6% de Velocidade de Movimento Invasor da Tempestade Causar dano equivalente a 25% da Vida máxima de um Campeão dentro de 2.5s aplica Dilúvio a ele. Dilúvio Depois de 2s, causa Dano Mágico . Se o alvo morrer antes que Dilúvio seja acionado, causa dano a inimigos próximos.",
+   "gold": 2800,
+   "id": 4646,
+   "name": "Ápice da Tempestade",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 90,
+    "PercentMovementSpeedMod": 0.06
+   },
+   "tags": [
+    "SpellDamage",
+    "GoldPer",
+    "NonbootsMovement",
+    "MagicPenetration"
+   ]
+  },
+  "6333": {
+   "desc": "60 de Dano de Ataque 50 de Armadura 15 de Aceleração de Habilidade Dor Ignorada Uma porcentagem do dano sofrido é causada a você ao longo de 3s. Desafiar Ao eliminar um Campeão inimigo a quem você tenha causado dano nos últimos 3s, purifica o restante do dano de Dor Ignorada e restaura Vida ao longo de 2s.",
+   "gold": 3300,
+   "id": 6333,
+   "name": "Dança da Morte",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 50,
+    "FlatPhysicalDamageMod": 60
+   },
+   "tags": [
+    "Armor",
+    "Damage",
+    "AbilityHaste"
+   ]
+  },
+  "6609": {
+   "desc": "45 de Dano de Ataque 450 de Vida 15 de Aceleração de Habilidade Cisalhar Causar Dano Físico aplica 40% de Ferimentos a Campeões inimigos por 3s.",
+   "gold": 3000,
+   "id": 6609,
+   "name": "Serrespada Quimiopunk",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 45
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "6610": {
+   "desc": "40 de Dano de Ataque 400 de Vida 10 de Aceleração de Habilidade Golpe de Lumescudo Seu primeiro Ataque contra um Campeão causa Acerto Crítico e restaura Vida .",
+   "gold": 3100,
+   "id": 6610,
+   "name": "Céu Dividido",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatPhysicalDamageMod": 40
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "6616": {
+   "desc": "35 de Poder de Habilidade 10% de Cura e Resistência do Escudo 125% de Regeneração de Mana base 10 de Aceleração de Habilidade Corredeira Conceder cura ou Escudo a um aliado concede a vocês dois 40 de Poder de Habilidade e 15 de Aceleração de Habilidade por 6s.",
+   "gold": 2250,
+   "id": 6616,
+   "name": "Cajado Aquafluxo",
+   "plaintext": "Suas curas e Escudos reduzem Controles de Grupo e concedem Velocidade de Movimento.",
+   "stats": {
+    "FlatMagicDamageMod": 35
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "6617": {
+   "desc": "25 de Poder de Habilidade 200 de Vida 20 de Aceleração de Habilidade 125% de Regeneração de Mana base Graça Estrelada Curar um aliado ou conceder Escudo a ele ativa um efeito em cadeia em outro aliado (menos em si), curando-o em 30% ou concedendo a ele um Escudo de 35% do valor original.",
+   "gold": 2200,
+   "id": 6617,
+   "name": "Regenerador de Pedra Lunar",
+   "plaintext": "Suas curas e Escudos recarregam mais rapidamente e são mais eficazes em aliados com Vida baixa.",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "FlatMagicDamageMod": 25
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "6620": {
+   "desc": "35 de Poder de Habilidade 200 de Vida 20 de Aceleração de Habilidade 125% de Regeneração de Mana base Sifão da Alma Recebe 30% do dano pré-mitigação causado a Campeões como Cargas de Alma. Conceder curas ou Escudos a um aliado consome todas as Cargas de Alma para restaurar Vida .",
+   "gold": 2200,
+   "id": 6620,
+   "name": "Ecos de Helia",
+   "plaintext": "Causar dano a inimigos com Vida baixa ativa uma explosão amaldiçoada que causa dano e Lentidão a inimigos próximos.",
+   "stats": {
+    "FlatHPPoolMod": 200,
+    "FlatMagicDamageMod": 35
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "6621": {
+   "desc": "45 de Poder de Habilidade 16% de Cura e Resistência do Escudo 100% de Regeneração de Mana base Primeira Luz Recebe 2% de cura e Resistência do Escudo e 15 de Poder de Habilidade a cada 100% de Regeneração de Mana base.",
+   "gold": 2500,
+   "id": 6621,
+   "name": "Auronúcleo",
+   "plaintext": "",
+   "stats": {
+    "FlatMagicDamageMod": 45
+   },
+   "tags": [
+    "SpellDamage",
+    "ManaRegen"
+   ]
+  },
+  "6631": {
+   "desc": "40 de Dano de Ataque 25% de Velocidade de Ataque 450 de Vida Fenda Ataques causam Dano Físico a inimigos próximos. Onda de Choque Estonteante Causa Dano Físico e 35% de Lentidão a inimigos próximos. Recebe 35% de Velocidade de Movimento que decai ao longo do tempo a cada Campeão atingido por 3s.",
+   "gold": 3300,
+   "id": 6631,
+   "name": "Quebrapassos",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 40,
+    "PercentAttackSpeedMod": 0.25
+   },
+   "tags": [
+    "Health",
+    "Damage",
+    "AttackSpeed",
+    "Slow"
+   ]
+  },
+  "6653": {
+   "desc": "60 de Poder de Habilidade 300 de Vida Tormento Habilidades de dano queimam inimigos em 2% da Vida máxima como Dano Mágico por segundo durante 3s. Sofrimento Para cada segundo em combate com Campeões inimigos, causa 2% de dano adicional, até um máximo de 6%.",
+   "gold": 3000,
+   "id": 6653,
+   "name": "Tormento de Liandry",
+   "plaintext": "Carregue em combate para causar muito dano ao longo do tempo, especialmente a inimigos resistentes.",
+   "stats": {
+    "FlatHPPoolMod": 300,
+    "FlatMagicDamageMod": 60
+   },
+   "tags": [
+    "Health",
+    "SpellDamage"
+   ]
+  },
+  "6655": {
+   "desc": "100 de Poder de Habilidade 600 de Mana 10 de Aceleração de Habilidade Eco Habilidades de dano lançam 6 Ecos que causam Dano Mágico adicional ao alvo e a inimigos próximos. Ecos restantes atingem o alvo primeiro, causando 20% de dano.",
+   "gold": 2750,
+   "id": 6655,
+   "name": "Eco de Luden",
+   "plaintext": "Grande quantidade de dano explosivo. Bom item contra alvos frágeis.",
+   "stats": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 100
+   },
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "6657": {
+   "desc": "45 de Poder de Habilidade 350 de Vida 500 de Mana Atemporal Este item ganha 10 de Vida , 30 de Mana e 3 de Poder de Habilidade a cada 60s até 10 vezes. Com o máximo de acúmulos, recebe um nível. Eternidade Sofrer dano de Campeões restaura 10% do dano como Mana . Conjurar uma Habilidade cura o equivalente a 25% do Mana gasto.",
+   "gold": 2600,
+   "id": 6657,
+   "name": "Bastão das Eras",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 350,
+    "FlatMPPoolMod": 500,
+    "FlatMagicDamageMod": 45
+   },
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "SpellDamage",
+    "Mana",
+    "ManaRegen"
+   ]
+  },
+  "6660": {
+   "desc": "150 de Vida 5 de Aceleração de Habilidade Imolar Depois de causar ou sofrer qualquer dano, você causa Dano Mágico a inimigos próximos por 3s.",
+   "gold": 900,
+   "id": 6660,
+   "name": "Brasa de Bami",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 150
+   },
+   "tags": [
+    "Health",
+    "AbilityHaste"
+   ]
+  },
+  "6662": {
+   "desc": "300 de Vida 50 de Armadura 20 de Aceleração de Habilidade Lâmina Arcana Depois de usar uma Habilidade, seu próximo Ataque causará Dano Físico adicional ao contato e criará um campo congelado por 2s, causando Lentidão .",
+   "gold": 2900,
+   "id": 6662,
+   "name": "Manopla dos Glacinatas",
+   "plaintext": "Grande quantidade de Resistência Mágica. Causa Lentidão passivamente a inimigos próximos. Quando Habilidades são conjuradas perto de você, libera uma onda de energia que causa dano e Lentidão.",
+   "stats": {
+    "FlatArmorMod": 50,
+    "FlatHPPoolMod": 300
+   },
+   "tags": [
+    "Health",
+    "Armor",
+    "CooldownReduction",
+    "Slow",
+    "OnHit",
+    "AbilityHaste"
+   ]
+  },
+  "6664": {
+   "desc": "400 de Vida 40 de Resistência Mágica 10 de Aceleração de Habilidade 100% de Regeneração de Vida base Imolar Depois de causar ou sofrer qualquer dano, você causa Dano Mágico por segundo a inimigos próximos por 3s. Desolar Abater um inimigo causa Dano Mágico ao redor dele",
+   "gold": 2800,
+   "id": 6664,
+   "name": "Resplendor Vazio",
+   "plaintext": "Imobilizar inimigos invoca um escudo. Ativar faz você correr mais rápido em direção a oponentes.",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatSpellBlockMod": 40
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "HealthRegen",
+    "Aura",
+    "MagicResist",
+    "AbilityHaste"
+   ]
+  },
+  "6665": {
+   "desc": "350 de Vida 45 de Armadura 45 de Resistência Mágica Resiliência do Vazio Depois de 5s de combate contra Campeões, aumenta sua Armadura e Resistência Mágica adicionais em 30% até o fim do combate.",
+   "gold": 3200,
+   "id": 6665,
+   "name": "Jak'Sho, o Inconstante",
+   "plaintext": "",
+   "stats": {
+    "FlatArmorMod": 45,
+    "FlatHPPoolMod": 350,
+    "FlatSpellBlockMod": 45
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "MagicResist"
+   ]
+  },
+  "6670": {
+   "desc": "15 de Dano de Ataque 20% de Chance de Acerto Crítico",
+   "gold": 1300,
+   "id": 6670,
+   "name": "Aljava Vespertina",
+   "plaintext": "",
+   "stats": {
+    "FlatCritChanceMod": 0.2,
+    "FlatPhysicalDamageMod": 15
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike"
+   ]
+  },
+  "6672": {
+   "desc": "45 de Dano de Ataque 40% de Velocidade de Ataque 4% de Velocidade de Movimento Derrubar Cada terceiro Ataque causa Dano Físico adicional ao contato , aumentado com base na Vida perdida do alvo.",
+   "gold": 3000,
+   "id": 6672,
+   "name": "Mata-Cráquens",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 45,
+    "PercentAttackSpeedMod": 0.4,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "OnHit",
+    "NonbootsMovement"
+   ]
+  },
+  "6673": {
+   "desc": "55 de Dano de Ataque 25% de Chance de Acerto Crítico Salva-Vidas Ao sofrer dano suficiente para reduzir sua Vida a menos de 30%, recebe um Escudo por 3s.",
+   "gold": 3000,
+   "id": 6673,
+   "name": "Arco-escudo Imortal",
+   "plaintext": "",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike"
+   ]
+  },
+  "6675": {
+   "desc": "40% de Velocidade de Ataque 25% de Chance de Acerto Crítico 4% de Velocidade de Movimento Transcendência Ataques reduzem os Tempos de Recarga das Habilidades básicas em 15% do Tempo de Recarga restante.",
+   "gold": 2650,
+   "id": 6675,
+   "name": "Adaga Oscilante Navori",
+   "plaintext": "",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.4,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ]
+  },
+  "6676": {
+   "desc": "50 de Dano de Ataque 10 de Letalidade 25% de Chance de Acerto Crítico Morte Seu dano executa Campeões com menos de 5% de Vida. Abrupta Abates de Campeões concedem 25 de ouro adicional .",
+   "gold": 3000,
+   "id": 6676,
+   "name": "A Coletora",
+   "plaintext": "",
+   "stats": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 50
+   },
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ArmorPenetration"
+   ]
+  },
+  "6690": {
+   "desc": "15 de Dano de Ataque 4% de Velocidade de Movimento",
+   "gold": 775,
+   "id": 6690,
+   "name": "Retriz",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 15,
+    "PercentMovementSpeedMod": 0.04
+   },
+   "tags": [
+    "Damage",
+    "NonbootsMovement"
+   ]
+  },
+  "6692": {
+   "desc": "60 de Dano de Ataque 15 de Aceleração de Habilidade Lua Sempre Crescente Atingir um Campeão com 2 Ataques ou Habilidades separados dentro de 2s concede ao usuário um Escudo por 2s.",
+   "gold": 2900,
+   "id": 6692,
+   "name": "Eclipse",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 60
+   },
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "6693": {
+   "desc": "55 de Dano de Ataque 22 de Letalidade 15 de Aceleração de Habilidade Predador Sorrateiro: depois de entrar em um arbusto, seu próximo Ataque ou Habilidade de dano em Campeões inimigos causa 10% da Vida atual deles como Dano Físico ao longo de 4s, revelando-os e reduzindo o raio de visão deles durante esse período. ((0s)5).",
+   "gold": 2850,
+   "id": 6693,
+   "name": "Garra do Espreitador",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "6694": {
+   "desc": "45 de Dano de Ataque 35% de Penetração de Armadura 15 de Aceleração de Habilidade Frio Agonizante Habilidades de dano causam 30% de Lentidão a inimigos com menos de 50% de Vida por 1s.",
+   "gold": 3000,
+   "id": 6694,
+   "name": "Rancor de Serylda",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 45
+   },
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "6695": {
+   "desc": "55 de Dano de Ataque 15 de Letalidade Ceifador de Escudos Causar dano a um Campeão inimigo reduz em 0% Escudos que ele receba por 3s. Se ele ainda não tiver sido afetado por Ceifador de Escudos , reduz os Escudos recebidos em 0%.",
+   "gold": 2500,
+   "id": 6695,
+   "name": "Presa da Serpente",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "ArmorPenetration"
+   ]
+  },
+  "6696": {
+   "desc": "55 de Dano de Ataque 18 de Letalidade 20 de Aceleração de Habilidade Fluxo Quando um Campeão a quem você tenha causado dano nos últimos 3s for abatido, restaura parte do Tempo de Recarga total da ultimate do usuário.",
+   "gold": 2750,
+   "id": 6696,
+   "name": "Arco do Axioma",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "6697": {
+   "desc": "55 de Dano de Ataque 18 de Letalidade 10 de Aceleração de Habilidade Eminência Quando um Campeão a quem você tenha causado dano nos últimos 3s for abatido, recebe 0 de Dano de Ataque mais 0 por Campeão abatido por 90s.",
+   "gold": 2800,
+   "id": 6697,
+   "name": "Húbris",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "Active",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "6698": {
+   "desc": "55 de Dano de Ataque 18 de Letalidade 10 de Aceleração de Habilidade Fenda Ataques causam Dano Físico a inimigos próximos. Fenda Herege Causa Dano Físico ao seu redor.",
+   "gold": 2850,
+   "id": 6698,
+   "name": "Hidra Profana",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "Active",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "6699": {
+   "desc": "55 de Dano de Ataque 10 de Letalidade 10 de Aceleração de Habilidade Galvanizar Causar dano a Campeões inimigos com uma habilidade ativa Energizado se o efeito estiver pronto. Firmamento Seu Ataque Energizado causa % da Vida atual do alvo como Dano Físico adicional e concede a você Letalidade adicional por 4s.",
+   "gold": 3000,
+   "id": 6699,
+   "name": "Cicloespada Voltaica",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "Active",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ]
+  },
+  "6701": {
+   "desc": "55 de Dano de Ataque 18 de Letalidade Preparação Depois de ficar fora de combate contra Campeões por 8s, recebe Letalidade .Essa Letalidade dura 3s após causar dano a Campeões. Extração Quando um Campeão a quem você tenha causado dano nos últimos 3s morrer, você recebe 200 de Velocidade de Movimento que decai ao longo do tempo por 1.5s.",
+   "gold": 2700,
+   "id": 6701,
+   "name": "Oportunidade",
+   "plaintext": "",
+   "stats": {
+    "FlatPhysicalDamageMod": 55
+   },
+   "tags": [
+    "Damage",
+    "Active",
+    "NonbootsMovement",
+    "ArmorPenetration"
+   ]
+  },
+  "7050": {
+   "desc": "",
+   "gold": 0,
+   "id": 7050,
+   "name": "Gangplank Placeholder",
+   "plaintext": "Nova interface para o Gangplank em breve!",
+   "stats": {},
+   "tags": []
+  },
+  "8001": {
+   "desc": "650 de Vida 20 de Aceleração de Habilidade Vendeta Você recebe acúmulos de Vendeta ao longo do tempo. Cada acúmulo de Vendeta concede a você 1% de redução de dano que venha do seu Nêmesis. Vingança Com o máximo de acúmulos, seu Nêmesis tem Tenacidade reduzida enquanto estiver perto de você. ATIVOS (0s) Juramento Escolhe um Nêmesis .",
+   "gold": 2500,
+   "id": 8001,
+   "name": "Correntes de Anátema",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 650
+   },
+   "tags": [
+    "Health",
+    "Active",
+    "CooldownReduction",
+    "AbilityHaste"
+   ]
+  },
+  "8010": {
+   "desc": "65 de Poder de Habilidade 400 de Vida 15 de Aceleração de Habilidade Decadência Vil Causar Dano Mágico com habilidades ou passivas a Campeões reduz a Resistência Mágica deles em 7.5% por 6s (acumula 4x).",
+   "gold": 2900,
+   "id": 8010,
+   "name": "Maldição Sanguinária",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 400,
+    "FlatMagicDamageMod": 65
+   },
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "MagicPenetration"
+   ]
+  },
+  "8020": {
+   "desc": "350 de Vida 45 de Resistência Mágica 15 de Aceleração de Habilidade Destroçar Campeões inimigos próximos sofrem 12% a mais de Dano Mágico .",
+   "gold": 2650,
+   "id": 8020,
+   "name": "Máscara Abissal",
+   "plaintext": "",
+   "stats": {
+    "FlatHPPoolMod": 350,
+    "FlatSpellBlockMod": 45
+   },
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "CooldownReduction",
+    "MagicResist",
+    "AbilityHaste"
+   ]
+  }
+ },
+ "runes": {
+  "8005": {
+   "id": 8005,
+   "name": "Pressione o Ataque",
+   "shortDesc": "Atingir um Campeão inimigo 3 vezes consecutivas causa dano adicional e amplifica seu dano até sair de combate contra Campeões.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/PressTheAttack/PressTheAttack.png"
+  },
+  "8008": {
+   "id": 8008,
+   "name": "Ritmo Fatal",
+   "shortDesc": "Atacar um Campeão inimigo concede a você Velocidade de Ataque, até 6 acúmulos. Com o máximo de acúmulos, causa Dano Adaptativo adicional ao contato.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png"
+  },
+  "8009": {
+   "id": 8009,
+   "name": "Presença de Espírito",
+   "shortDesc": "Restaura uma pequena quantidade de Mana ou Energia ao causar dano a um Campeão inimigo. Eliminações restauram Mana ou Energia.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/PresenceOfMind/PresenceOfMind.png"
+  },
+  "8010": {
+   "id": 8010,
+   "name": "Conquistador",
+   "shortDesc": "Ganha acúmulos de Força Adaptativa ao atacar Campeões inimigos. Após alcançar 12 acúmulos, cura uma parte do dano causado a Campeões.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/Conqueror/Conqueror.png"
+  },
+  "8014": {
+   "id": 8014,
+   "name": "Golpe de Misericórdia",
+   "shortDesc": "Causa mais dano a Campeões inimigos com pouca Vida.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/CoupDeGrace/CoupDeGrace.png"
+  },
+  "8017": {
+   "id": 8017,
+   "name": "Dilacerar",
+   "shortDesc": "Causa mais dano a Campeões inimigos com muita Vida.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/CutDown/CutDown.png"
+  },
+  "8021": {
+   "id": 8021,
+   "name": "Agilidade nos Pés",
+   "shortDesc": "Atacar e se movimentar geram acúmulos de Energia. Com 100 acúmulos, seu próximo ataque cura você e concede um aumento de VdM .",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/FleetFootwork/FleetFootwork.png"
+  },
+  "8105": {
+   "id": 8105,
+   "name": "Caça Incansável",
+   "shortDesc": "Eliminações únicas concedem VdM permanente fora de combate.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/RelentlessHunter/RelentlessHunter.png"
+  },
+  "8106": {
+   "id": 8106,
+   "name": "Caça Suprema",
+   "shortDesc": "Eliminações únicas concedem Redução de Tempo de Recarga permanente para a ultimate.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/UltimateHunter/UltimateHunter.png"
+  },
+  "8112": {
+   "id": 8112,
+   "name": "Eletrocutar",
+   "shortDesc": "Acertar um Campeão com 3 ataques ou habilidades separadas em 3s causa Dano Adaptativo adicional.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/Electrocute/Electrocute.png"
+  },
+  "8126": {
+   "id": 8126,
+   "name": "Golpe Desleal",
+   "shortDesc": "Causa Dano Verdadeiro adicional a Campeões inimigos com mobilidade ou ações debilitadas .",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/CheapShot/CheapShot.png"
+  },
+  "8128": {
+   "id": 8128,
+   "name": "Colheita Sombria",
+   "shortDesc": "Causar dano a um Campeão que está com pouca Vida inflige Dano Adaptativo e colhe a alma de sua vítima.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/DarkHarvest/DarkHarvest.png"
+  },
+  "8135": {
+   "id": 8135,
+   "name": "Caçador de Tesouros",
+   "shortDesc": "Eliminações únicas concedem ouro adicional na primeira vez que são coletadas.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/TreasureHunter/TreasureHunter.png"
+  },
+  "8137": {
+   "id": 8137,
+   "name": "Sexto Sentido",
+   "shortDesc": "Com um longo Tempo de Recarga, detecta automaticamente uma sentinela oculta próxima, rastreando-a para a equipe. Nível 11: também revela a sentinela por 10s.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/SixthSense/SixthSense.png"
+  },
+  "8139": {
+   "id": 8139,
+   "name": "Gosto de Sangue",
+   "shortDesc": "Cura ao causar dano a um Campeão inimigo.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/TasteOfBlood/GreenTerror_TasteOfBlood.png"
+  },
+  "8140": {
+   "id": 8140,
+   "name": "Lembranças Aterrorizantes",
+   "shortDesc": "Colete 1 Lembranças ao eliminar Campeões, até um máximo de 18. Recebe 6 de Aceleração de Amuleto para cada Lembrança coletada.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/GrislyMementos/GrislyMementos.png"
+  },
+  "8141": {
+   "id": 8141,
+   "name": "Sentinela Profunda",
+   "shortDesc": "Suas sentinelas na selva inimiga são Profundas , recebendo Vida e Duração. Nível 9: As sentinelas no rio também são Profundas .",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/DeepWard/DeepWard.png"
+  },
+  "8143": {
+   "id": 8143,
+   "name": "Impacto Repentino",
+   "shortDesc": "Depois de usar um avanço, salto, teleporte ou ao sair da furtividade, seus ataques básicos e habilidades de dano causam Dano Verdadeiro adicional a Campeões inimigos.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/SuddenImpact/SuddenImpact.png"
+  },
+  "8210": {
+   "id": 8210,
+   "name": "Transcendência",
+   "shortDesc": "Recebe efeitos adicionais ao atingir os seguintes níveis: Nível 5: +5 de Aceleração de Habilidade Nível 8: +5 de Aceleração de Habilidade Nível 11: ao eliminar um Campeão inimigo, reduz o Tempo de Recarga restante das ha",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/Transcendence/Transcendence.png"
+  },
+  "8214": {
+   "id": 8214,
+   "name": "Invocar Aery",
+   "shortDesc": "Seus ataques e habilidades enviam Aery até um alvo, causando dano a inimigos ou protegendo aliados com um escudo.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/SummonAery/SummonAery.png"
+  },
+  "8224": {
+   "id": 8224,
+   "name": "Arcanista do Axioma",
+   "shortDesc": "Sua ultimate causa mais dano e recebe mais cura e Escudo. Eliminar um Campeão inimigo reduz o Tempo de Recarga atual da sua ultimate.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/NullifyingOrb/Axiom_Arcanist.png"
+  },
+  "8226": {
+   "id": 8226,
+   "name": "Faixa de Fluxo de Mana",
+   "shortDesc": "Atingir um Campeão inimigo com uma habilidade aumenta permanentemente seu Mana máximo em 25, até o total de 250 de Mana. Após atingir 250 de Mana adicional, 1% da seu Mana perdido é restaurado a cada 5s",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/ManaflowBand/ManaflowBand.png"
+  },
+  "8229": {
+   "id": 8229,
+   "name": "Cometa Arcano",
+   "shortDesc": "Ao causar dano a um Campeão com uma habilidade, um cometa é lançado onde ele estiver.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/ArcaneComet/ArcaneComet.png"
+  },
+  "8230": {
+   "id": 8230,
+   "name": "Avanço da Tempestade",
+   "shortDesc": "Causar dano equivalente a 25% da Vida máxima de um Campeão concede um impulso de VdM e Resistência a Lentidão.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/PhaseRush/StormraidersSurgeRuneIcon2.png"
+  },
+  "8232": {
+   "id": 8232,
+   "name": "Caminhar Sobre as Águas",
+   "shortDesc": "Concede VdM e PdH ou DdA Adaptativos no rio.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/Waterwalking/Waterwalking.png"
+  },
+  "8233": {
+   "id": 8233,
+   "name": "Foco Absoluto",
+   "shortDesc": "Acima de 70% de Vida, recebe Dano Adaptativo adicional.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/AbsoluteFocus/AbsoluteFocus.png"
+  },
+  "8234": {
+   "id": 8234,
+   "name": "Celeridade",
+   "shortDesc": "Todos os efeitos de Velocidade de Movimento adicional são 7% mais eficazes em você, além de conceder 1% de Velocidade de Movimento .",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/Celerity/CelerityTemp.png"
+  },
+  "8236": {
+   "id": 8236,
+   "name": "Tempestade Crescente",
+   "shortDesc": "Recebe quantidades crescentes de DdA ou PdH Adaptativo ao longo da partida.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/GatheringStorm/GatheringStorm.png"
+  },
+  "8237": {
+   "id": 8237,
+   "name": "Chamuscar",
+   "shortDesc": "Sua primeira habilidade de dano a atingir o alvo a cada 10s incinerará Campeões.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/Scorch/Scorch.png"
+  },
+  "8242": {
+   "id": 8242,
+   "name": "Inabalável",
+   "shortDesc": "Recebe Armadura e Resistência Mágica ao sofrer Controle de Grupo.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Sorcery/Unflinching/Unflinching.png"
+  },
+  "8275": {
+   "id": 8275,
+   "name": "Manto de Nimbus",
+   "shortDesc": "Após conjurar um Feitiço de Invocador, concede um breve aumento de Velocidade de Movimento que permite atravessar unidades.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/NimbusCloak/6361.png"
+  },
+  "8299": {
+   "id": 8299,
+   "name": "Até a Morte",
+   "shortDesc": "Cause mais dano a Campeões enquanto estiver com pouca Vida.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Sorcery/LastStand/LastStand.png"
+  },
+  "8304": {
+   "id": 8304,
+   "name": "Calçados Mágicos",
+   "shortDesc": "Concede botas gratuitamente aos 12 mins, mas não é possível comprar botas antes disso. Cada eliminação bem-sucedida faz suas botas virem 45s mais cedo.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/MagicalFootwear/MagicalFootwear.png"
+  },
+  "8306": {
+   "id": 8306,
+   "name": "Flashtração Hextec",
+   "shortDesc": "Enquanto o Flash estiver em Tempo de Recarga, ele é substituído pelo Flash Hextec . Flash Hextec : canalize e depois se teletransporte para um novo local.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/HextechFlashtraption/HextechFlashtraption.png"
+  },
+  "8313": {
+   "id": 8313,
+   "name": "Tônico Triplo",
+   "shortDesc": "Ao alcançar o nível 3, recebe um Elixir da Avareza. Ao alcançar o nível 6, recebe um Elixir da Força. Ao alcançar o nível 9, recebe um Elixir da Habilidade.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/PerfectTiming/AlchemistCabinet.png"
+  },
+  "8316": {
+   "id": 8316,
+   "name": "Quebra-galho",
+   "shortDesc": "A cada atributo diferente recebido de itens, recebe um acúmulo de Quebra-galho. Cada acúmulo concede a você 1 de Aceleração de Habilidade . Recebe Força Adaptativa adicional com 5 e 10 acúmulos.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/JackOfAllTrades/JackofAllTrades2.png"
+  },
+  "8321": {
+   "id": 8321,
+   "name": "Reembolso",
+   "shortDesc": "Recebe parte do ouro de volta ao comprar itens Lendários.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/CashBack/CashBack2.png"
+  },
+  "8345": {
+   "id": 8345,
+   "name": "Entrega de Biscoitos",
+   "shortDesc": "Ganha um Biscoito grátis a cada 2min, até o minuto 6. Consumir ou vender Biscoitos aumenta permanentemente sua Vida máxima e restaura Vida.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/BiscuitDelivery/BiscuitDelivery.png"
+  },
+  "8347": {
+   "id": 8347,
+   "name": "Perspicácia Cósmica",
+   "shortDesc": "+ 18 de Aceleração de Feitiço de Invocador + 10 de Aceleração de Item",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/CosmicInsight/CosmicInsight.png"
+  },
+  "8351": {
+   "id": 8351,
+   "name": "Aprimoramento Glacial",
+   "shortDesc": "Imobilizar um Campeão inimigo invocará 3 raios glaciais que causam Lentidão a inimigos próximos e reduzem o dano deles contra seus aliados.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/GlacialAugment/GlacialAugment.png"
+  },
+  "8352": {
+   "id": 8352,
+   "name": "Tônico de Distorção no Tempo",
+   "shortDesc": "Poções concedem um pouco de restauração imediatamente.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/TimeWarpTonic/TimeWarpTonic.png"
+  },
+  "8360": {
+   "id": 8360,
+   "name": "Livro de Feitiços Deslacrado",
+   "shortDesc": "Troque Feitiços de Invocador enquanto estiver fora de combate. Trocar para Feitiços de Invocador únicos aumentará a frequência com que você poderá fazer trocas futuras.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/UnsealedSpellbook/UnsealedSpellbook.png"
+  },
+  "8369": {
+   "id": 8369,
+   "name": "Primeiro Ataque",
+   "shortDesc": "Ao iniciar um combate contra um Campeão, você causa 7% de dano adicional por 3s e recebe ouro com base no dano causado.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Inspiration/FirstStrike/FirstStrike.png"
+  },
+  "8401": {
+   "id": 8401,
+   "name": "Golpe de Escudo",
+   "shortDesc": "Sempre que receber um escudo, seu próximo ataque básico contra um Campeão causará Dano Adaptativo adicional.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/MirrorShell/MirrorShell.png"
+  },
+  "8410": {
+   "id": 8410,
+   "name": "Velocidade de Aproximação",
+   "shortDesc": "VdM adicional em direção a Campeões inimigos próximos com movimento debilitado , aumentada em Campeões inimigos cujo movimento você debilitou.",
+   "treeId": 8300,
+   "icon": "perk-images/Styles/Resolve/ApproachVelocity/ApproachVelocity.png"
+  },
+  "8429": {
+   "id": 8429,
+   "name": "Condicionamento",
+   "shortDesc": "Depois de 12min, recebe +8 de Armadura, +8 de Resistência Mágica e aumenta sua Armadura e Resistência Mágica em 3%.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/Conditioning/Conditioning.png"
+  },
+  "8437": {
+   "id": 8437,
+   "name": "Aperto dos Mortos-Vivos",
+   "shortDesc": "A cada 4s, seu próximo ataque contra um Campeão causa Dano Mágico adicional, cura você e aumenta permanentemente sua Vida.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/GraspOfTheUndying/GraspOfTheUndying.png"
+  },
+  "8439": {
+   "id": 8439,
+   "name": "Pós-choque",
+   "shortDesc": "Após imobilizar um Campeão inimigo, ganha defesas e depois causa um ataque de Dano Mágico explosivo ao seu redor.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/VeteranAftershock/VeteranAftershock.png"
+  },
+  "8444": {
+   "id": 8444,
+   "name": "Ventos Revigorantes",
+   "shortDesc": "Após receber dano de um Campeão inimigo, um pouco da Vida perdida é restaurada ao longo do tempo.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/SecondWind/SecondWind.png"
+  },
+  "8446": {
+   "id": 8446,
+   "name": "Demolir",
+   "shortDesc": "Seu terceiro ataque contra torres causa dano adicional.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/Demolish/Demolish.png"
+  },
+  "8451": {
+   "id": 8451,
+   "name": "Crescimento Excessivo",
+   "shortDesc": "Recebe Vida máxima permanente quando tropas inimigas ou monstros são abatidos perto de você.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/Overgrowth/Overgrowth.png"
+  },
+  "8453": {
+   "id": 8453,
+   "name": "Revitalizar",
+   "shortDesc": "Recebe 5% de Cura e Resistência do Escudo. Curas e Escudos conjurados ou recebidos são 10% mais fortes em alvos com menos de 40% de Vida.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/Revitalize/Revitalize.png"
+  },
+  "8463": {
+   "id": 8463,
+   "name": "Fonte da Vida",
+   "shortDesc": "Debilitar o movimento de um Campeão inimigo cura Campeões aliados próximos.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/FontOfLife/FontOfLife.png"
+  },
+  "8465": {
+   "id": 8465,
+   "name": "Guardião",
+   "shortDesc": "Protege aliados nos quais você conjurou habilidades e aliados muito próximos a você. Se você ou um Campeão aliado protegido sofrer dano com base no nível, ambos recebem um escudo.",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/Guardian/Guardian.png"
+  },
+  "8473": {
+   "id": 8473,
+   "name": "Osso Revestido",
+   "shortDesc": "Após sofrer dano de um Campeão inimigo, os próximos 3 Ataques ou Habilidades que você sofrer desse inimigo causarão 30 - 60 (com base no nível) a menos de dano. Duração: 1.5s Tempo de Recarga: 55s",
+   "treeId": 8400,
+   "icon": "perk-images/Styles/Resolve/BonePlating/BonePlating.png"
+  },
+  "8992": {
+   "id": 8992,
+   "name": "Toque Ígneo",
+   "shortDesc": "Causar dano a um Campeão com uma habilidade o queima ao longo do tempo.",
+   "treeId": 8200,
+   "icon": "perk-images/Styles/Sorcery/DeathfireTouch/DEATHFIRE_TOUCH_KEYSTONE.png"
+  },
+  "9101": {
+   "id": 9101,
+   "name": "Absorção Vital",
+   "shortDesc": "Abater um alvo cura você.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/AbsorbLife/AbsorbLife.png"
+  },
+  "9103": {
+   "id": 9103,
+   "name": "Lenda: Linhagem",
+   "shortDesc": "Eliminações de inimigos concedem Roubo de Vida permanente até um limite. Quando o limite é atingido, aumentam sua Vida máxima. Fraco no começo mas fica mais forte do que as outras runas Lenda no fim de jogo.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/LegendBloodline/LegendBloodline.png"
+  },
+  "9104": {
+   "id": 9104,
+   "name": "Lenda: Espontaneidade",
+   "shortDesc": "Eliminações de inimigos concedem Velocidade de Ataque permanente.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/LegendAlacrity/LegendAlacrity.png"
+  },
+  "9105": {
+   "id": 9105,
+   "name": "Lenda: Aceleração",
+   "shortDesc": "Eliminar inimigos concede Aceleração permanente de habilidades básicas.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/LegendHaste/LegendHaste.png"
+  },
+  "9111": {
+   "id": 9111,
+   "name": "Triunfo",
+   "shortDesc": "Eliminações restauram 5% da sua Vida perdida e concedem 20 de ouro adicional.",
+   "treeId": 8000,
+   "icon": "perk-images/Styles/Precision/Triumph.png"
+  },
+  "9923": {
+   "id": 9923,
+   "name": "Chuva de Lâminas",
+   "shortDesc": "Recebe uma grande quantidade de Velocidade de Ataque e Dano Verdadeiro adicional pelos primeiros 3 ataques contra Campeões inimigos.",
+   "treeId": 8100,
+   "icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png"
+  }
+ },
+ "trees": {
+  "8000": {
+   "id": 8000,
+   "name": "Precisão",
+   "icon": "perk-images/Styles/7201_Precision.png"
+  },
+  "8100": {
+   "id": 8100,
+   "name": "Dominação",
+   "icon": "perk-images/Styles/7200_Domination.png"
+  },
+  "8200": {
+   "id": 8200,
+   "name": "Feitiçaria",
+   "icon": "perk-images/Styles/7202_Sorcery.png"
+  },
+  "8300": {
+   "id": 8300,
+   "name": "Inspiração",
+   "icon": "perk-images/Styles/7203_Whimsy.png"
+  },
+  "8400": {
+   "id": 8400,
+   "name": "Determinação",
+   "icon": "perk-images/Styles/7204_Resolve.png"
+  }
+ },
+ "spells": {
+  "1": {
+   "desc": "Remove todos os desarmes (menos supressão e arremessos ao ar) e efeitos negativos de Feitiços de Invocador que afetam seu Campeão, além de conceder Tenacidade.",
+   "id": 1,
+   "name": "Purificar",
+   "icon": "SummonerBoost.png"
+  },
+  "11": {
+   "desc": "Causa Dano Verdadeiro a um monstro ou uma tropa.",
+   "id": 11,
+   "name": "Golpear",
+   "icon": "SummonerSmite.png"
+  },
+  "12": {
+   "desc": "Depois de uma breve canalização, torna-se inalvejável e desloca-se até uma unidade aliada. Aprimora para Teleporte Irrestrito, o que aumenta bastante a velocidade de deslocamento.",
+   "id": 12,
+   "name": "Teleporte",
+   "icon": "SummonerTeleport.png"
+  },
+  "14": {
+   "desc": "Causa Dano Verdadeiro a um Campeão inimigo ao longo do tempo e reduz efeitos de cura nele pela duração do efeito.",
+   "id": 14,
+   "name": "Incendiar",
+   "icon": "SummonerDot.png"
+  },
+  "21": {
+   "desc": "Recebe um breve Escudo.",
+   "id": 21,
+   "name": "Barreira",
+   "icon": "SummonerBarrier.png"
+  },
+  "3": {
+   "desc": "Causa Lentidão a um Campeão inimigo e reduz o dano causado por ele.",
+   "id": 3,
+   "name": "Exaustão",
+   "icon": "SummonerExhaust.png"
+  },
+  "4": {
+   "desc": "Teleporta você por uma curta distância em direção ao seu cursor.",
+   "id": 4,
+   "name": "Flash",
+   "icon": "SummonerFlash.png"
+  },
+  "6": {
+   "desc": "Recebe Velocidade de Movimento e ignora colisões com unidades pela duração do efeito.",
+   "id": 6,
+   "name": "Fantasma",
+   "icon": "SummonerHaste.png"
+  },
+  "7": {
+   "desc": "Restaura Vida e concede Velocidade de Movimento a você e ao Campeão-alvo aliado.",
+   "id": 7,
+   "name": "Curar",
+   "icon": "SummonerHeal.png"
+  }
+ },
+ "statMods": {
+  "5001": "Vida (escalonável)",
+  "5005": "Velocidade de Ataque",
+  "5007": "Aceleração de Habilidade",
+  "5008": "Força Adaptativa",
+  "5010": "Velocidade de Movimento",
+  "5011": "Vida",
+  "5013": "Tenacidade e Resistência a Lentidão"
+ }
+}
