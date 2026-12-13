@@ -13,6 +13,14 @@ As listas exclusivas têm busca instantânea por campeão; sem build do campeão
 
 Toda build, de qualquer fonte, mostra **todos os itens + a página de runas** no detalhe (não escondidos atrás de expansão). Com itens + runa principal a build está **disponível** para uso; sem itens ou sem runa principal fica marcada **pendente/incompleta**. A ordem de compra é bônus: quando não detectada, a build indica "Ordem de compra não identificada" e continua disponível para uso. Nada é inventado: campo não confirmado fica marcado como provável/não confirmado.
 
+## Nomes das builds
+
+Cada build de cada campeão tem **nome diferente**: apelido único na biblioteca inteira (4.163 builds, 4.163 apelidos), curto, criativo e personalizado pela identidade do campeão combinada ao conceito, item central, keystone e rota daquela build — nada de repetir o mesmo conceito/nome em builds diferentes. Nomes originais de criador (@vinylol1/Mylon) são preservados quando únicos e diferenciados por aparição quando repetidos entre rotas. Build nova de qualquer varredura já nasce com apelido único.
+
+## Dados e algoritmo
+
+A fotografia documentada do banco de notas (dataset para a equação/feed de recomendação) vive na branch `dados/notas-algoritmo-2026-12-12`, pasta `dados-notas/`, aberta no PR #2 sem merge para documentar e tratar os dados.
+
 ## Atualização
 
 Varreduras diárias às 14h e às 23h30 (America/Sao_Paulo): patch novo, estatísticas, publicações novas do @vinylol1, vídeos novos do Mylon e a fila de builds pendentes de itens/runas. As varreduras oficiais rodam fora deste repositório — nenhum script aqui agenda coleta própria.
