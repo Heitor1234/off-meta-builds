@@ -19,7 +19,9 @@ import {
   effectiveness,
   rank,
   describe,
+  rescore,
 } from "./engine.js";
+import { weights, pilotWeights, resolveWeights } from "./weights.js";
 import { participants, concentration, peak } from "./evidence.js";
 const read = (p) => JSON.parse(readFileSync("data/" + p + ".json"));
 const index = read("index");
@@ -181,4 +183,70 @@ test("premia apenas pico que combina intensidade e diferença da META", () => {
   assert.equal(signal({ intensity: 0.95, metaDifference: 0 }), 0);
   assert.equal(signal({ intensity: 0.2, metaDifference: 1 }), 0.2);
   assert.equal(signal({ intensity: 0.95, metaDifference: 1 }), 0.95);
+});
+
+test("pesos do piloto: soma 100%, delta = 5×(B−L) e padrão inalterado", () => {
+  const sum = (w) => Object.values(w).reduce((a, b) => a + b, 0);
+  assert(Math.abs(sum(weights) - 1) < 1e-12);
+  assert(Math.abs(sum(pilotWeights) - 1) < 1e-12);
+  assert(Math.abs(pilotWeights.B - weights.B - 0.05) < 1e-12);
+  assert(Math.abs(weights.L - pilotWeights.L - 0.05) < 1e-12);
+  // Linha sintética com todos os sinais conhecidos e sem concentração:
+  // o delta do piloto é exatamente 0,05 × (B − L).
+  const signals = { B: 0.9, R: 0.5, L: 0.2, P: 0.5, C: 0.5, E: 0.5 };
+  const row = {
+    id: "sintetica", champion: "Teste", family: "f1", eligible: true,
+    signals,
+    contributions: Object.fromEntries(
+      Object.entries(weights).map(([k, w]) => [k, w * signals[k]]),
+    ),
+    base: Object.entries(weights).reduce((a, [k, w]) => a + w * signals[k], 0),
+    knownWeight: 1, partial: false, sample: { penalty: 0 }, region: "BR",
+  };
+  const pilot = rescore(row, "pilot");
+  assert(Math.abs((pilot.base - row.base) - 0.05 * (signals.B - signals.L)) < 1e-12);
+  assert.equal(pilot.weightsName, "pilot");
+  // Sem mutação: linha original e pesos globais intactos.
+  assert.equal(row.base, Object.entries(weights).reduce((a, [k, w]) => a + w * signals[k], 0));
+  assert.equal(weights.B, 0.395);
+  resolveWeights("pilot").B = 0;
+  assert.equal(pilotWeights.B, 0.445);
+  // score() com a configuração piloto bate com rescore e o padrão não muda.
+  const build = combo.builds[3];
+  const described = describe(build, [meta], index);
+  const describedPilot = describe(build, [meta], index, { weights: "pilot" });
+  assert.equal(described.weightsName, "current");
+  assert.equal(describedPilot.weightsName, "pilot");
+  assert(Math.abs(describedPilot.base - rescore(described, "pilot").base) < 1e-12);
+});
+
+test("pesos do piloto: ranking válido e distinto, padrão idêntico ao atual", () => {
+  const mk = (id, champion, B, L) => {
+    const signals = { B, R: 0.5, L, P: null, C: 0.5, E: 0.5 };
+    const known = Object.entries(weights).filter(([k]) => signals[k] != null);
+    const knownWeight = known.reduce((a, [, w]) => a + w, 0);
+    const contributions = Object.fromEntries(
+      Object.entries(weights).map(([k, w]) => [k, signals[k] == null ? null : w * signals[k]]),
+    );
+    const renormalized = known.reduce((a, [k]) => a + contributions[k], 0) / knownWeight;
+    return {
+      id, champion, family: "f-" + id, eligible: true, signals, contributions,
+      knownWeight, partial: true,
+      base: 0.5 + (renormalized - 0.5) * Math.sqrt(knownWeight),
+      sample: { penalty: 0 }, region: "BR",
+    };
+  };
+  // "rota" só é exótica pela rota; "diferente" muda a forma de jogar.
+  const rows = [mk("rota", "A", 0.7, 1), mk("diferente", "B", 1, 0), mk("neutra", "C", 0.5, 0.5)];
+  const padrao = rank(rows, [], { objective: true, limit: 3 });
+  const explicito = rank(rows, [], { objective: true, limit: 3, weights: "current" });
+  const piloto = rank(rows, [], { objective: true, limit: 3, weights: "pilot" });
+  assert.deepEqual(explicito.map((r) => r.id), padrao.map((r) => r.id));
+  assert.deepEqual(explicito.map((r) => r.rankingScore), padrao.map((r) => r.rankingScore));
+  assert(piloto.every((r) => Number.isFinite(r.rankingScore) && r.weightsName === "pilot"));
+  assert.equal(padrao[0].id, "rota");
+  assert.notDeepEqual(piloto.map((r) => r.id), padrao.map((r) => r.id));
+  assert.equal(piloto[0].id, "diferente");
+  // Linhas de entrada não foram mutadas pelo ranking piloto.
+  assert(rows.every((r) => r.weightsName === undefined));
 });

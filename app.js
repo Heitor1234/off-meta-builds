@@ -1,4 +1,4 @@
-import { params, weights } from "./weights.js";
+import { params, weights, weightConfigs, WEIGHT_LABEL } from "./weights.js";
 import { describe, rank } from "./engine.js";
 import { experiment, MODEL_LABEL } from "./experiment.js";
 import {
@@ -1061,7 +1061,7 @@ function votesForRows(rows) {
     .filter(Boolean);
 }
 
-async function allOffmetaRows() {
+async function allOffmetaRows(weightsName = "current") {
   const rows = [];
   const buildsById = new Map();
   for (let i = 0; i < INDEX.champions.length; i += 6) {
@@ -1071,7 +1071,7 @@ async function allOffmetaRows() {
         const meta = combo.builds.filter((b) => b.category === "meta");
         for (const b of combo.builds) {
           buildsById.set(b.id, b);
-          if (b.category === "offmeta") rows.push(describe(b, meta, INDEX));
+          if (b.category === "offmeta") rows.push(describe(b, meta, INDEX, { weights: weightsName }));
         }
       }
       for (const b of page.creatorBuilds || []) buildsById.set(b.id, b);
@@ -1092,6 +1092,11 @@ async function discover(mode) {
   const model = ["voce", "descobrir"].includes(mode)
     ? sessionStorage.getItem("off-meta-model") || "current"
     : "current";
+  // Pesos do Gabinete: padrão atual; piloto é experimental opt-in (sessão).
+  const weightsName = objective
+    ? (sessionStorage.getItem("off-meta-weights") === "pilot" ? "pilot" : "current")
+    : "current";
+  const activeWeights = weightConfigs[weightsName];
   if (notes) {
     const byId = new Map();
     for (const v of votes) byId.set(v.build_id, { ...v });
@@ -1105,7 +1110,7 @@ async function discover(mode) {
       (b.fun_half_stars ?? -1) - (a.fun_half_stars ?? -1) ||
       String(b.client_ts || "").localeCompare(String(a.client_ts || "")));
   } else {
-    const all = await allOffmetaRows();
+    const all = await allOffmetaRows(weightsName);
     buildsById = all.buildsById;
     const rowVotes = votesForRows(all.rows);
     if (mode === "amei" && !votes.some((v) => v.stars >= 4)) results = [];
@@ -1137,7 +1142,7 @@ async function discover(mode) {
   };
   const intro = objective
     ? `<p>Ranking nosso das builds OFF-Meta mais fora da curva — score do Gabinete, não estatística do jogo. Comparamos itens centrais, mecânica e runa principal com a META do mesmo campeão na mesma rota. Builds de curadoria, @vinylol1 e Mylon entram com itens + runa principal; sem estatística, o score é parcial e rotulado, nunca inventado. Amostras pequenas ou concentradas perdem pontos.</p>
-       <p class="stats-line">Diferença da META ${pct(weights.B, 0)} · Raridade da build ${pct(weights.R, 0)} · Rota incomum para o campeão ${pct(weights.L, 0)} · Pico intenso e diferente da META (hipótese) ${pct(weights.P, 0)} · Raridade geral do campeão ${pct(weights.C, 0)} · Efetividade ${pct(weights.E, 0)}</p>`
+       <p class="stats-line">Diferença da META ${pct(activeWeights.B)} · Raridade da build ${pct(activeWeights.R)} · Rota incomum para o campeão ${pct(activeWeights.L)} · Pico intenso e diferente da META (hipótese) ${pct(activeWeights.P)} · Raridade geral do campeão ${pct(activeWeights.C)} · Efetividade ${pct(activeWeights.E)}</p>`
     : mode === "voce"
       ? `<p>${votes.length
           ? `Ranking pessoal a partir das suas <b>${votes.length}</b> avaliações (0 = totalmente META/nada interessante, 5 = muito off-meta e interessante). Builds já avaliadas ficam fora da lista de novidades (aparecem marcadas nas outras telas). ${votes.length < 10 ? "Ainda aprendendo o padrão: rankeie mais builds para o algoritmo ficar pessoal de verdade." : ""}`
@@ -1149,12 +1154,21 @@ async function discover(mode) {
            ${!local && ratingsMeta.authenticated ? '<button id="logout-ratings" type="button">Bloquear neste aparelho</button>' : ""}
            ${!local && !ratingsMeta.authenticated && !ratingsMeta.locked ? '<button id="unlock-ratings" type="button">Desbloquear com código</button>' : ""}</p>`
         : "";
+  const weightsSelector = objective
+    ? `<p class="model-selector"><label>Pesos do Gabinete <select id="weights-select" aria-label="Pesos do Gabinete">
+        ${Object.entries(WEIGHT_LABEL).map(([value, label]) => `<option value="${value}" ${value === weightsName ? "selected" : ""}>${esc(label)}</option>`).join("")}
+       </select></label>${weightsName !== "current" ? ' <span class="pending-mark">experimental — comparação opt-in, não é o padrão; na comparação offline os rankings foram quase idênticos (Spearman 0,994) e a validação temporal empatou</span>' : ""}</p>`
+    : "";
   const modelSelector = ["voce", "descobrir"].includes(mode)
     ? `<p class="model-selector"><label>Modelo <select id="model-select" aria-label="Modelo de recomendação">
         ${Object.entries(MODEL_LABEL).map(([value, label]) => `<option value="${value}" ${value === model ? "selected" : ""}>${esc(label)}</option>`).join("")}
        </select></label>${model !== "current" ? ' <span class="pending-mark">experimental — comparação opt-in, não é o padrão; incompletas vêm rotuladas</span>' : ""}</p>`
     : "";
-  app.innerHTML = `<a class="back" href="#/">← Campeões</a><h1>${titles[mode]}</h1>${intro}${modelSelector}<div id="results"></div><button id="more">Ver mais</button>`;
+  app.innerHTML = `<a class="back" href="#/">← Campeões</a><h1>${titles[mode]}</h1>${intro}${weightsSelector}${modelSelector}<div id="results"></div><button id="more">Ver mais</button>`;
+  document.getElementById("weights-select")?.addEventListener("change", (event) => {
+    sessionStorage.setItem("off-meta-weights", event.target.value);
+    route();
+  });
   document.getElementById("model-select")?.addEventListener("change", (event) => {
     sessionStorage.setItem("off-meta-model", event.target.value);
     route();

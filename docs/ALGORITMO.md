@@ -38,6 +38,19 @@ estatística). O pessoal aprende desvios do interesse (alvo/5), com
 aversão a famílias parecidas com interesse 0–1 e exploração diversa
 1 a cada 5. Vitória é tempero mínimo, nunca o objetivo.
 
+## Pesos do piloto (experimental, opt-in)
+
+Seletor no Gabinete (`#/ranking`, sessão apenas) e
+`recommend_builds.weights` no MCP local: `current` (padrão — diferença
+da META 39,5%, raridade da build 30%, raridade da rota 14,5%, pico 6%,
+raridade do campeão 5%, efetividade 5%) ou `pilot` (diferença da META
+44,5%, raridade da rota 9,5%, resto igual). Comparação offline no mesmo
+conjunto de 3.291 builds elegíveis: rankings quase idênticos (Spearman
+0,994), validação temporal igual nos dois e leitura neutra/levemente
+negativa contra as notas — por isso o piloto é só comparação opt-in e
+**não foi promovido** a padrão. Detalhes, método e quem subiu/caiu:
+[PESOS-PILOTO.md](PESOS-PILOTO.md).
+
 ## Modelos experimentais (opt-in, comparação)
 
 Seletor em Pra você/Me surpreenda (sessão apenas) e

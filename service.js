@@ -51,6 +51,9 @@ const query = {
   // Modelos experimentais opt-in; padrão = current (Gabinete/Pra você).
   // objective:true tem precedência e ignora o modelo.
   model: z.enum(["current", "mechanical", "feed", "feedNoPick"]).default("current"),
+  // Pesos do Gabinete: current = padrão; pilot = experimental opt-in
+  // (B 44,5% / L 9,5%; comparação em docs/PESOS-PILOTO.md, não promovido).
+  weights: z.enum(["current", "pilot"]).default("current"),
   seed: id.default("1"),
   limit: z.number().int().min(1).max(50).default(10),
   offset: z.number().int().nonnegative().default(0),
@@ -291,7 +294,12 @@ export function invoke(name, input) {
       return { results, model: q.model, experimental: true };
     }
     const results = rank(pool, ratings(), q);
-    return { results, model: "current", experimental: false };
+    return {
+      results,
+      model: "current",
+      weights: q.weights,
+      experimental: q.weights === "pilot",
+    };
   }
   throw Error("Ferramenta desconhecida");
 }

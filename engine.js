@@ -1,5 +1,5 @@
 import usage from "./route-rates.json" with { type: "json" };
-import { weights, params } from "./weights.js";
+import { weights, params, resolveWeights } from "./weights.js";
 import { keystoneIdOf, hasItems, isAvailable } from "./ratings-core.js";
 export { isAvailable };
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -137,15 +137,16 @@ export function score(b, meta, e = {}) {
     P: distinctivePeak(e.peak),
   };
   const shrink = e.share ? Math.min(1, params.share / e.share) : 1;
+  const w = resolveWeights(e.weights);
   // Sinais ausentes NÃO entram como neutro: os pesos conhecidos são
   // renormalizados e o score é rotulado parcial (knownWeight < 1).
-  const known = Object.entries(weights).filter(([k]) => signals[k] != null);
+  const known = Object.entries(w).filter(([k]) => signals[k] != null);
   const knownWeight = known.reduce((sum, [, w]) => sum + w, 0);
   const contributions = Object.fromEntries(
-    Object.entries(weights).map(([k, w]) => [
+    Object.entries(w).map(([k, weight]) => [
       k,
       // Concentração só reduz desvios positivos; nunca recompensa.
-      signals[k] == null ? null : w * (signals[k] > 0.5 ? 0.5 + shrink * (signals[k] - 0.5) : signals[k]),
+      signals[k] == null ? null : weight * (signals[k] > 0.5 ? 0.5 + shrink * (signals[k] - 0.5) : signals[k]),
     ]),
   );
   // Renormaliza os pesos conhecidos, mas encolhe o resultado em direção ao
@@ -162,6 +163,8 @@ export function score(b, meta, e = {}) {
   return {
     signals,
     contributions,
+    weightsName: typeof e.weights === "string" ? e.weights : "current",
+    shrink,
     base,
     knownWeight,
     partial: knownWeight < 0.999,
@@ -278,7 +281,42 @@ function tie(seed, id) {
   for (const ch of seed + id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return h >>> 0;
 }
+// Recalcula o score de uma linha já descrita sob outra configuração de
+// pesos, sem mutar a linha original nem o estado global. Reaproveita os
+// sinais ajustados (contribuição/peso atual) e a mesma renormalização de
+// score(): com todos os sinais conhecidos e sem concentração, o delta do
+// piloto é exatamente 0,05 × (B − L) — 5 × (B − L) pontos na escala 0–100.
+export function rescore(row, config) {
+  const w = resolveWeights(config);
+  const adjusted = {};
+  for (const [k, signal] of Object.entries(row.signals || {})) {
+    if (signal == null) { adjusted[k] = null; continue; }
+    const prior = row.contributions?.[k];
+    adjusted[k] = prior != null && weights[k] ? prior / weights[k] : signal;
+  }
+  const known = Object.entries(w).filter(([k]) => adjusted[k] != null);
+  const knownWeight = known.reduce((sum, [, weight]) => sum + weight, 0);
+  const contributions = Object.fromEntries(
+    Object.entries(w).map(([k, weight]) => [k, adjusted[k] == null ? null : weight * adjusted[k]]),
+  );
+  const renormalized = knownWeight > 0
+    ? known.reduce((sum, [k]) => sum + contributions[k], 0) / knownWeight
+    : 0.5;
+  const base = 0.5 + (renormalized - 0.5) * Math.sqrt(knownWeight);
+  return {
+    ...row,
+    contributions,
+    knownWeight,
+    partial: knownWeight < 0.999,
+    base,
+    weightsName: typeof config === "string" ? config : "custom",
+  };
+}
 export function rank(rows, votes, options = {}) {
+  // Pesos do piloto são opt-in experimental; sem options.weights o
+  // ranking é exatamente o padrão atual.
+  if (options.weights && options.weights !== "current")
+    rows = rows.map((row) => rescore(row, options.weights));
   const candidates = rows.filter(row => (row.eligible ?? row.ready) && (row.signals.B == null || row.signals.B > 0))
     .map(row => ({ ...row, rankingScore: clamp(row.base - row.sample.penalty) }));
   if (options.objective) {
